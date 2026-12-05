@@ -64,6 +64,17 @@
 
 ### Implicit
 
+* `common/script_values/00_basic_values.txt`
+  * `intimidated_reason_value`
+    * => `common/script_values/carnx_slave_values.txt`
+      * `carnx_intimidated_reason_value`
+  * `cowed_reason_value`
+    * => `common/script_values/carnx_slave_values.txt`
+      * `carnx_cowed_reason_value`
+* `common/scripted_effects/00_court_position_effects.txt`
+  * Court position `*_title_accepted_effect`, `*_title_revoked_effect`, `*_title_invalidated_effect`
+    * => `common/scripted_effects/carnx_court_position_effects.txt`
+      * `carnx_*_title_*_effect`: call the vanilla effect where vanilla has one, else copy the vanilla position's `on_court_position_*` block
 * `common/scripted_triggers/00_court_position_triggers.txt`
   * Court position validity triggers
     * => `common/scripted_triggers/carnx_court_position_triggers.txt`

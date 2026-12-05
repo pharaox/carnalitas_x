@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 0.32.1
+
+### Compatibility
+
+* Adapted to CK3 1.21.1 and latest Unofficial Patch changes.
+
 ## Version 0.32.0
 
 ### Compatibility

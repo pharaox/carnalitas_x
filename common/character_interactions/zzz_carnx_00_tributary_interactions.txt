@@ -48,6 +48,7 @@
 						is_diarch = yes
 						is_designated_diarch = yes
 						has_character_flag = has_been_offered_as_concubine
+						is_trader = yes
 						# CSR Don't offer slaves
 						carnx_is_slave_trigger = yes
 					}
@@ -74,9 +75,6 @@
 
 	is_shown = {
 		scope:actor != scope:recipient
-		scope:actor = {
-			NOT = { government_has_flag = government_is_merchant }
-		}
 		scope:recipient = {
 			is_ruler = yes
 			NOT = { government_has_flag = government_is_herder }
@@ -84,6 +82,9 @@
 	}
 
 	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { is_at_war_with = scope:recipient }
+		}
 		custom_tooltip = {
 			text = offer_courtier_valid_courtier_tt
 			scope:actor = {
@@ -103,6 +104,7 @@
 						is_diarch = yes
 						is_designated_diarch = yes
 						has_character_flag = has_been_offered_as_concubine
+						is_trader = yes
 						# CSR Don't offer slaves
 						carnx_is_slave_trigger = yes
 					}
@@ -369,6 +371,11 @@
 					}
 				}
 			}
+		}
+		modifier = { # Merchants keep their associates
+			factor = 0
+			scope:actor = { government_has_flag = government_is_merchant }
+			scope:secondary_actor = { has_any_court_position = yes }
 		}
 		modifier = {
 			factor = 0

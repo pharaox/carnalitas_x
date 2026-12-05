@@ -88,14 +88,14 @@ partner_court_position = {
 			limit = { employer.domicile ?= { has_domicile_parameter = company_increase_partner_aptitude_05 } }
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_05
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 		else_if = {
 			limit = { employer.domicile ?= { has_domicile_parameter = company_increase_partner_aptitude_04 } }
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_04
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 		# Bonus from court.8311
@@ -228,7 +228,8 @@ partner_court_position = {
 	}
 
 	on_court_position_received = {
-		seneschal_title_accepted_effect = yes
+		basic_gained_court_position_effect = yes #Unop: Was seneschal_title_accepted_effect, which checks the seneschal aptitude for the Celestial Hierarchy tenet
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = partner_court_position }
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
@@ -309,14 +310,14 @@ fixer_court_position = {
 			limit = { employer.domicile ?= { has_domicile_parameter = company_increase_fixer_aptitude_05 } }
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_05
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 		else_if = {
 			limit = { employer.domicile ?= { has_domicile_parameter = company_increase_fixer_aptitude_04 } }
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_04
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 		add = court_position_aptitude_boon_voyager_trait
@@ -443,14 +444,15 @@ fixer_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = fixer_court_position } #Unop: Was missing, so the Celestial Hierarchy personal tenet ignored this position
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
-		basic_gained_court_position_effect = yes
+		basic_revoked_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
-		basic_gained_court_position_effect = yes
+		basic_invalidated_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
@@ -586,14 +588,14 @@ translator_court_position = {
 			limit = { employer.domicile ?= { has_domicile_parameter = company_increase_translator_aptitude_05 } }
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_05
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 		else_if = {
 			limit = { employer.domicile ?= { has_domicile_parameter = company_increase_translator_aptitude_04 } }
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_04
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 		# Bonus from court.8311
@@ -696,14 +698,15 @@ translator_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = translator_court_position } #Unop: Was missing, so the Celestial Hierarchy personal tenet ignored this position
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
-		basic_gained_court_position_effect = yes
+		basic_revoked_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
-		basic_gained_court_position_effect = yes
+		basic_invalidated_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
@@ -947,7 +950,7 @@ market_agent_court_position = {
 	}
 
 	received_salary = {
-		gold = market_agent_total_salary_value
+		prestige = market_agent_total_salary_value #Unop: Was gold, while the liege pays prestige
 		round = no
 	}
 
@@ -976,14 +979,15 @@ market_agent_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = market_agent_court_position } #Unop: Was missing, so the Celestial Hierarchy personal tenet ignored this position
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
-		basic_gained_court_position_effect = yes
+		basic_revoked_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
-		basic_gained_court_position_effect = yes
+		basic_invalidated_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
@@ -1262,14 +1266,15 @@ bailiff_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = bailiff_court_position } #Unop: Was missing, so the Celestial Hierarchy personal tenet ignored this position
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
-		basic_gained_court_position_effect = yes
+		basic_revoked_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
-		basic_gained_court_position_effect = yes
+		basic_invalidated_court_position_effect = yes #Unop: Was basic_gained_court_position_effect
 		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {

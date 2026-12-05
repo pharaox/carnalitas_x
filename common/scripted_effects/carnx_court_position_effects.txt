@@ -478,17 +478,17 @@ carnx_keeper_of_the_horses_title_invalidated_effect = {
 # KEEPER OF THE HAREM
 
 carnx_keeper_of_the_harem_title_accepted_effect = {
-	basic_gained_court_position_effect = yes
+	keeper_of_the_harem_title_accepted_effect = yes
 	carnx_debug_log_title_received_slave_effect = { NAME = keeper_of_the_harem }
 }
 
 carnx_keeper_of_the_harem_title_revoked_effect = {
-	basic_revoked_court_position_effect = yes
+	keeper_of_the_harem_title_revoked_effect = yes
 	carnx_debug_log_title_revoked_slave_effect = { NAME = keeper_of_the_harem }
 }
 
 carnx_keeper_of_the_harem_title_invalidated_effect = {
-	basic_invalidated_court_position_effect = yes
+	keeper_of_the_harem_title_invalidated_effect = yes
 	carnx_debug_log_title_invalidated_slave_effect = { NAME = keeper_of_the_harem }
 }
 
@@ -496,6 +496,7 @@ carnx_keeper_of_the_harem_title_invalidated_effect = {
 
 carnx_khlon_glan_title_accepted_effect = {
 	basic_gained_court_position_effect = yes
+	pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = khlon_glan_court_position } #Unop: Was missing, so the Celestial Hierarchy personal tenet ignored this position
 	carnx_debug_log_title_received_slave_effect = { NAME = khlon_glan }
 }
 

@@ -54,11 +54,9 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					government_has_flag = government_is_tribal
-					government_has_flag = government_is_nomadic
-				}
+			OR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
 			}
 		}
 		animation = physician
@@ -76,11 +74,9 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/tgp_physician_asia.dds"
@@ -89,11 +85,9 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/tgp_physician_asia.dds"
@@ -102,10 +96,8 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				exists = culture
-				culture_has_east_asian_heritage_pillar_trigger = yes
-			}
+			exists = culture
+			culture_has_east_asian_heritage_pillar_trigger = yes
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/tgp_physician_asia.dds"
@@ -113,10 +105,8 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				exists = culture
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			exists = culture
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/fp4_study_physician_mena.dds"
@@ -124,10 +114,8 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				exists = culture
-				culture_has_south_asian_heritage_pillar_trigger = yes
-			}
+			exists = culture
+			culture_has_south_asian_heritage_pillar_trigger = yes
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/fp4_study_physician_indian.dds"
@@ -291,38 +279,45 @@ court_physician_court_position = {
 				else_if = {
 					limit = { is_domicile_type = merchant_company }
 					if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_06 }
+						add = {
+							value = company_infirmary_physician_aptitude_06_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
 						limit = { has_domicile_parameter = company_increase_physician_aptitude_05 }
 						add = {
 							value = company_infirmary_physician_aptitude_05_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_05
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
 						limit = { has_domicile_parameter = company_increase_physician_aptitude_04 }
 						add = {
 							value = company_infirmary_physician_aptitude_04_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_04
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
 						limit = { has_domicile_parameter = company_increase_physician_aptitude_03 }
 						add = {
 							value = company_infirmary_physician_aptitude_03_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_03
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
 						limit = { has_domicile_parameter = company_increase_physician_aptitude_02 }
 						add = {
 							value = company_infirmary_physician_aptitude_02_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_02
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
 						limit = { has_domicile_parameter = company_increase_physician_aptitude_01 }
 						add = {
 							value = company_infirmary_physician_aptitude_01_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_01
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 				}
@@ -693,11 +688,9 @@ travel_leader_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = holding_staff
 		background = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
@@ -706,11 +699,9 @@ travel_leader_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = holding_staff
 		background = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
@@ -1292,9 +1283,7 @@ antiquarian_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_one_handed_passive_3
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -1386,18 +1375,18 @@ antiquarian_court_position = {
 			}
 		}
 		add = court_position_aptitude_low_penalty_value
-		if = {
-			limit = {
-				liege_or_court_owner ?= {
-					has_perk = chains_of_loyalty_perk
-					government_has_flag = government_is_settled_non_tribal
-				}
-			}
-			add = {
-				value = 10
-				desc = chains_of_loyalty_perk_name
-			}
-		}
+		#if = { #Unop Chains of Loyalty gives this bonus to the Seneschal, not the Antiquarian
+		#	limit = {
+		#		liege_or_court_owner ?= {
+		#			has_perk = chains_of_loyalty_perk
+		#			government_has_flag = government_is_settled_non_tribal
+		#		}
+		#	}
+		#	add = {
+		#		value = 10
+		#		desc = chains_of_loyalty_perk_name
+		#	}
+		#}
 		add = general_aptitude_bonus
 	}
 
@@ -1615,9 +1604,7 @@ seneschal_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = reading
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds"
@@ -1626,9 +1613,7 @@ seneschal_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = reading
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds"
@@ -1702,6 +1687,18 @@ seneschal_court_position = {
 			}
 		}
 		add = court_position_aptitude_low_penalty_value
+		if = { #Unop Moved from the Antiquarian, to which vanilla gave the Chains of Loyalty bonus by mistake
+			limit = {
+				liege_or_court_owner ?= {
+					has_perk = chains_of_loyalty_perk
+					government_has_flag = government_is_settled_non_tribal
+				}
+			}
+			add = {
+				value = 10
+				desc = chains_of_loyalty_perk_name
+			}
+		}
 		add = general_aptitude_bonus_exclude_other_court_position
 	}
 
@@ -1885,9 +1882,7 @@ court_tutor_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = happy_teacher
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -2944,7 +2939,7 @@ charioteer_court_position = {
 				else = {
 					add = 5
 				}
-				desc = trait_education_martial_prowess
+				desc = trait_education_martial
 			}
 		}
 
@@ -3822,10 +3817,8 @@ chief_eunuch_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = scheme
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -3834,10 +3827,8 @@ chief_eunuch_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				highest_held_title_tier <= tier_kingdom
-				government_has_flag = government_is_celestial
-			}
+			highest_held_title_tier <= tier_kingdom
+			government_has_flag = government_is_celestial
 		}
 		animation = scheme
 		background = "gfx/interface/illustrations/event_scenes/throneroom_mediterranean.dds"
@@ -4054,11 +4045,9 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -4067,11 +4056,9 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -4080,9 +4067,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -4090,9 +4075,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_south_asian_heritage_pillar_trigger = yes 
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/bp1_courtyard_indian.dds"
@@ -4100,9 +4083,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/bp1_courtyard_mena.dds"
@@ -4110,9 +4091,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/fp2_courtyard.dds"
@@ -4386,9 +4365,7 @@ master_of_hunt_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_nomadic
-			}
+			government_has_flag = government_is_nomadic
 		}
 		animation = hunting_falcon
 		background = "gfx/interface/illustrations/event_scenes/ep2_hunt_poachers_camp.dds"
@@ -4397,9 +4374,7 @@ master_of_hunt_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = hunting_shortbow_aim_arrow_default
 		background = "gfx/interface/illustrations/event_scenes/tgp_hunt_generic_asia.dds"
@@ -4408,9 +4383,7 @@ master_of_hunt_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = hunting_shortbow_aim_arrow_default
 		background = "gfx/interface/illustrations/event_scenes/tgp_hunt_generic_asia.dds"
@@ -4521,7 +4494,7 @@ master_of_hunt_court_position = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_05
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 		else_if = {
@@ -4530,7 +4503,7 @@ master_of_hunt_court_position = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_04
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 
@@ -4923,8 +4896,8 @@ master_assassin_court_position = {
 			}
 			always = no
 		}
-		faith = {
-			has_tenet = tenet_fp3_fedayeen
+		rite = {
+			rite_has_tenet = tenet_fp3_fedayeen
 		}
 	}
 
@@ -5361,9 +5334,7 @@ cave_hermit_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = lantern
 		background = "gfx/interface/illustrations/event_scenes/ep2_hunt_cave_entrance.dds"
@@ -5938,11 +5909,9 @@ court_gardener_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = admiration
 		background = "gfx/interface/illustrations/event_scenes/tgp_garden_asia.dds"
@@ -5951,11 +5920,9 @@ court_gardener_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = admiration
 		background = "gfx/interface/illustrations/event_scenes/tgp_garden_asia.dds"
@@ -5964,9 +5931,7 @@ court_gardener_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = admiration
 		background = "gfx/interface/illustrations/event_scenes/tgp_garden_asia.dds"
@@ -6605,11 +6570,9 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					government_has_flag = government_is_nomadic
-					government_has_flag = government_is_tribal
-				}
+			OR = {
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_tribal
 			}
 		}
 		animation = storyteller
@@ -6619,11 +6582,9 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -6632,11 +6593,9 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -6645,9 +6604,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -6655,9 +6612,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_roman_emperor_trigger = yes
-			}
+			is_roman_emperor_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/ep3_byzantine_throne_room.dds"
@@ -6665,9 +6620,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/throneroom_east.dds"
@@ -6675,9 +6628,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_asian_heritage_pillar_trigger = yes
-			}
+			culture_has_south_asian_heritage_pillar_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/throneroom_india.dds"
@@ -6685,9 +6636,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/throneroom_mediterranean.dds"
@@ -7075,11 +7024,9 @@ champion_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
@@ -7088,11 +7035,9 @@ champion_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
@@ -7101,9 +7046,7 @@ champion_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
@@ -7490,9 +7433,7 @@ court_brewmaster_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = wedding_drunk
 		background = "gfx/interface/illustrations/event_scenes/tgp_tavern_asia.dds"
@@ -7617,7 +7558,7 @@ court_brewmaster_court_position = {
 			text = court_brewmaster_requirement_tt
 			any_sub_realm_barony = {
 				county.holder = root
-				title_province = { has_building_or_higher = beer_brewery_1 }
+				title_province = { has_any_brewery_building_trigger = yes }
 			}
 		}
 	}
@@ -7766,11 +7707,9 @@ lady_in_waiting_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_conversation_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_wedding_bedroom_asia.dds"
@@ -7779,11 +7718,9 @@ lady_in_waiting_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_conversation_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_wedding_bedroom_asia.dds"
@@ -8062,9 +7999,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/tgp_chinese_city.dds"
@@ -8081,9 +8016,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/tgp_market_asia.dds"
@@ -8091,11 +8024,9 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					culture_has_mena_heritage_pillar_trigger = yes
-					culture_has_south_asian_heritage_pillar_trigger = yes
-				}
+			OR = {
+				culture_has_mena_heritage_pillar_trigger = yes
+				culture_has_south_asian_heritage_pillar_trigger = yes
 			}
 		}
 		animation = survey
@@ -8104,9 +8035,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/ep3_medi_market.dds"
@@ -8369,9 +8298,7 @@ high_almoner_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = prayer
 		background = "gfx/interface/illustrations/event_scenes/tgp_temple_asia.dds"
@@ -8684,9 +8611,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/tgp_tavern_asia.dds"
@@ -8695,9 +8620,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/tgp_tavern_asia.dds"
@@ -8705,9 +8628,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/bp2_tavern_mena.dds"
@@ -9163,11 +9084,9 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = guqin_active
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -9176,11 +9095,9 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = guqin_active
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -9189,9 +9106,7 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = guqin_active
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -9199,9 +9114,7 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = qanun_active
 		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_mena.dds"
@@ -9209,9 +9122,7 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = qanun_active
 		background = "gfx/interface/illustrations/event_scenes/ep3_relaxing_room.dds"
@@ -9786,9 +9697,7 @@ food_taster_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = drink
 		background = "gfx/interface/illustrations/event_scenes/tgp_kitchen_asia.dds"
@@ -10350,9 +10259,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = { 
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_nomadic
-			}
+			government_has_flag = government_is_nomadic
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
@@ -10360,9 +10267,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/tgp_feast_asia.dds"
@@ -10370,9 +10275,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_african_heritage_pillar_trigger = yes
-			}
+			culture_has_african_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_sub_saharan.dds"
@@ -10380,9 +10283,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_mena.dds"
@@ -10390,9 +10291,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_asian_heritage_pillar_trigger = yes
-			}
+			culture_has_south_asian_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_indian.dds"
@@ -10400,9 +10299,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep3_feast_byzantine.dds"
@@ -10701,11 +10598,9 @@ executioner_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					government_has_flag = government_is_tribal
-					government_has_flag = government_is_nomadic
-				}
+			OR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
 			}
 		}
 		animation = marshal_axe
@@ -10714,9 +10609,7 @@ executioner_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = marshal_axe
 		background = "gfx/interface/illustrations/event_scenes/fp2_prison.dds"
@@ -10968,9 +10861,7 @@ bodyguard_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture = { has_cultural_pillar = heritage_mongolic }
-			}
+			culture = { has_cultural_pillar = heritage_mongolic }
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/corridor.dds"
@@ -10979,11 +10870,9 @@ bodyguard_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_day.dds"
@@ -10992,11 +10881,9 @@ bodyguard_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_day.dds"
@@ -11610,11 +11497,9 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -11623,11 +11508,9 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -11636,9 +11519,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture = { has_cultural_pillar = heritage_japonic }
-			}
+			culture = { has_cultural_pillar = heritage_japonic }
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_japan.dds"
@@ -11646,9 +11527,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -11656,11 +11535,9 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					culture_has_south_asian_heritage_pillar_trigger = yes
-					culture_has_mena_heritage_pillar_trigger = yes
-				}
+			OR = {
+				culture_has_south_asian_heritage_pillar_trigger = yes
+				culture_has_mena_heritage_pillar_trigger = yes
 			}
 		}
 		animation = page_flipping
@@ -11669,9 +11546,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/ep3_medi_study.dds"

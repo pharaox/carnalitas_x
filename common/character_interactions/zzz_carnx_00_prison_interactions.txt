@@ -760,6 +760,17 @@
 					}
 				}
 
+				# Lift excommunication
+				if = {
+					limit = {
+						scope:excommunication = yes
+					}
+					lift_character_excommunication_effect = {
+						TARGET_CHARACTER = scope:actor
+						REQUESTING_CHARACTER = scope:recipient
+					}
+				}
+
 				# No Demands Added
 				if = {
 					limit = {
@@ -777,6 +788,7 @@
 						scope:change_prison = no
 						scope:make_puppet = no
 						scope:demand_patrician_house_support = no
+						scope:excommunication = no
 					}
 					# Notification to the imprisoner
 					scope:puppet_or_actor = {
@@ -1612,6 +1624,7 @@
 			}
 			scope:recipient = {
 				is_adult = yes
+				NOT = { is_ruler = yes }
 			}
 		}
 		is_valid = {
@@ -1837,6 +1850,17 @@
 		}
 	}
 
+	send_option = {
+		flag = excommunication
+		localization = RANSOM_EXCOMMUNICATION_OPTION
+		is_shown = {
+			can_lift_excommunication_interaction_trigger = {
+				EXCOMMUNICATED = scope:puppet_or_actor
+				LIFTER = scope:recipient
+			}
+		}
+	}
+
 	cost = {
 		prestige = {
 			value = 0
@@ -1879,6 +1903,7 @@
 		scope:change_prison = no
 		scope:make_puppet = no
 		scope:demand_patrician_house_support = no
+		scope:excommunication = no
 	}
 
 	ai_accept = {
@@ -1988,6 +2013,28 @@
 				ai_greed >= 51
 			}
 			desc = "RENOUNCE_CLAIMS_REASON"
+		}
+		modifier = {
+			add = -75
+			trigger = {
+				scope:make_puppet = yes
+				scope:puppet_or_actor = { has_puppet_type = external_theological_agent_puppet }
+				is_clergy = yes
+				religion = scope:puppet_or_actor.religion
+			}
+			desc = "WILL_BECOME_PUPPET_REASON"
+		}
+		modifier = {
+			add = -50
+			trigger = {
+				scope:make_puppet = yes
+				NAND = {
+					scope:puppet_or_actor = { has_puppet_type = external_theological_agent_puppet }
+					is_clergy = yes
+					religion = scope:puppet_or_actor.religion
+				}
+			}
+			desc = "WILL_BECOME_PUPPET_REASON"
 		}
 		# Employ executioner
 		modifier = {
@@ -2368,6 +2415,22 @@
 			}
 			desc = "DEMAND_PATRICIAN_HOUSE_SUPPORT_REASON"
 		}
+		# Excommunication
+		modifier = {
+			add = {
+				value = -25
+				if = {
+					limit = {
+						scope:recipient = {
+							ai_zeal > 0
+						}
+					}
+					subtract = ai_zeal
+				}
+			}
+			scope:excommunication = yes
+			desc = "LIFT_YOUR_EXCOMMUNICATION_REASON"
+		}
 	}
 
 	# AI
@@ -2433,6 +2496,10 @@
 		modifier = {
 			add = 50
 			scope:castrate = yes
+		}
+		modifier = {
+			add = 100
+			scope:excommunication = yes
 		}
 		modifier = { # Rivals can rot
 			add = -40
