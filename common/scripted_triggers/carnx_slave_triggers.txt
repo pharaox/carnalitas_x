@@ -1077,8 +1077,8 @@ carnx_is_slave_owner_of_trigger = {
 }
 
 # Slaves must not be selected by events using the vanilla availability triggers.
-# Excludes pool slaves always, and courtier slaves when root is not their owner,
-# to prevent them from being transferred to root by events.
+# Excludes pool slaves always, and courtier slaves when root is neither their owner
+# nor the slave themselves, to prevent them from being transferred to root by events.
 carnx_is_unavailable_slave_trigger = {
 	carnx_is_slave_trigger = yes
 	trigger_if = {
@@ -1087,9 +1087,10 @@ carnx_is_unavailable_slave_trigger = {
 		always = yes
 	}
 	trigger_else = {
-		# Courtier slaves are unavailable to anyone but their owner
+		# Courtier slaves are unavailable to anyone but their owner and themselves
 		exists = root
 		exists = root.location
+		NOT = { this = root }
 		NOT = { carnx_is_slave_of_trigger = { OWNER = root } }
 	}
 }

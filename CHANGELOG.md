@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 0.32.2
+
+### Bug Fixes
+
+* Fixed slave children not gaining personality traits, and slaves being excluded from other events about themselves.
+
 ## Version 0.32.1
 
 ### Compatibility
