@@ -223,7 +223,7 @@
 			player = root
 		}
 	}
-	
+
 	# It's now disabled for AI in vanilla, why?
 	ai_check_interval = 24
 

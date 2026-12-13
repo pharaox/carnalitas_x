@@ -35,6 +35,8 @@
   * Entire file
 * `common/decisions/dlc_decisions/ep_3/06_ep3_laamp_decisions.txt`
   * `visit_local_settlement_decision`
+* `common/decisions/dlc_decisions/gdp/gdp_visit_holding_decision.txt`
+  * `gdp_visit_holding_decision`
 * `common/scripted_effects/00_prison_effects.txt`
   * `prisoner_of_war_capture_effect`
   * `imprison_tyranny_effect`
@@ -64,6 +66,10 @@
 
 ### Implicit
 
+* `common/event_themes/00_event_themes.txt`
+  * `merchant`: icon and sound
+    * => `events/carnx_decision_events_1000.txt`
+      * `carnx_decision_events.1000`: `override_icon` and `override_sound` for merchants
 * `common/script_values/00_basic_values.txt`
   * `intimidated_reason_value`
     * => `common/script_values/carnx_slave_values.txt`
@@ -82,6 +88,10 @@
   * `execute_prisoner_effect`
     * => `common/scripted_effects/carnx_slave_effects.txt`
       * `carnx_enslave_effect`
+* `events/dlc/gdp/gdp_visit_holding_decision_event.txt`
+  * `gdp_visit_holding_decision_event.1000`: title, description, and leave option texts
+    * => `events/carnx_decision_events_1000.txt`
+      * `carnx_decision_events.1000`: title, description, and leave option texts for merchants
 
 ## Carnalitas Files and Objects
 

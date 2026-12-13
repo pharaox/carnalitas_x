@@ -1,6 +1,14 @@
 ﻿vls_get_visiting_partner_effect = {
 	if = {
 		limit = {
+			government_has_flag = government_is_merchant
+		}
+		# Merchants: the visiting associate of the vanilla merchant chain
+		visit_holding_ensure_visiting_associate_effect = yes
+		scope:visiting_associate ?= { save_scope_as = visiting_partner }
+	}
+	else_if = {
+		limit = {
 			any_courtier = {
 				vls_can_be_visiting_partner_trigger = { CHARACTER = $CHARACTER$ }
 			}

@@ -1,6 +1,18 @@
 # Changelog
 
-## Version 0.32.2
+## Version 0.33.0
+
+### Decisions
+
+* Added the *Buy & Sell Slaves* event chain to the *Visit Holding* decision for merchants.
+
+### Balance
+
+* Merchants now always have the *Massive* trading range.
+
+### Compatibility
+
+* Adapted to latest Unofficial Patch changes.
 
 ### Bug Fixes
 

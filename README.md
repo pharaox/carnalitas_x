@@ -38,7 +38,7 @@ With this mod:
 * There are **slavery-related flavor events**, such as a slave running away, demands for a slave's freedom, etc. There are also hidden events for AI rulers to interact with their slaves in ways that were previously only available to the player, e.g. have sex with them.
 * There are **fame traits** that add roleplaying flavor, such as the negative *Infamous Slaver* trait and the positive *Famous Liberator* trait.
 
-This mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC.
+This mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers and merchants to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC.
 
 All taken together, slaves are now genuinely useful to their owners, there is an actual demand for them conditioned by religion and culture, and this demand is satisfied by warfare, raiding, slave trade, and slave-related events. As a player, you can choose between many different ways to interact with the system to either roleplay or use it to your advantage, and it's more challenging and hopefully more interesting to do this.
 
@@ -137,21 +137,21 @@ For added realism and also to improve performance on lower-end machines, whether
 * *Within Trading Range*: Rulers and wandering characters within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. This is the default setting.
 * *All Rulers*: All rulers and wandering characters within diplomatic range (more buyers or sellers, worse performance and realism).
 
-Since version 0.24.2, the dynamic trading ranges have been significantly reduced compared to previous versions to account for the larger number of available slaves and slave traders in latest CSR versions. If a character is traveling, their trading range is reduced even further, and centered on their location, rather than their capital. Landless adventurers always have the *Small* trading range for consistency with other vanilla interactions, and because they can also trade slaves while visiting holdings.
+Since version 0.24.2, the dynamic trading ranges have been significantly reduced compared to previous versions to account for the larger number of available slaves and slave traders in latest CSR versions. If a character is traveling, their trading range is reduced even further, and centered on their location, rather than their capital. Landless adventurers always have the *Small* trading range for consistency with other vanilla interactions, and because they can also trade slaves while visiting holdings. Merchants always have the *Massive* trading range, since vanilla also gives them a much larger range than landless adventurers.
 
 The AI uses a slightly different version of the above due to engine limitations.
 
 #### Buying and Selling Slaves While Visiting Holdings
 
-Starting with version 0.23.0, this mod also a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
+Starting with version 0.23.0, this mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers, and since version 0.33.0 also for merchants, to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
 
 Slave markets are available in all non-temple holdings above certain development level, configurable via the *Slave Market Availability* game rule. They are also available in holdings having trade-related economy buildings, trade-related domicile buildings, or special buildings, as well as in kingdom or empire capitals.
 
-In addition to buying and selling slaves, the adventurer may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). The adventurer's partner may also object to trading slaves if they are compassionate or pious enough.
+In addition to buying and selling slaves, the adventurer or merchant may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). Their partner may also object to trading slaves if they are compassionate or pious enough.
 
-The slave prices are consistent and based on the criteria used by the mod, although the adventurer may haggle for a better price when selling. Slaves that are not bought will be sold off (disappear) or freed after some time.
+The slave prices are consistent and based on the criteria used by the mod, although the adventurer or merchant may haggle for a better price when selling. Slaves that are not bought will be sold off (disappear) or freed after some time.
 
-AI landless adventurers will regularly buy and sell slaves as well.
+AI landless adventurers and merchants will regularly buy and sell slaves as well.
 
 ### Enslaving and Seizing Prisoners
 
@@ -321,7 +321,7 @@ Starting with version 0.18.0, this mod adds a leveled *Slaver* fame trait. The 2
 
 #### Buy Foreign Slaves
 
-Starting with version 0.29.0, this event can be triggered via the *Buy Foreign Slaves* decision. It has a fixed cooldown of 3 years and is only available to landed or landed administrative rulers. Landless adventurers can use the [*Visit Holding* decision](#buying-and-selling-slaves-while-visiting-holdings) instead.
+Starting with version 0.29.0, this event can be triggered via the *Buy Foreign Slaves* decision. It has a fixed cooldown of 3 years and is only available to landed or landed administrative rulers. Landless adventurers and merchants can use the [*Visit Holding* decision](#buying-and-selling-slaves-while-visiting-holdings) instead.
 
 In the event, slave traders bring two slaves for sale and you can buy one of them. The slaves are of faith and culture that is different from yours, and never of faith that falls under the *Slavery Crime* doctrine.
 
@@ -441,6 +441,7 @@ The sections below list the changes made to existing vanilla objects in somewhat
 
 ### Decisions (`decisions`)
 
+* `gdp_visit_holding_decision`: Enabling buying and selling slaves while visiting holdings for merchants as described in [Buying And Selling Slaves While Visiting Holdings](#buying-and-selling-slaves-while-visiting-holdings).
 * `visit_local_settlement_decision`: Enabling buying and selling slaves while visiting holdings as described in [Buying And Selling Slaves While Visiting Holdings](#buying-and-selling-slaves-while-visiting-holdings).
 
 ### Triggers (`scripted_triggers`)
