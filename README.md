@@ -321,7 +321,7 @@ Starting with version 0.18.0, this mod adds a leveled *Slaver* fame trait. The 2
 
 #### Buy Foreign Slaves
 
-Starting with version 0.29.0, this event can be triggered via the *Buy Foreign Slaves* decision. It has a fixed cooldown of 3 years and is only available to landed or landed administrative rulers. Landless adventurers and merchants can use the [*Visit Holding* decision](#buying-and-selling-slaves-while-visiting-holdings) instead.
+Starting with version 0.29.0, this event can be triggered via the *Buy Foreign Slaves* decision. It has a fixed cooldown of 3 years and is only available to landed rulers and to landless heads of administrative noble families or patrician families. Landless adventurers and merchants can use the [*Visit Holding* decision](#buying-and-selling-slaves-while-visiting-holdings) instead.
 
 In the event, slave traders bring two slaves for sale and you can buy one of them. The slaves are of faith and culture that is different from yours, and never of faith that falls under the *Slavery Crime* doctrine.
 
