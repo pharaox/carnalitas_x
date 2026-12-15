@@ -1,0 +1,14 @@
+﻿# SPIKE: temporary, to verify a CSR district in an extra regular district slot
+carnx_spike_slave_district_district_build_speed = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_TIME_PREFIX
+}
+
+carnx_spike_slave_district_district_build_gold_cost = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_COST_PREFIX
+}

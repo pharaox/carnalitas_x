@@ -1,0 +1,355 @@
+﻿# SPIKE: temporary, to verify the Slave Economy mechanism
+# The main building, upgraded and downgraded only by the decisions
+carnx_spike_slave_district_01 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	province_modifier = {
+		building_slots_for_host_district = 2
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = basic_resource_need
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.5
+			}
+		}
+	}
+	next_building = carnx_spike_slave_district_02
+	type_icon = "district_buildings/bureaucratic_district.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_slave_district_02 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_modifier = {
+		building_slots_for_host_district = 3
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = basic_resource_need
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.5
+			}
+		}
+	}
+	type_icon = "district_buildings/bureaucratic_district.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+# Demand and supply buildings, added and leveled only by the sync effect
+# A supply building covers the needs of the main building and of demand buildings of the same level
+carnx_spike_household_demand_1 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 3
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.1
+			}
+		}
+	}
+	next_building = carnx_spike_household_demand_2
+	type_icon = "regular_buildings/royal_inner_court.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_household_demand_2 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 6
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.2
+			}
+		}
+	}
+	next_building = carnx_spike_household_demand_3
+	type_icon = "regular_buildings/royal_inner_court.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_household_demand_3 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 9
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.3
+			}
+		}
+	}
+	type_icon = "regular_buildings/royal_inner_court.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_military_demand_1 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 3
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.1
+			}
+		}
+	}
+	next_building = carnx_spike_military_demand_2
+	type_icon = "regular_buildings/mustering_grounds.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_military_demand_2 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 6
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.2
+			}
+		}
+	}
+	next_building = carnx_spike_military_demand_3
+	type_icon = "regular_buildings/mustering_grounds.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_military_demand_3 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 9
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.3
+			}
+		}
+	}
+	type_icon = "regular_buildings/mustering_grounds.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_military_supply_1 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = 20
+	}
+	next_building = carnx_spike_military_supply_2
+	type_icon = "regular_buildings/warrior_lodges.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_military_supply_2 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = 40
+	}
+	next_building = carnx_spike_military_supply_3
+	type_icon = "regular_buildings/warrior_lodges.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_military_supply_3 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = 60
+	}
+	type_icon = "regular_buildings/warrior_lodges.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_market_demand_1 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 3
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.1
+			}
+		}
+	}
+	next_building = carnx_spike_market_demand_2
+	type_icon = "regular_buildings/market_villages.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_market_demand_2 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 6
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.2
+			}
+		}
+	}
+	next_building = carnx_spike_market_demand_3
+	type_icon = "regular_buildings/market_villages.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_market_demand_3 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = 9
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = 0.3
+			}
+		}
+	}
+	type_icon = "regular_buildings/market_villages.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_market_supply_1 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = 20
+	}
+	next_building = carnx_spike_market_supply_2
+	type_icon = "regular_buildings/wholesale_market.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_market_supply_2 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = 40
+	}
+	next_building = carnx_spike_market_supply_3
+	type_icon = "regular_buildings/wholesale_market.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_market_supply_3 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = 60
+	}
+	type_icon = "regular_buildings/wholesale_market.dds"
+	ai_value = {
+		base = 0
+	}
+}
