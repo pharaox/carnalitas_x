@@ -1,0 +1,4 @@
+﻿# SPIKE: temporary, to verify trade good and building mechanics
+trade_good_carnx_slaves = {
+	base_price = 0.1
+}

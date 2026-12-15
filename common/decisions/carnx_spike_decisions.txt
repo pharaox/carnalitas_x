@@ -1,0 +1,122 @@
+﻿# SPIKE: temporary, to verify the Slave Economy mechanism
+# - select_barony_title_in_realm: selecting a barony of the domain in a decision
+# - Encourage Slavery: adds the slave district, or upgrades its main building
+# - Discourage Slavery: downgrades the main building, or removes the district at level 1
+carnx_spike_encourage_slavery_decision = {
+	desc = carnx_spike_encourage_slavery_decision_desc
+
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/market_east.dds"
+	}
+
+	is_shown = {
+		is_landed = yes
+	}
+
+	widget = {
+		controller = select_barony_title_in_realm
+		title_valid = {
+			trigger_if = {
+				limit = { exists = this }
+				holder = scope:ruler
+				title_province = {
+					NOT = { has_building_or_higher = carnx_spike_slave_district_02 }
+				}
+			}
+			trigger_else = {
+				custom_description = {
+					text = carnx_spike_encourage_slavery_decision_select_barony_tt
+					always = no
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:title.title_province ?= {
+			set_variable = carnx_spike_syncing
+			if = {
+				limit = {
+					has_building_or_higher = carnx_spike_slave_district_01
+				}
+				random_built_regular_district = {
+					limit = {
+						has_building_or_higher = carnx_spike_slave_district_01
+					}
+					upgrade_building_effect = carnx_spike_slave_district_01
+				}
+			}
+			else = {
+				add_province_modifier = carnx_spike_slave_district_modifier
+				add_regular_district = carnx_spike_slave_district
+			}
+			remove_variable = carnx_spike_syncing
+			carnx_spike_sync_slave_district_effect = yes
+		}
+	}
+
+	ai_check_interval = 0
+	ai_will_do = {
+		base = 0
+	}
+}
+
+carnx_spike_discourage_slavery_decision = {
+	desc = carnx_spike_discourage_slavery_decision_desc
+
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/market_east.dds"
+	}
+
+	is_shown = {
+		is_landed = yes
+	}
+
+	widget = {
+		controller = select_barony_title_in_realm
+		title_valid = {
+			trigger_if = {
+				limit = { exists = this }
+				holder = scope:ruler
+				title_province = {
+					has_building_or_higher = carnx_spike_slave_district_01
+				}
+			}
+			trigger_else = {
+				custom_description = {
+					text = carnx_spike_discourage_slavery_decision_select_barony_tt
+					always = no
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:title.title_province ?= {
+			set_variable = carnx_spike_syncing
+			if = {
+				limit = {
+					has_building_or_higher = carnx_spike_slave_district_02
+				}
+				random_built_regular_district = {
+					limit = {
+						has_building_or_higher = carnx_spike_slave_district_01
+					}
+					downgrade_building_effect = carnx_spike_slave_district_01
+				}
+			}
+			else = {
+				# Remove the district before its slot, so that no other district becomes inactive
+				remove_district_type = carnx_spike_slave_district
+				remove_province_modifier = carnx_spike_slave_district_modifier
+			}
+			remove_variable = carnx_spike_syncing
+			carnx_spike_sync_slave_district_effect = yes
+		}
+	}
+
+	ai_check_interval = 0
+	ai_will_do = {
+		base = 0
+	}
+}

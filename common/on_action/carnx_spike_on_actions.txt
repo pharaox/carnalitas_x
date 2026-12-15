@@ -1,0 +1,72 @@
+﻿# SPIKE: temporary, to verify the Slave Economy mechanism
+
+# root: the province in which the building was completed
+on_building_completed = {
+	on_actions = {
+		carnx_spike_on_building_completed
+	}
+}
+
+carnx_spike_on_building_completed = {
+	effect = {
+		if = {
+			limit = {
+				has_variable = carnx_spike_syncing
+			}
+			debug_log = "CSR spike: on_building_completed during the sync, skipped"
+		}
+		else = {
+			debug_log = "CSR spike: on_building_completed"
+			carnx_spike_sync_slave_district_effect = yes
+		}
+	}
+}
+
+# root: the raid army
+# scope:raider: its owner
+# scope:raid_loot: the loot it delivered
+on_raid_loot_delivered = {
+	on_actions = {
+		carnx_spike_on_raid_loot_delivered
+	}
+}
+
+# Captives supply the market of the raider's capital for 5 years
+carnx_spike_on_raid_loot_delivered = {
+	trigger = {
+		scope:raid_loot > 0
+		scope:raider = {
+			NOT = { rite = { rite_has_parameter = other_slavery_illegal } }
+			exists = capital_province
+		}
+	}
+	effect = {
+		debug_log = "CSR spike: on_raid_loot_delivered, adding captives"
+		scope:raider.capital_province = {
+			add_province_modifier = {
+				modifier = carnx_spike_raid_captives_modifier
+				years = 5
+			}
+		}
+	}
+}
+
+# root: the county
+on_county_culture_change = {
+	on_actions = {
+		carnx_spike_on_county_culture_change
+	}
+}
+
+# The new culture may be slave exporting, or no longer
+carnx_spike_on_county_culture_change = {
+	effect = {
+		every_county_province = {
+			limit = {
+				has_building_or_higher = carnx_spike_slave_district_01
+			}
+			debug_log = "CSR spike: on_county_culture_change"
+			carnx_spike_sync_slave_district_effect = yes
+		}
+	}
+}

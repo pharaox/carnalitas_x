@@ -1,0 +1,17 @@
+﻿# SPIKE: temporary, to verify the Slave Economy mechanism
+# Is the province in a slave exporting culture? If so, its military and market districts supply slaves
+# instead of needing them.
+# root: a province
+carnx_spike_is_slave_exporter_trigger = {
+	culture = {
+		OR = {
+			# Trans-Saharan slave trade
+			has_cultural_pillar = heritage_central_african
+			has_cultural_pillar = heritage_sahelian
+			has_cultural_pillar = heritage_senegambian
+			has_cultural_pillar = heritage_west_african
+			# Slave market of Dublin
+			this = culture:norse_gael
+		}
+	}
+}

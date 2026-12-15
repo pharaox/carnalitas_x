@@ -1,0 +1,30 @@
+﻿# Used by code via script effects like add_trade_good_price_modifier and add_price_modifier_for_character
+# These static modifiers must exist for every trade good type, as in vanilla's trade_good_price_modifiers.txt
+
+trade_good_carnx_slaves_buy_price_add_modifier = {
+	icon = trade_goods_mixed
+	trade_good_carnx_slaves_buy_price_add = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_carnx_slaves_buy_price_mult_modifier = {
+	icon = trade_goods_mixed
+	trade_good_carnx_slaves_buy_price_mult = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_carnx_slaves_sell_price_add_modifier = {
+	icon = trade_goods_mixed
+	trade_good_carnx_slaves_sell_price_add = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+trade_good_carnx_slaves_sell_price_mult_modifier = {
+	icon = trade_goods_mixed
+	trade_good_carnx_slaves_sell_price_mult = 1
+	stacking = yes
+	scale = { display_mode = scaled show_base_value = no }
+}

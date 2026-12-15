@@ -1,0 +1,16 @@
+﻿# SPIKE: temporary, to verify a CSR district in an extra regular district slot
+# - buildings: the demand and supply buildings, added and leveled only by the sync effect
+carnx_spike_slave_district = {
+	primary_building = carnx_spike_slave_district_01
+	can_be_replaced = no
+	can_construct_potential = {
+		has_province_modifier = carnx_spike_slave_district_modifier
+	}
+	buildings = {
+		carnx_spike_household_demand_1
+		carnx_spike_military_demand_1
+		carnx_spike_military_supply_1
+		carnx_spike_market_demand_1
+		carnx_spike_market_supply_1
+	}
+}

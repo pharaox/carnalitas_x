@@ -1,0 +1,8 @@
+﻿# SPIKE: temporary, to verify trade good and building mechanics
+trade_category_carnx_slaves = {
+	need = yes
+	color = { 0.55 0.35 0.3 1 }
+	trade_goods = {
+		trade_good_carnx_slaves
+	}
+}
