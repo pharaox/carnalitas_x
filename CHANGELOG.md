@@ -5,6 +5,8 @@
 ### Decisions
 
 * Added the *Buy & Sell Slaves* event chain to the *Visit Holding* decision for merchants.
+* Slave markets are now also available in large enough settlements, and in holdings with an entrepot, trade post, Feast Halls, or Wantilans district.
+* Tribal holdings now need only half the prosperity of other holdings to have a slave market.
 
 ### Balance
 

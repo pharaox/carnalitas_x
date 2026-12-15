@@ -8,19 +8,26 @@
 		has_holding_type = temple_citadel_holding
 	}
 
-	# Has the minimum development level, or a relevant building,
+	# Has the minimum prosperity level or settlement size, or a relevant district,
 	# or a relevant domicile building, or is a capital of a kingdom or an empire
 	OR = {
-		county ?= { prosperity_level >= carnx_slave_markets_min_development_level_value }
+		# Prosperity, lower for tribal holdings
+		AND = {
+			exists = county
+			county.prosperity_level >= carnx_slave_markets_min_development_level_value
+		}
+
+		# Settlement size
+		province_size_level >= carnx_slave_markets_min_province_size_level_value
 
 		# Districts
 		province_has_district = market_district
 		province_has_district = port_district
-		# Buildings
-		# Economy
-		has_building_or_higher = caravanserai_1
+		province_has_district = entrepot_location_district
+		has_trade_post_district = yes
 		# Tribal
-		has_building_or_higher = traders_meet_1
+		province_has_district = tribal_economy_prestige_district
+		province_has_district = tribal_wanua_district
 		# Special
 		has_special_district = yes
 

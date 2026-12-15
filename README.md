@@ -145,7 +145,7 @@ The AI uses a slightly different version of the above due to engine limitations.
 
 Starting with version 0.23.0, this mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers, and since version 0.33.0 also for merchants, to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
 
-Slave markets are available in all non-temple holdings above certain development level, configurable via the *Slave Market Availability* game rule. They are also available in holdings having trade-related economy buildings, trade-related domicile buildings, or special buildings, as well as in kingdom or empire capitals.
+Slave markets are available in all non-temple holdings above certain prosperity level or settlement size, configurable via the *Slave Market Availability* game rule. Tribal holdings need only half the prosperity. Slave markets are also available in holdings having trade-related districts (market, port, entrepot, trade post, or the tribal Feast Halls and Wantilans), trade-related domicile buildings, or special districts, as well as in kingdom or empire capitals.
 
 In addition to buying and selling slaves, the adventurer or merchant may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). Their partner may also object to trading slaves if they are compassionate or pious enough.
 

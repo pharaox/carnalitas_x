@@ -10,6 +10,25 @@
 	else = {
 		value = 0
 	}
+	# Tribal holdings have much lower prosperity than others
+	if = {
+		limit = { vls_has_tribal_like_holding_trigger = yes }
+		divide = 2
+	}
+}
+
+carnx_slave_markets_min_province_size_level_value = {
+	if = {
+		limit = { has_game_rule = carnx_slave_market_holdings_all_10 }
+		value = 3 # Town
+	}
+	else_if = {
+		limit = { has_game_rule = carnx_slave_market_holdings_all_20 }
+		value = 5 # City
+	}
+	else = {
+		value = 0
+	}
 }
 
 carnx_num_merchants_value = {
