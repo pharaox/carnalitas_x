@@ -756,6 +756,10 @@ carnx_transfer_slave_effect = {
 		# Trigger event
 		if = {
 			limit = { exists = scope:buyer }
+			add_character_flag = {
+				flag = carnx_slave_recently_bought
+				years = 2
+			}
 			trigger_event = {
 				on_action = carnx_on_slave_bought
 			}

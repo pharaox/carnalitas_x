@@ -378,6 +378,18 @@ carn_sell_slave_interaction = {
 			desc = carnx_recipient_merchant_reason
 		}
 
+		# Landless adventurers and merchant rulers are more willing to buy from merchants
+		modifier = {
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+			add = carnx_ai_positive_laamp_impact_value
+		}
+
 		# Opinion of seller
 		opinion_modifier = {
 			trigger = {
@@ -555,9 +567,12 @@ carn_sell_slave_interaction = {
 			add = carnx_ai_negative_wealth_impact_value
 		}
 
-		# Landless adventurers are more willing to sell to merchants
+		# Landless adventurers and merchant rulers are more willing to sell to merchants
 		modifier = {
-			is_landless_adventurer = yes
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:recipient = {
 				has_variable = at_merchant_type
 			}

@@ -11,14 +11,16 @@
 ### Balance
 
 * Merchants now always have the *Massive* trading range.
+* AI merchants and landless adventurers are now more willing to buy and sell slaves while visiting holdings.
 
 ### Compatibility
 
-* Adapted to latest Unofficial Patch changes.
+* Adapted to CK3 1.21.2 and latest Unofficial Patch changes.
 
 ### Bug Fixes
 
 * Fixed slave children not gaining personality traits, and slaves being excluded from other events about themselves.
+* Fixed the AI not keeping recently bought slaves for at least 2 years.
 
 ## Version 0.32.1
 
