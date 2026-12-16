@@ -21,6 +21,7 @@
 
 * Fixed slave children not gaining personality traits, and slaves being excluded from other events about themselves.
 * Fixed the AI not keeping recently bought slaves for at least 2 years.
+* Fixed AI visitors sometimes going back to the same slave merchants until the game stops the visit.
 
 ## Version 0.32.1
 

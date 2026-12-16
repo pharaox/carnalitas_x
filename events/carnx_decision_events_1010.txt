@@ -367,7 +367,7 @@ carnx_decision_events.1010 = {
 				scope:first_slave_merchant = {
 					is_in_list = been_to_slave_merchants
 				}
-				factor = 0.5
+				factor = 0 # Avoid reaching the event recursion limit
 			}
 		}
 	}
@@ -419,7 +419,7 @@ carnx_decision_events.1010 = {
 				scope:second_slave_merchant = {
 					is_in_list = been_to_slave_merchants
 				}
-				factor = 0.5
+				factor = 0 # Avoid reaching the event recursion limit
 			}
 		}
 	}
@@ -471,7 +471,7 @@ carnx_decision_events.1010 = {
 				scope:third_slave_merchant = {
 					is_in_list = been_to_slave_merchants
 				}
-				factor = 0.5
+				factor = 0 # Avoid reaching the event recursion limit
 			}
 		}
 	}
