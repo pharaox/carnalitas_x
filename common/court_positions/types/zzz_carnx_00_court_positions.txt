@@ -4542,12 +4542,7 @@ master_of_hunt_court_position = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_merchant
 		}
-		custom_tooltip = { #Unop Add tooltip for the cannot_hunt parameter
-			text = hunt_can_hunt_parameter_tt
-			NOT = {
-				culture = { has_cultural_parameter = cannot_hunt }
-			}
-		}
+		allowed_to_hunt_trigger = yes
 	}
 
 	is_shown_character = {
@@ -4563,12 +4558,7 @@ master_of_hunt_court_position = {
 				text = none_is_not_a_slave
 				carnx_is_slave_trigger = no
 			}
-			custom_tooltip = { #Unop Add tooltip for the cannot_hunt parameter
-				text = hunt_can_hunt_parameter_tt
-				NOT = {
-					culture = { has_cultural_parameter = cannot_hunt }
-				}
-			}
+			allowed_to_hunt_trigger = yes
 		}
 	}
 

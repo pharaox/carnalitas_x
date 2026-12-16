@@ -21,13 +21,13 @@
   * Entire file
 * `common/court_positions/types/00_admin_court_position.txt`
   * Entire file
-* `common/court_positions/types/00_celestial_court_position.txt`
+* `common/court_positions/types/00_celestial_court_positions.txt`
   * Entire file
 * `common/court_positions/types/00_court_positions.txt`
   * Entire file
 * `common/court_positions/types/00_gdp_associate_positions.txt`
   * Entire file
-* `common/court_positions/types/00_mandala_court_position.txt`
+* `common/court_positions/types/00_mandala_court_positions.txt`
   * Entire file
 * `common/court_positions/types/00_mpo_court_positions.txt`
   * Entire file

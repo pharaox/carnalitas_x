@@ -19,8 +19,6 @@
  carnx_slave_eunuch_court_position:0 "奴隶宦官"
  carnx_slave_eunuch_court_position_desc:0 "$carnx_slave_eunuch_court_position$是在宫廷中颇具影响力的官员，同时也是奴隶或前奴隶。"
  
- hunt_can_hunt_parameter_tt:0 "[culture|E]允许狩猎"
- 
  faith_or_culture_allows_polygamy_or_concubines_tt: "你的[faith|E]或[culture|E]允许一夫多妻或纳[concubines|E]"
  faith_allows_slave_soldiers_tt: "你的[faith|E]允许招募[slave|E]士兵"
  

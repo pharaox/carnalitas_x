@@ -19,8 +19,6 @@
  carnx_slave_eunuch_court_position:0 "Раб-евнух"
  carnx_slave_eunuch_court_position_desc:0 "$carnx_slave_eunuch_court_position$ это влиятельный придворный чиновник, который также является рабом или бывшим рабом."
 
- hunt_can_hunt_parameter_tt:0 "[culture|E] может охотиться"
-
  faith_or_culture_allows_polygamy_or_concubines_tt: "Ваша [faith|E] или [culture|E] разрешает многоженство или [concubines|E]"
  faith_allows_slave_soldiers_tt: "Ваша [faith|E] разрешает вербовку [slave|E] солдат"
 

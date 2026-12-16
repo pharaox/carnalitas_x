@@ -19,8 +19,6 @@
  carnx_slave_eunuch_court_position: "노예 환관"
  carnx_slave_eunuch_court_position_desc: "$carnx_slave_eunuch_court_position$은 노예 또는 전 노예 신분의 영향력 있는 궁정 관리입니다."
 
- hunt_can_hunt_parameter_tt: "[culture|E]가 사냥을 할 수 있음"
-
  faith_or_culture_allows_polygamy_or_concubines_tt: "당신의 [faith|E] 또는 [culture|E]는 일부다처제 또는 [concubines|E]을 허용함" # 해라체 (툴팁)
  faith_allows_slave_soldiers_tt: "당신의 [faith|E]은 [slave|E] 병사 모집을 허용함" # 해라체 (툴팁)
 

@@ -19,8 +19,6 @@
  carnx_slave_eunuch_court_position:0 "Eunuque esclave"
  carnx_slave_eunuch_court_position_desc:0 "L'$carnx_slave_eunuch_court_position$ est un fonctionnaire judiciaire influent qui est également un esclave ou un ancien esclave."
 
- hunt_can_hunt_parameter_tt:0 "[culture|E] est capable de Chasser"
-
  faith_or_culture_allows_polygamy_or_concubines_tt: "Votre [faith|E] ou [culture|E] autorise la polygamie ou les [concubines|E]"
  faith_allows_slave_soldiers_tt: "Votre [faith|E] autorise le recrutement de soldats [slave|E]"
 
