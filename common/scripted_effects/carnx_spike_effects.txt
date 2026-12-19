@@ -1,6 +1,7 @@
 ﻿# SPIKE: temporary, to verify the Slave Economy mechanism
-# Syncs the demand and supply buildings of the slave district with the holding's vanilla
+# Syncs the entrepot relay, demand, and supply buildings of the slave district with the holding's vanilla
 # districts. For the spike, only these districts are mapped:
+# - entrepot_location_district: entrepot_relay, added first so that it gets a building slot
 # - household_district: household_demand
 # - military_district: military_demand, or military_supply in slave exporting cultures
 # - market_district: market_demand, or market_supply in slave exporting cultures
@@ -22,11 +23,13 @@ carnx_spike_sync_slave_district_effect = {
 		}
 		set_variable = carnx_spike_syncing
 		# Remove first, to free building slots
+		carnx_spike_sync_remove_building_effect = { BUILDING = carnx_spike_entrepot_relay }
 		carnx_spike_sync_remove_building_effect = { BUILDING = carnx_spike_household_demand }
 		carnx_spike_sync_remove_building_effect = { BUILDING = carnx_spike_military_demand }
 		carnx_spike_sync_remove_building_effect = { BUILDING = carnx_spike_military_supply }
 		carnx_spike_sync_remove_building_effect = { BUILDING = carnx_spike_market_demand }
 		carnx_spike_sync_remove_building_effect = { BUILDING = carnx_spike_market_supply }
+		carnx_spike_sync_add_building_effect = { BUILDING = carnx_spike_entrepot_relay }
 		carnx_spike_sync_add_building_effect = { BUILDING = carnx_spike_household_demand }
 		carnx_spike_sync_add_building_effect = { BUILDING = carnx_spike_military_demand }
 		carnx_spike_sync_add_building_effect = { BUILDING = carnx_spike_military_supply }
@@ -121,5 +124,29 @@ carnx_spike_sync_add_building_effect = {
 			}
 			downgrade_building_effect = $BUILDING$_1
 		}
+	}
+}
+
+# Adds a level 2 slave district to every trade market capital that has at least one mapped district,
+# to see how the AI trades slaves
+# scope: none needed
+carnx_spike_add_slave_districts_effect = {
+	every_province = {
+		limit = {
+			carnx_spike_has_mapped_district_trigger = yes
+			NOT = { has_building_or_higher = carnx_spike_slave_district_01 }
+			barony.trade_market.trade_market_capital.title_province ?= this
+		}
+		set_variable = carnx_spike_syncing
+		add_province_modifier = carnx_spike_slave_district_modifier
+		add_regular_district = carnx_spike_slave_district
+		random_built_regular_district = {
+			limit = {
+				has_building_or_higher = carnx_spike_slave_district_01
+			}
+			upgrade_building_effect = carnx_spike_slave_district_01
+		}
+		remove_variable = carnx_spike_syncing
+		carnx_spike_sync_slave_district_effect = yes
 	}
 }

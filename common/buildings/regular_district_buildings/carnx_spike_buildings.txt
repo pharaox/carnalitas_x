@@ -353,3 +353,79 @@ carnx_spike_market_supply_3 = {
 		base = 0
 	}
 }
+
+# Entrepot relay building, like vanilla's entrepot buildings: its need can only be met by imports, and
+# the imported slaves are resold
+carnx_spike_entrepot_relay_1 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 5
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	next_building = carnx_spike_entrepot_relay_2
+	type_icon = "regular_buildings/mercers_entrepot.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_entrepot_relay_2 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 10
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	next_building = carnx_spike_entrepot_relay_3
+	type_icon = "regular_buildings/mercers_entrepot.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_spike_entrepot_relay_3 = {
+	construction_time = construction_time_6_months
+	cost_gold = premium_building_cost_tier_1
+	can_construct_potential = {
+		has_variable = carnx_spike_syncing
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 20
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	type_icon = "regular_buildings/mercers_entrepot.dds"
+	ai_value = {
+		base = 0
+	}
+}

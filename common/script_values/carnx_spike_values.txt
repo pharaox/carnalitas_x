@@ -2,6 +2,19 @@
 # The target level of a building of the slave district: the combined building level of the districts
 # mapped to it / 2, rounded up, at most 3, or 0 if the holding has none of them
 # root: a province
+carnx_spike_entrepot_relay_target_level = {
+	value = 0
+	if = {
+		limit = { has_entrepot_district = yes }
+		entrepot_district = {
+			add = combined_building_level
+		}
+	}
+	divide = 2
+	ceiling = yes
+	max = 3
+}
+
 carnx_spike_household_demand_target_level = {
 	value = 0
 	every_built_regular_district = {

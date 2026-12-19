@@ -15,3 +15,16 @@ carnx_spike_is_slave_exporter_trigger = {
 		}
 	}
 }
+
+# Does the province have at least one vanilla district mapped to a building of the slave district?
+# root: a province
+carnx_spike_has_mapped_district_trigger = {
+	OR = {
+		carnx_spike_entrepot_relay_target_level >= 1
+		carnx_spike_household_demand_target_level >= 1
+		carnx_spike_military_demand_target_level >= 1
+		carnx_spike_military_supply_target_level >= 1
+		carnx_spike_market_demand_target_level >= 1
+		carnx_spike_market_supply_target_level >= 1
+	}
+}

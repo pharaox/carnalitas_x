@@ -2,6 +2,7 @@
 # - select_barony_title_in_realm: selecting a barony of the domain in a decision
 # - Encourage Slavery: adds the slave district, or upgrades its main building
 # - Discourage Slavery: downgrades the main building, or removes the district at level 1
+# - Spread Slavery: adds slave districts to trade market capitals everywhere, to test AI trade routes
 carnx_spike_encourage_slavery_decision = {
 	desc = carnx_spike_encourage_slavery_decision_desc
 
@@ -112,6 +113,30 @@ carnx_spike_discourage_slavery_decision = {
 			}
 			remove_variable = carnx_spike_syncing
 			carnx_spike_sync_slave_district_effect = yes
+		}
+	}
+
+	ai_check_interval = 0
+	ai_will_do = {
+		base = 0
+	}
+}
+
+carnx_spike_spread_slavery_decision = {
+	desc = carnx_spike_spread_slavery_decision_desc
+
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/market_east.dds"
+	}
+
+	is_shown = {
+		is_landed = yes
+	}
+
+	effect = {
+		custom_tooltip = carnx_spike_spread_slavery_decision_effect_tt
+		hidden_effect = {
+			carnx_spike_add_slave_districts_effect = yes
 		}
 	}
 
