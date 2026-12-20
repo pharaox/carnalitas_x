@@ -1,3 +1,12 @@
 ﻿l_english:
  carnx_tradition_placeholder_name:0 "Placeholder Tradition"
  carnx_tradition_placeholder_desc:0 "This is a placeholder tradition to avoid errors in error.log."
+
+ carnx_tradition_slave_traders_name: "Slave Traders"
+ carnx_tradition_slave_traders_desc: "For generations, this culture has sold captives to distant lands. Its warriors, merchants, and sailors all take their share."
+ carnx_tradition_slave_traders_rite_tt: "$carn_doctrine_other_slavery_name$ must not be [criminal|E] in the [faith|E] of the [culture_head|E]"
+ culture_parameter_carnx_slave_exporter: "Military, market, and port [districts|E] supply [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon] in a [holding|E] with a $carnx_slave_district$"
+ culture_parameter_carnx_slavery_tolerant: "[slavery|E] is tolerated, [holdings|E] are more likely to start with a $carnx_slave_district$"
+
+ carnx_innovation_slave_labor: "Slave Labor"
+ carnx_innovation_slave_labor_desc: "In our lands, slaves work next to free people in fields, workshops, and households. It has always been so, and few think to question it."

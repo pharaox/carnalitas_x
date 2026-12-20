@@ -1,0 +1,439 @@
+﻿# Adds the slave district and its slot
+carnx_add_slave_district_effect = {
+	add_province_modifier = carnx_slave_district_modifier
+	add_regular_district = carnx_slave_district
+}
+
+# Removes the slave district and its slot
+carnx_remove_slave_district_effect = {
+	remove_district_type = carnx_slave_district
+	remove_province_modifier = carnx_slave_district_modifier
+}
+
+# Upgrades the main building of the slave district by one level
+carnx_upgrade_slave_district_effect = {
+	set_variable = carnx_syncing_slave_district
+	random_built_regular_district = {
+		limit = { has_building_or_higher = carnx_slave_district_01 }
+		upgrade_building_effect = carnx_slave_district_01
+	}
+	remove_variable = carnx_syncing_slave_district
+}
+
+# Downgrades the main building of the slave district by one level, by rebuilding the district
+carnx_downgrade_slave_district_effect = {
+	show_as_tooltip = {
+		random_built_regular_district = {
+			limit = { has_building_or_higher = carnx_slave_district_01 }
+			downgrade_building_effect = carnx_slave_district_01
+		}
+	}
+	hidden_effect = {
+		save_temporary_scope_value_as = {
+			name = target_level
+			value = {
+				value = carnx_slave_district_level_value
+				subtract = 1
+			}
+		}
+		remove_district_type = carnx_slave_district
+		add_regular_district = carnx_slave_district
+		carnx_upgrade_slave_district_to_level_effect = { LEVEL = scope:target_level }
+	}
+}
+
+# Upgrades the main building of the slave district to LEVEL
+carnx_upgrade_slave_district_to_level_effect = {
+	while = {
+		limit = {
+			carnx_slave_district_level_value >= 1
+			carnx_slave_district_level_value < $LEVEL$
+		}
+		carnx_upgrade_slave_district_effect = yes
+	}
+}
+
+# Removes the slave district and its slot until the holding is converted
+carnx_pre_convert_holding_effect = {
+	if = {
+		limit = { carnx_has_slave_district_modifier_trigger = yes }
+		set_variable = {
+			name = carnx_slave_district_level
+			value = carnx_slave_district_level_value
+		}
+		carnx_remove_slave_district_effect = yes
+		carnx_recalculate_building_level_effect = { VARIABLE = tribal_to_feudal_building_level }
+		carnx_recalculate_building_level_effect = { VARIABLE = tribal_to_mandala_building_level }
+		carnx_recalculate_building_level_effect = { VARIABLE = generic_to_mandala_building_level }
+		trigger_event = {
+			on_action = carnx_on_holding_converted
+			days = 1
+		}
+	}
+}
+
+# Recalculates the building levels that a conversion has stored in VARIABLE
+carnx_recalculate_building_level_effect = {
+	if = {
+		limit = { has_variable = $VARIABLE$ }
+		set_variable = {
+			name = $VARIABLE$
+			value = combined_building_level
+			days = 1
+		}
+	}
+}
+
+# Adds the slave district and its slot back at the stored level
+carnx_post_convert_holding_effect = {
+	if = {
+		limit = { carnx_can_add_slave_district_trigger = yes }
+		carnx_add_slave_district_effect = yes
+		carnx_upgrade_slave_district_to_level_effect = { LEVEL = var:carnx_slave_district_level }
+		carnx_sync_slave_district_buildings_effect = yes
+		carnx_debug_log_effect = { MSG = carnx_debug_msg_slave_district_restored }
+	}
+	remove_variable = carnx_slave_district_level
+}
+
+# Matches the buildings of the slave district to the other districts of the holding
+carnx_sync_slave_district_buildings_effect = {
+	if = {
+		limit = { carnx_slave_district_level_value >= 1 }
+		set_variable = carnx_syncing_slave_district
+		random_built_regular_district = {
+			limit = { has_building_or_higher = carnx_slave_district_01 }
+			save_temporary_scope_as = district
+		}
+		while = {
+			limit = {
+				OR = {
+					carnx_built_slave_buildings_value > carnx_slave_district_slots_value
+					carnx_min_built_slave_building_priority_value = 0
+				}
+			}
+			carnx_remove_min_priority_slave_building_effect = yes
+		}
+		while = {
+			limit = {
+				carnx_built_slave_buildings_value < carnx_slave_district_slots_value
+				carnx_max_missing_slave_building_priority_value > 0
+			}
+			carnx_add_max_priority_slave_building_effect = yes
+		}
+		carnx_level_slave_buildings_effect = yes
+		remove_variable = carnx_syncing_slave_district
+	}
+}
+
+# Adds the missing building with the highest priority
+carnx_add_max_priority_slave_building_effect = {
+	save_temporary_scope_value_as = {
+		name = priority
+		value = carnx_max_missing_slave_building_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_entrepot_relay_1 }
+			carnx_entrepot_relay_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_entrepot_relay }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_military_supply_1 }
+			carnx_military_supply_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_military_supply }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_market_supply_1 }
+			carnx_market_supply_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_market_supply }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_household_demand_1 }
+			carnx_household_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_household_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_military_demand_1 }
+			carnx_military_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_military_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_market_demand_1 }
+			carnx_market_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_market_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_field_demand_1 }
+			carnx_field_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_field_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_mine_demand_1 }
+			carnx_mine_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_mine_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_craft_demand_1 }
+			carnx_craft_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_craft_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_temple_demand_1 }
+			carnx_temple_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_temple_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_entertainment_demand_1 }
+			carnx_entertainment_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_entertainment_demand }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_labor_demand_1 }
+			carnx_labor_demand_priority_value >= scope:priority
+		}
+		carnx_add_slave_building_effect = { BUILDING = carnx_labor_demand }
+	}
+}
+
+# Removes the building with the lowest priority, in reverse order to undo the last addition
+carnx_remove_min_priority_slave_building_effect = {
+	save_temporary_scope_value_as = {
+		name = priority
+		value = carnx_min_built_slave_building_priority_value
+	}
+	if = {
+		limit = {
+			has_building_or_higher = carnx_labor_demand_1
+			carnx_labor_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_labor_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_entertainment_demand_1
+			carnx_entertainment_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_entertainment_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_temple_demand_1
+			carnx_temple_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_temple_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_craft_demand_1
+			carnx_craft_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_craft_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_mine_demand_1
+			carnx_mine_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_mine_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_field_demand_1
+			carnx_field_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_field_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_market_demand_1
+			carnx_market_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_market_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_military_demand_1
+			carnx_military_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_military_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_household_demand_1
+			carnx_household_demand_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_household_demand }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_market_supply_1
+			carnx_market_supply_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_market_supply }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_military_supply_1
+			carnx_military_supply_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_military_supply }
+	}
+	else_if = {
+		limit = {
+			has_building_or_higher = carnx_entrepot_relay_1
+			carnx_entrepot_relay_priority_value <= scope:priority
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_entrepot_relay }
+	}
+}
+
+# Adds BUILDING at level 1
+carnx_add_slave_building_effect = {
+	scope:district = { add_building = $BUILDING$_1 }
+}
+
+# Downgrades BUILDING to level 1, and then removes it
+carnx_remove_slave_building_effect = {
+	scope:district = {
+		while = {
+			limit = { has_building_or_higher = $BUILDING$_2 }
+			downgrade_building_effect = $BUILDING$_1
+		}
+		remove_building = $BUILDING$_1
+	}
+}
+
+# Levels all buildings of the slave district
+carnx_level_slave_buildings_effect = {
+	carnx_level_slave_building_effect = { BUILDING = carnx_entrepot_relay }
+	carnx_level_slave_building_effect = { BUILDING = carnx_military_supply }
+	carnx_level_slave_building_effect = { BUILDING = carnx_market_supply }
+	carnx_level_slave_building_effect = { BUILDING = carnx_household_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_military_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_market_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_field_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_mine_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_craft_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_temple_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_entertainment_demand }
+	carnx_level_slave_building_effect = { BUILDING = carnx_labor_demand }
+}
+
+# Upgrades or downgrades BUILDING to match the districts mapped to it
+carnx_level_slave_building_effect = {
+	if = {
+		limit = { has_building_or_higher = $BUILDING$_1 }
+		save_temporary_scope_value_as = {
+			name = building_level
+			value = {
+				value = $BUILDING$_combined_level_value
+				divide = carnx_combined_levels_per_building_level_value
+				ceiling = yes
+				max = 5
+			}
+		}
+		scope:district = {
+			while = {
+				limit = {
+					OR = {
+						AND = {
+							scope:building_level > 1
+							has_building = $BUILDING$_1
+						}
+						AND = {
+							scope:building_level > 2
+							has_building = $BUILDING$_2
+						}
+						AND = {
+							scope:building_level > 3
+							has_building = $BUILDING$_3
+						}
+						AND = {
+							scope:building_level > 4
+							has_building = $BUILDING$_4
+						}
+					}
+				}
+				upgrade_building_effect = $BUILDING$_1
+			}
+			while = {
+				limit = {
+					OR = {
+						AND = {
+							scope:building_level < 2
+							has_building = $BUILDING$_2
+						}
+						AND = {
+							scope:building_level < 3
+							has_building = $BUILDING$_3
+						}
+						AND = {
+							scope:building_level < 4
+							has_building = $BUILDING$_4
+						}
+						AND = {
+							scope:building_level < 5
+							has_building = $BUILDING$_5
+						}
+					}
+				}
+				downgrade_building_effect = $BUILDING$_1
+			}
+		}
+	}
+}
+
+# Sets up the cultures and the slave districts at game start
+carnx_set_up_slave_trade_effect = {
+	every_culture_global = {
+		limit = {
+			carnx_is_slavery_tolerant_historical_trigger = yes
+			NOT = { has_innovation = carnx_innovation_slave_labor }
+		}
+		add_innovation = carnx_innovation_slave_labor
+	}
+	every_culture_global = {
+		limit = {
+			carnx_is_slave_exporter_historical_trigger = yes
+			NOT = { has_cultural_tradition = carnx_tradition_slave_traders }
+		}
+		add_culture_tradition = carnx_tradition_slave_traders
+		remove_variable = tradition_cooldown
+	}
+	every_province = {
+		limit = { carnx_can_add_slave_district_trigger = yes }
+		save_temporary_scope_value_as = {
+			name = starting_level
+			value = carnx_slave_district_starting_level_value
+		}
+		if = {
+			limit = { scope:starting_level >= 1 }
+			carnx_add_slave_district_effect = yes
+			carnx_upgrade_slave_district_to_level_effect = { LEVEL = scope:starting_level }
+			carnx_sync_slave_district_buildings_effect = yes
+		}
+	}
+}

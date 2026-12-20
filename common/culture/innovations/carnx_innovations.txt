@@ -1,0 +1,25 @@
+﻿# Enables tolerance of slavery, can't spread to other cultures
+carnx_innovation_slave_labor = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = "gfx/interface/icons/culture_innovations/gdp_innovation_miner.dds"
+
+	potential = {
+		has_innovation = carnx_innovation_slave_labor
+	}
+
+	parameters = {
+		carnx_slavery_tolerant = yes
+	}
+
+	flag = global_regional
+	flag = tribal_era_regional
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+	ai_weight_for_spread = {
+		value = 0
+	}
+}

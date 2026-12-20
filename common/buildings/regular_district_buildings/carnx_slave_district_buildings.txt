@@ -1,0 +1,1476 @@
+﻿# Represents slave trade and ownership in the holding, sets the slots for the other buildings
+carnx_slave_district_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+	province_modifier = {
+		building_slots_for_host_district = carnx_slave_district_slots_tier_1_value
+		control_baseline_add = carnx_slave_district_control_tier_1_value
+		popular_opinion_add = carnx_slave_district_popular_opinion_tier_1_value
+	}
+	next_building = carnx_slave_district_02
+	type_icon = "district_buildings/carnx_slave_district.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_slave_district_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_upgrade_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_modifier = {
+		building_slots_for_host_district = carnx_slave_district_slots_tier_2_value
+		control_baseline_add = carnx_slave_district_control_tier_2_value
+		popular_opinion_add = carnx_slave_district_popular_opinion_tier_2_value
+	}
+	next_building = carnx_slave_district_03
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_slave_district_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_upgrade_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_modifier = {
+		building_slots_for_host_district = carnx_slave_district_slots_tier_3_value
+		control_baseline_add = carnx_slave_district_control_tier_3_value
+		popular_opinion_add = carnx_slave_district_popular_opinion_tier_3_value
+	}
+	next_building = carnx_slave_district_04
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_slave_district_04 = {
+	construction_time = district_tier_4_construction_time
+	cost_gold = district_tier_4_cost
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_upgrade_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_modifier = {
+		building_slots_for_host_district = carnx_slave_district_slots_tier_4_value
+		control_baseline_add = carnx_slave_district_control_tier_4_value
+		popular_opinion_add = carnx_slave_district_popular_opinion_tier_4_value
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Resells slaves imported from other markets
+carnx_entrepot_relay_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		not_rite_parameter = other_slavery_illegal
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	next_building = carnx_entrepot_relay_2
+	type_icon = "district_buildings/entrepot_district.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entrepot_relay_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		not_rite_parameter = other_slavery_illegal
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 10
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	next_building = carnx_entrepot_relay_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entrepot_relay_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		not_rite_parameter = other_slavery_illegal
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 20
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	next_building = carnx_entrepot_relay_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entrepot_relay_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		not_rite_parameter = other_slavery_illegal
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 30
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	next_building = carnx_entrepot_relay_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entrepot_relay_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = entrepot_need_amount
+		not_rite_parameter = other_slavery_illegal
+		skip_internal_fulfillment = yes
+		can_be_filled_multiple_times = 40
+		modifiers = {
+			province_modifier = {
+				trade_good_carnx_slaves_production_flat = entrepot_need_amount
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Supplies slaves captured in raids and wars
+carnx_military_supply_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_1_value
+	}
+	next_building = carnx_military_supply_2
+	type_icon = "regular_buildings/warrior_lodges.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_supply_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
+	}
+	next_building = carnx_military_supply_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_supply_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
+	}
+	next_building = carnx_military_supply_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_supply_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
+	}
+	next_building = carnx_military_supply_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_supply_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_5_value
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Supplies slaves sold on the local market
+carnx_market_supply_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_1_value
+	}
+	next_building = carnx_market_supply_2
+	type_icon = "regular_buildings/wholesale_market.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_supply_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
+	}
+	next_building = carnx_market_supply_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_supply_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
+	}
+	next_building = carnx_market_supply_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_supply_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
+	}
+	next_building = carnx_market_supply_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_supply_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	province_rite_modifier = {
+		not_parameter = other_slavery_illegal
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_5_value
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves in courts and noble households
+carnx_household_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = carnx_household_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_household_demand_2
+	type_icon = "regular_buildings/royal_inner_court.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_household_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = carnx_household_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_household_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_household_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = carnx_household_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_household_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_household_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = carnx_household_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_household_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_household_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			character_modifier = {
+				monthly_prestige = carnx_household_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves in garrisons and armies
+carnx_military_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				levy_size = carnx_military_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_military_demand_2
+	type_icon = "regular_buildings/mustering_grounds.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				levy_size = carnx_military_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_military_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				levy_size = carnx_military_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_military_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				levy_size = carnx_military_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_military_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_military_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				levy_size = carnx_military_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves bought on the local market
+carnx_market_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = carnx_market_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_market_demand_2
+	type_icon = "regular_buildings/day_market.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = carnx_market_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_market_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = carnx_market_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_market_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = carnx_market_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_market_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_market_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_commerce_tax = carnx_market_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves on farms and estates
+carnx_field_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				food_supply_add = carnx_field_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_field_demand_2
+	type_icon = "regular_buildings/farm_estates.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_field_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				food_supply_add = carnx_field_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_field_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_field_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				food_supply_add = carnx_field_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_field_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_field_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				food_supply_add = carnx_field_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_field_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_field_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				food_supply_add = carnx_field_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves in mines, quarries, and salt works
+carnx_mine_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				mining_tax_mult = carnx_mine_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_mine_demand_2
+	type_icon = "regular_buildings/tunnelers_guild.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_mine_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				mining_tax_mult = carnx_mine_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_mine_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_mine_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				mining_tax_mult = carnx_mine_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_mine_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_mine_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				mining_tax_mult = carnx_mine_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_mine_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_mine_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				mining_tax_mult = carnx_mine_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves in workshops
+carnx_craft_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = carnx_craft_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_craft_demand_2
+	type_icon = "regular_buildings/tool_smithy.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_craft_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = carnx_craft_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_craft_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_craft_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = carnx_craft_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_craft_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_craft_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = carnx_craft_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_craft_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_craft_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = carnx_craft_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves owned by temples
+carnx_temple_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = carnx_temple_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_temple_demand_2
+	type_icon = "regular_buildings/temple_viharas.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_temple_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = carnx_temple_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_temple_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_temple_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = carnx_temple_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_temple_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_temple_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = carnx_temple_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_temple_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_temple_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_religious_tax = carnx_temple_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves trained as entertainers
+carnx_entertainment_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_entertainment_demand_2
+	type_icon = "regular_buildings/performance_stage.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entertainment_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_entertainment_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entertainment_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_entertainment_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entertainment_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_entertainment_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_entertainment_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}
+
+# Represents slaves in construction, ports, forestry, and fishing
+carnx_labor_demand_1 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_1_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = carnx_labor_demand_bonus_tier_1_value
+			}
+		}
+	}
+	next_building = carnx_labor_demand_2
+	type_icon = "regular_buildings/seasonal_labor_quarters.dds"
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_labor_demand_2 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_2_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = carnx_labor_demand_bonus_tier_2_value
+			}
+		}
+	}
+	next_building = carnx_labor_demand_3
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_labor_demand_3 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_3_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = carnx_labor_demand_bonus_tier_3_value
+			}
+		}
+	}
+	next_building = carnx_labor_demand_4
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_labor_demand_4 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_4_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = carnx_labor_demand_bonus_tier_4_value
+			}
+		}
+	}
+	next_building = carnx_labor_demand_5
+	ai_value = {
+		base = 0
+	}
+}
+
+carnx_labor_demand_5 = {
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		custom_tooltip = {
+			text = carnx_slave_district_building_tt
+			has_variable = carnx_syncing_slave_district
+		}
+	}
+	trade_good_need = {
+		trade_good = trade_good_carnx_slaves
+		amount = carnx_slave_demand_tier_5_value
+		not_rite_parameter = other_slavery_illegal
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = carnx_labor_demand_bonus_tier_5_value
+			}
+		}
+	}
+	ai_value = {
+		base = 0
+	}
+}

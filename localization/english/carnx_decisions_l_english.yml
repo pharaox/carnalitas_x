@@ -10,3 +10,15 @@
  carnx_buy_foreign_slaves_decision_tooltip:0 "Slave traders from foreign lands will arrive with some slaves for sale."
  carnx_buy_foreign_slaves_decision.tt:0 "$carnx_buy_foreign_slaves_decision_tooltip$"
  carnx_buy_foreign_slaves_decision_confirm:0 "Buy Foreign Slaves"
+
+ carnx_encourage_slavery_decision: "Encourage Slavery"
+ carnx_encourage_slavery_decision_desc: "Slaves could do much of the work in my [holdings|E]. With financial incentives and favorable laws, I can encourage the trade and ownership of slaves in one of them."
+ carnx_encourage_slavery_decision_tooltip: "Adds a $carnx_slave_district$ to a [holding|E] of your [domain|E], or upgrades it. Its [buildings|E] need or supply [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon], depending on the other [districts|E] of the [holding|E]."
+ carnx_encourage_slavery_decision_confirm: "Encourage Slavery"
+ carnx_encourage_slavery_decision_select_barony_tt: "You must select a [holding|E] of your [domain|E] where you can add or upgrade a $carnx_slave_district$"
+
+ carnx_discourage_slavery_decision: "Discourage Slavery"
+ carnx_discourage_slavery_decision_desc: "Slavery breeds discontent and unrest. With higher taxes and stricter laws, I can discourage the trade and ownership of slaves in one of my [holdings|E]."
+ carnx_discourage_slavery_decision_tooltip: "Downgrades the $carnx_slave_district$ in a [holding|E] of your [domain|E], or removes it if it can't be downgraded."
+ carnx_discourage_slavery_decision_confirm: "Discourage Slavery"
+ carnx_discourage_slavery_decision_select_barony_tt: "You must select a [holding|E] of your [domain|E] where you can downgrade or remove a $carnx_slave_district$"

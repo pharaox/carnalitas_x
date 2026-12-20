@@ -1,0 +1,60 @@
+﻿# Enables the supply of slaves from military, market, and port districts
+carnx_tradition_slave_traders = {
+	category = societal
+
+	layers = {
+		0 = steward
+		1 = mena
+		4 = carnx_chain.dds
+	}
+
+	is_shown = {
+		NOT = { has_game_rule = carn_slavery_content_disabled }
+	}
+
+	can_pick = {
+		custom_tooltip = {
+			text = carnx_tradition_slave_traders_rite_tt
+			scope:character = { carnx_is_slave_trade_legal_trigger = yes }
+		}
+	}
+
+	parameters = {
+		carnx_slave_exporter = yes
+		carnx_slavery_tolerant = yes
+	}
+
+	character_modifier = {
+		max_loot_mult = 0.25
+	}
+
+	culture_modifier = {
+		cultural_acceptance_gain_mult = -0.25
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = carnx_tradition_slave_traders }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 10
+	}
+}

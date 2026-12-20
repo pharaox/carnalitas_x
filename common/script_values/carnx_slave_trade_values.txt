@@ -1,0 +1,816 @@
+﻿# Main building
+carnx_slave_district_slots_tier_1_value = 1
+carnx_slave_district_slots_tier_2_value = 2
+carnx_slave_district_slots_tier_3_value = 4
+carnx_slave_district_slots_tier_4_value = 7
+
+carnx_slave_district_control_tier_1_value = -3
+carnx_slave_district_control_tier_2_value = -6
+carnx_slave_district_control_tier_3_value = -9
+carnx_slave_district_control_tier_4_value = -12
+
+carnx_slave_district_popular_opinion_tier_1_value = -3
+carnx_slave_district_popular_opinion_tier_2_value = -6
+carnx_slave_district_popular_opinion_tier_3_value = -9
+carnx_slave_district_popular_opinion_tier_4_value = -12
+
+# Supply and demand
+carnx_slave_supply_tier_1_value = 40
+carnx_slave_supply_tier_2_value = 80
+carnx_slave_supply_tier_3_value = 120
+carnx_slave_supply_tier_4_value = 160
+carnx_slave_supply_tier_5_value = 200
+
+carnx_slave_demand_tier_1_value = 5
+carnx_slave_demand_tier_2_value = 10
+carnx_slave_demand_tier_3_value = 15
+carnx_slave_demand_tier_4_value = 20
+carnx_slave_demand_tier_5_value = 25
+
+# Demand bonuses
+@household_bonus = 0.01
+@military_bonus = 0.025
+@market_bonus = 0.05
+@field_bonus = 2.5
+@mine_bonus = 0.01
+@craft_bonus = 0.005
+@temple_bonus = 0.1
+@entertainment_bonus = 0.1
+@labor_bonus = 5
+
+carnx_household_demand_bonus_tier_1_value = @[household_bonus * 1]
+carnx_household_demand_bonus_tier_2_value = @[household_bonus * 2]
+carnx_household_demand_bonus_tier_3_value = @[household_bonus * 3]
+carnx_household_demand_bonus_tier_4_value = @[household_bonus * 4]
+carnx_household_demand_bonus_tier_5_value = @[household_bonus * 5]
+
+carnx_military_demand_bonus_tier_1_value = @[military_bonus * 1]
+carnx_military_demand_bonus_tier_2_value = @[military_bonus * 2]
+carnx_military_demand_bonus_tier_3_value = @[military_bonus * 3]
+carnx_military_demand_bonus_tier_4_value = @[military_bonus * 4]
+carnx_military_demand_bonus_tier_5_value = @[military_bonus * 5]
+
+carnx_market_demand_bonus_tier_1_value = @[market_bonus * 1]
+carnx_market_demand_bonus_tier_2_value = @[market_bonus * 2]
+carnx_market_demand_bonus_tier_3_value = @[market_bonus * 3]
+carnx_market_demand_bonus_tier_4_value = @[market_bonus * 4]
+carnx_market_demand_bonus_tier_5_value = @[market_bonus * 5]
+
+carnx_field_demand_bonus_tier_1_value = @[field_bonus * 1]
+carnx_field_demand_bonus_tier_2_value = @[field_bonus * 2]
+carnx_field_demand_bonus_tier_3_value = @[field_bonus * 3]
+carnx_field_demand_bonus_tier_4_value = @[field_bonus * 4]
+carnx_field_demand_bonus_tier_5_value = @[field_bonus * 5]
+
+carnx_mine_demand_bonus_tier_1_value = @[mine_bonus * 1]
+carnx_mine_demand_bonus_tier_2_value = @[mine_bonus * 2]
+carnx_mine_demand_bonus_tier_3_value = @[mine_bonus * 3]
+carnx_mine_demand_bonus_tier_4_value = @[mine_bonus * 4]
+carnx_mine_demand_bonus_tier_5_value = @[mine_bonus * 5]
+
+carnx_craft_demand_bonus_tier_1_value = @[craft_bonus * 1]
+carnx_craft_demand_bonus_tier_2_value = @[craft_bonus * 2]
+carnx_craft_demand_bonus_tier_3_value = @[craft_bonus * 3]
+carnx_craft_demand_bonus_tier_4_value = @[craft_bonus * 4]
+carnx_craft_demand_bonus_tier_5_value = @[craft_bonus * 5]
+
+carnx_temple_demand_bonus_tier_1_value = @[temple_bonus * 1]
+carnx_temple_demand_bonus_tier_2_value = @[temple_bonus * 2]
+carnx_temple_demand_bonus_tier_3_value = @[temple_bonus * 3]
+carnx_temple_demand_bonus_tier_4_value = @[temple_bonus * 4]
+carnx_temple_demand_bonus_tier_5_value = @[temple_bonus * 5]
+
+carnx_entertainment_demand_bonus_tier_1_value = @[entertainment_bonus * 1]
+carnx_entertainment_demand_bonus_tier_2_value = @[entertainment_bonus * 2]
+carnx_entertainment_demand_bonus_tier_3_value = @[entertainment_bonus * 3]
+carnx_entertainment_demand_bonus_tier_4_value = @[entertainment_bonus * 4]
+carnx_entertainment_demand_bonus_tier_5_value = @[entertainment_bonus * 5]
+
+carnx_labor_demand_bonus_tier_1_value = @[labor_bonus * 1]
+carnx_labor_demand_bonus_tier_2_value = @[labor_bonus * 2]
+carnx_labor_demand_bonus_tier_3_value = @[labor_bonus * 3]
+carnx_labor_demand_bonus_tier_4_value = @[labor_bonus * 4]
+carnx_labor_demand_bonus_tier_5_value = @[labor_bonus * 5]
+
+# Combined levels of the districts mapped to each building
+carnx_combined_levels_per_building_level_value = 5
+
+carnx_entrepot_relay_combined_level_value = {
+	value = 0
+	if = {
+		limit = { has_entrepot_district = yes }
+		entrepot_district = {
+			add = combined_building_level
+		}
+	}
+}
+
+carnx_military_supply_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = {
+			OR = {
+				has_building_or_higher = pb_tribal_military_01
+				has_building_or_higher = pb_tribal_wanua_01
+			}
+		}
+		add = combined_building_level
+	}
+	if = {
+		limit = { carnx_is_slave_exporter_trigger = yes }
+		every_built_regular_district = {
+			limit = {
+				OR = {
+					has_building_or_higher = pb_military_01
+					has_building_or_higher = pb_border_forts_01
+				}
+			}
+			add = combined_building_level
+		}
+	}
+}
+
+carnx_market_supply_combined_level_value = {
+	value = 0
+	if = {
+		limit = { carnx_is_slave_exporter_trigger = yes }
+		every_built_regular_district = {
+			limit = {
+				OR = {
+					has_building_or_higher = pb_market_01
+					has_building_or_higher = pb_port_01
+				}
+			}
+			add = combined_building_level
+		}
+	}
+}
+
+carnx_household_demand_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = {
+			OR = {
+				has_building_or_higher = pb_royal_palace_01
+				has_building_or_higher = pb_bureaucratic_01
+				has_building_or_higher = pb_patrician_01
+			}
+		}
+		add = combined_building_level
+	}
+}
+
+carnx_military_demand_combined_level_value = {
+	value = 0
+	if = {
+		limit = { carnx_is_slave_exporter_trigger = no }
+		every_built_regular_district = {
+			limit = {
+				OR = {
+					has_building_or_higher = pb_military_01
+					has_building_or_higher = pb_border_forts_01
+				}
+			}
+			add = combined_building_level
+		}
+	}
+}
+
+carnx_market_demand_combined_level_value = {
+	value = 0
+	if = {
+		limit = { carnx_is_slave_exporter_trigger = no }
+		every_built_regular_district = {
+			limit = { has_building_or_higher = pb_market_01 }
+			add = combined_building_level
+		}
+	}
+}
+
+carnx_field_demand_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = {
+			OR = {
+				has_building_or_higher = pb_manor_houses_01
+				has_building_or_higher = pb_villages_01
+				has_building_or_higher = pb_tribal_economy_prestige_01
+			}
+		}
+		add = combined_building_level
+	}
+	# Resource districts that are not mapped to other buildings
+	if = {
+		limit = { has_resource_district = yes }
+		resource_district = {
+			if = {
+				limit = {
+					NOR = {
+						has_building_or_higher = mine_tier_1
+						has_building_or_higher = salt_resource_building_1
+						has_building_or_higher = stone_resource_building_1
+						has_building_or_higher = ceramics_resource_building_1
+						has_building_or_higher = forestry_resource_building_1
+						has_building_or_higher = fish_resource_building_1
+						has_building_or_higher = furs_resource_building_1
+						has_building_or_higher = ivory_resource_building_1
+						has_building_or_higher = amber_resource_building_1
+					}
+				}
+				add = combined_building_level
+			}
+		}
+	}
+}
+
+carnx_mine_demand_combined_level_value = {
+	value = 0
+	if = {
+		limit = { has_resource_district = yes }
+		resource_district = {
+			if = {
+				limit = {
+					OR = {
+						has_building_or_higher = mine_tier_1
+						has_building_or_higher = salt_resource_building_1
+						has_building_or_higher = stone_resource_building_1
+					}
+				}
+				add = combined_building_level
+			}
+		}
+	}
+}
+
+carnx_craft_demand_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = { has_building_or_higher = pb_guild_01 }
+		add = combined_building_level
+	}
+	if = {
+		limit = { has_resource_district = yes }
+		resource_district = {
+			if = {
+				limit = { has_building_or_higher = ceramics_resource_building_1 }
+				add = combined_building_level
+			}
+		}
+	}
+}
+
+carnx_temple_demand_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = {
+			OR = {
+				has_building_or_higher = pb_temple_01
+				has_building_or_higher = pb_religious_community_01
+				has_building_or_higher = pb_mandala_01
+			}
+		}
+		add = combined_building_level
+	}
+}
+
+carnx_entertainment_demand_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = { has_building_or_higher = pb_entertainment_01 }
+		add = combined_building_level
+	}
+}
+
+carnx_labor_demand_combined_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = {
+			OR = {
+				has_building_or_higher = pb_urban_housing_01
+				has_building_or_higher = pb_walls_01
+			}
+		}
+		add = combined_building_level
+	}
+	if = {
+		limit = { carnx_is_slave_exporter_trigger = no }
+		every_built_regular_district = {
+			limit = { has_building_or_higher = pb_port_01 }
+			add = combined_building_level
+		}
+	}
+	if = {
+		limit = { has_resource_district = yes }
+		resource_district = {
+			if = {
+				limit = {
+					OR = {
+						has_building_or_higher = forestry_resource_building_1
+						has_building_or_higher = fish_resource_building_1
+						has_building_or_higher = furs_resource_building_1
+						has_building_or_higher = ivory_resource_building_1
+						has_building_or_higher = amber_resource_building_1
+					}
+				}
+				add = combined_building_level
+			}
+		}
+	}
+}
+
+# Priorities of the buildings: relay, supply, demand, and then by combined level
+carnx_entrepot_relay_priority_value = {
+	value = carnx_entrepot_relay_combined_level_value
+	if = {
+		limit = { carnx_entrepot_relay_combined_level_value > 0 }
+		add = 2000
+	}
+}
+
+carnx_military_supply_priority_value = {
+	value = carnx_military_supply_combined_level_value
+	if = {
+		limit = { carnx_military_supply_combined_level_value > 0 }
+		add = 1000
+	}
+}
+
+carnx_market_supply_priority_value = {
+	value = carnx_market_supply_combined_level_value
+	if = {
+		limit = { carnx_market_supply_combined_level_value > 0 }
+		add = 1000
+	}
+}
+
+carnx_household_demand_priority_value = {
+	value = carnx_household_demand_combined_level_value
+}
+
+carnx_military_demand_priority_value = {
+	value = carnx_military_demand_combined_level_value
+}
+
+carnx_market_demand_priority_value = {
+	value = carnx_market_demand_combined_level_value
+}
+
+carnx_field_demand_priority_value = {
+	value = carnx_field_demand_combined_level_value
+}
+
+carnx_mine_demand_priority_value = {
+	value = carnx_mine_demand_combined_level_value
+}
+
+carnx_craft_demand_priority_value = {
+	value = carnx_craft_demand_combined_level_value
+}
+
+carnx_temple_demand_priority_value = {
+	value = carnx_temple_demand_combined_level_value
+}
+
+carnx_entertainment_demand_priority_value = {
+	value = carnx_entertainment_demand_combined_level_value
+}
+
+carnx_labor_demand_priority_value = {
+	value = carnx_labor_demand_combined_level_value
+}
+
+# Calculates the highest priority among the missing buildings
+carnx_max_missing_slave_building_priority_value = {
+	value = 0
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_entrepot_relay_1 }
+		}
+		min = carnx_entrepot_relay_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_military_supply_1 }
+		}
+		min = carnx_military_supply_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_market_supply_1 }
+		}
+		min = carnx_market_supply_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_household_demand_1 }
+		}
+		min = carnx_household_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_military_demand_1 }
+		}
+		min = carnx_military_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_market_demand_1 }
+		}
+		min = carnx_market_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_field_demand_1 }
+		}
+		min = carnx_field_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_mine_demand_1 }
+		}
+		min = carnx_mine_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_craft_demand_1 }
+		}
+		min = carnx_craft_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_temple_demand_1 }
+		}
+		min = carnx_temple_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_entertainment_demand_1 }
+		}
+		min = carnx_entertainment_demand_priority_value
+	}
+	if = {
+		limit = {
+			NOT = { has_building_or_higher = carnx_labor_demand_1 }
+		}
+		min = carnx_labor_demand_priority_value
+	}
+}
+
+# Calculates the lowest priority among the built buildings
+carnx_min_built_slave_building_priority_value = {
+	value = 10000
+	if = {
+		limit = { has_building_or_higher = carnx_entrepot_relay_1 }
+		max = carnx_entrepot_relay_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_military_supply_1 }
+		max = carnx_military_supply_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_market_supply_1 }
+		max = carnx_market_supply_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_household_demand_1 }
+		max = carnx_household_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_military_demand_1 }
+		max = carnx_military_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_market_demand_1 }
+		max = carnx_market_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_field_demand_1 }
+		max = carnx_field_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_mine_demand_1 }
+		max = carnx_mine_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_craft_demand_1 }
+		max = carnx_craft_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_temple_demand_1 }
+		max = carnx_temple_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_entertainment_demand_1 }
+		max = carnx_entertainment_demand_priority_value
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_labor_demand_1 }
+		max = carnx_labor_demand_priority_value
+	}
+}
+
+# Counts the buildings that the holding needs
+carnx_needed_slave_buildings_value = {
+	value = 0
+	if = {
+		limit = { carnx_entrepot_relay_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_military_supply_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_market_supply_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_household_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_military_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_market_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_field_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_mine_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_craft_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_temple_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_entertainment_demand_combined_level_value > 0 }
+		add = 1
+	}
+	if = {
+		limit = { carnx_labor_demand_combined_level_value > 0 }
+		add = 1
+	}
+}
+
+# Counts the buildings that the slave district has
+carnx_built_slave_buildings_value = {
+	value = 0
+	if = {
+		limit = { has_building_or_higher = carnx_entrepot_relay_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_military_supply_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_market_supply_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_household_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_military_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_market_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_field_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_mine_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_craft_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_temple_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_entertainment_demand_1 }
+		add = 1
+	}
+	if = {
+		limit = { has_building_or_higher = carnx_labor_demand_1 }
+		add = 1
+	}
+}
+
+# Calculates the level of the main building, 0 if there is no active slave district
+carnx_slave_district_level_value = {
+	value = 0
+	every_built_regular_district = {
+		limit = { has_building_or_higher = carnx_slave_district_01 }
+		add = 1
+		if = {
+			limit = { has_building_or_higher = carnx_slave_district_02 }
+			add = 1
+		}
+		if = {
+			limit = { has_building_or_higher = carnx_slave_district_03 }
+			add = 1
+		}
+		if = {
+			limit = { has_building_or_higher = carnx_slave_district_04 }
+			add = 1
+		}
+	}
+}
+
+# Calculates the building slots at the current level
+carnx_slave_district_slots_value = {
+	value = 0
+	if = {
+		limit = { carnx_slave_district_level_value = 1 }
+		add = carnx_slave_district_slots_tier_1_value
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 2 }
+		add = carnx_slave_district_slots_tier_2_value
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 3 }
+		add = carnx_slave_district_slots_tier_3_value
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 4 }
+		add = carnx_slave_district_slots_tier_4_value
+	}
+}
+
+# Calculates the lowest level with enough slots for all needed buildings
+carnx_slave_district_needed_level_value = {
+	value = 0
+	if = {
+		limit = { carnx_needed_slave_buildings_value > carnx_slave_district_slots_tier_3_value }
+		add = 4
+	}
+	else_if = {
+		limit = { carnx_needed_slave_buildings_value > carnx_slave_district_slots_tier_2_value }
+		add = 3
+	}
+	else_if = {
+		limit = { carnx_needed_slave_buildings_value > carnx_slave_district_slots_tier_1_value }
+		add = 2
+	}
+	else_if = {
+		limit = { carnx_needed_slave_buildings_value > 0 }
+		add = 1
+	}
+}
+
+# Calculates the highest level that can be reached, one above the needed level
+carnx_slave_district_max_level_value = {
+	value = carnx_slave_district_needed_level_value
+	if = {
+		limit = { carnx_slave_district_needed_level_value > 0 }
+		add = 1
+	}
+	max = 4
+}
+
+# Calculates the level at game start, 0 for no slave district
+carnx_slave_district_starting_level_value = {
+	value = -3
+	# Culture
+	if = {
+		limit = {
+			culture = { has_cultural_parameter = carnx_slavery_tolerant }
+		}
+		add = 2
+	}
+	# Faith
+	if = {
+		limit = {
+			rite = { rite_has_doctrine = carn_doctrine_other_slavery_accepted }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			rite = { rite_has_doctrine = carn_doctrine_same_slavery_accepted }
+		}
+		add = 1
+	}
+	# Importance
+	if = {
+		limit = { barony.trade_market.trade_market_capital.title_province ?= this }
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				carnx_entrepot_relay_combined_level_value > 0
+				carnx_military_supply_combined_level_value > 0
+				carnx_market_supply_combined_level_value > 0
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			province_owner ?= {
+				highest_held_title_tier >= tier_kingdom
+				capital_province ?= prev
+			}
+		}
+		add = 1
+	}
+	# Settlement size
+	if = {
+		limit = { province_size_level >= 7 }
+		add = 2
+	}
+	else_if = {
+		limit = { province_size_level >= 4 }
+		add = 1
+	}
+	# Prosperity
+	if = {
+		limit = {
+			county = { prosperity_level >= 20 }
+		}
+		add = 2
+	}
+	else_if = {
+		limit = {
+			county = { prosperity_level >= 10 }
+		}
+		add = 1
+	}
+	min = 0
+	max = carnx_slave_district_max_level_value
+}
+
+# Calculates the gold cost of adding or upgrading the slave district
+carnx_encourage_slavery_gold_cost_value = {
+	value = 0
+	if = {
+		limit = { carnx_slave_district_level_value = 0 }
+		add = district_tier_1_cost
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 1 }
+		add = district_tier_2_cost
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 2 }
+		add = district_tier_3_cost
+	}
+	else = {
+		add = district_tier_4_cost
+	}
+	multiply = 0.5
+}
+
+# Calculates the gold cost of removing or downgrading the slave district
+carnx_discourage_slavery_gold_cost_value = {
+	value = 0
+	if = {
+		limit = { carnx_slave_district_level_value = 4 }
+		add = district_tier_4_cost
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 3 }
+		add = district_tier_3_cost
+	}
+	else_if = {
+		limit = { carnx_slave_district_level_value = 2 }
+		add = district_tier_2_cost
+	}
+	else = {
+		add = district_tier_1_cost
+	}
+	multiply = 0.5
+}
+
+carnx_encourage_slavery_prestige_cost_value = 25
+carnx_discourage_slavery_prestige_cost_value = 25
+
+# Calculates the captives from a raid by its loot
+carnx_raid_captives_value = {
+	value = scope:raid_loot
+	divide = 10
+	ceiling = yes
+	min = 1
+	max = 10
+}

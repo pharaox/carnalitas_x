@@ -1,0 +1,877 @@
+﻿GetTradeGood = {
+	type = all
+
+	text = {
+		trigger = { this = trade_good_type:trade_good_alum }
+		localization_key = trade_good_alum_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_amber }
+		localization_key = trade_good_amber_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_beer }
+		localization_key = trade_good_beer_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_books_paper }
+		localization_key = trade_good_books_paper_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cattle }
+		localization_key = trade_good_cattle_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ceramics }
+		localization_key = trade_good_ceramics_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cheese }
+		localization_key = trade_good_cheese_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_copper }
+		localization_key = trade_good_copper_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cotton }
+		localization_key = trade_good_cotton_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_dyes }
+		localization_key = trade_good_dyes_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fish }
+		localization_key = trade_good_fish_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_flax }
+		localization_key = trade_good_flax_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fruit }
+		localization_key = trade_good_fruit_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_furs }
+		localization_key = trade_good_furs_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gems }
+		localization_key = trade_good_gems_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_glass }
+		localization_key = trade_good_glass_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gold }
+		localization_key = trade_good_gold_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_grain }
+		localization_key = trade_good_grain_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_hemp }
+		localization_key = trade_good_hemp_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_honey }
+		localization_key = trade_good_honey_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_horses }
+		localization_key = trade_good_horses_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_incense }
+		localization_key = trade_good_incense_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_iron }
+		localization_key = trade_good_iron_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ivory }
+		localization_key = trade_good_ivory_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jade }
+		localization_key = trade_good_jade_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jewelry }
+		localization_key = trade_good_jewelry_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_lacquerware }
+		localization_key = trade_good_lacquerware_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_leather }
+		localization_key = trade_good_leather_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_meat }
+		localization_key = trade_good_meat_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_medicaments }
+		localization_key = trade_good_medicaments_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_millet }
+		localization_key = trade_good_millet_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_oil }
+		localization_key = trade_good_oil_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_rice }
+		localization_key = trade_good_rice_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_salt }
+		localization_key = trade_good_salt_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silk }
+		localization_key = trade_good_silk_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silver }
+		localization_key = trade_good_silver_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_spices }
+		localization_key = trade_good_spices_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_stone }
+		localization_key = trade_good_stone_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_sugar }
+		localization_key = trade_good_sugar_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_tea }
+		localization_key = trade_good_tea_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_textiles }
+		localization_key = trade_good_textiles_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wine }
+		localization_key = trade_good_wine_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wood }
+		localization_key = trade_good_wood_name
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wool }
+		localization_key = trade_good_wool_name
+	}
+	# CSR: Add slaves
+	text = {
+		trigger = { this = trade_good_type:trade_good_carnx_slaves }
+		localization_key = trade_good_carnx_slaves_name
+	}
+}
+
+GetTradeGoodCategory = {
+	type = all
+
+	text = {
+		trigger = { this = trade_good_category:trade_category_food }
+		localization_key = trade_category_food_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_beasts_of_burden }
+		localization_key = trade_category_beasts_of_burden_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_minerals }
+		localization_key = trade_category_minerals_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_luxury }
+		localization_key = trade_category_luxury_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_alcohol }
+		localization_key = trade_category_alcohol_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_precious_metals }
+		localization_key = trade_category_precious_metals_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_jewelry_materials }
+		localization_key = trade_category_jewelry_materials_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_crops }
+		localization_key = trade_category_crops_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_base_metals }
+		localization_key = trade_category_base_metals_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_cereals }
+		localization_key = trade_category_cereals_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_meat }
+		localization_key = trade_category_meat_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_comforts }
+		localization_key = trade_category_comforts_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_clothes }
+		localization_key = trade_category_clothes_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_luxury_consumption }
+		localization_key = trade_category_luxury_consumption_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_luxury_items }
+		localization_key = trade_category_luxury_items_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_mandala_arms }
+		localization_key = trade_category_mandala_arms_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_carpentry_supplies }
+		localization_key = trade_category_carpentry_supplies_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_rural_goods }
+		localization_key = trade_category_rural_goods_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_agricultural_goods }
+		localization_key = trade_category_agricultural_goods_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_fabrics }
+		localization_key = trade_category_fabrics_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_guild_goods }
+		localization_key = trade_category_guild_goods_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_cheap_common }
+		localization_key = trade_category_cheap_common_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_fine_goods }
+		localization_key = trade_category_fine_goods_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_staple_goods }
+		localization_key = trade_category_staple_goods_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_stone }
+		localization_key = trade_category_stone_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_salt }
+		localization_key = trade_category_salt_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_alum }
+		localization_key = trade_category_alum_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_dyes }
+		localization_key = trade_category_dyes_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_books }
+		localization_key = trade_category_books_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_incense }
+		localization_key = trade_category_incense_name
+	}
+	text = {
+		trigger = { this = trade_good_category:trade_category_medicaments }
+		localization_key = trade_category_medicaments_name
+	}
+	# CSR: Add slaves
+	text = {
+		trigger = { this = trade_good_category:trade_category_carnx_slaves }
+		localization_key = trade_category_carnx_slaves_name
+	}
+}
+
+GetTradeGoodUnit = {
+	type = all
+
+	text = {
+		trigger = { this = trade_good_type:trade_good_alum }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_amber }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_beer }
+		localization_key = trade_good_unit_barrel
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_books_paper }
+		localization_key = trade_good_unit_bundle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cattle }
+		localization_key = trade_good_unit_head
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ceramics }
+		localization_key = trade_good_unit_crate
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cheese }
+		localization_key = trade_good_unit_wheel
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_copper }
+		localization_key = trade_good_unit_ingot
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cotton }
+		localization_key = trade_good_unit_bale
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_dyes }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fish }
+		localization_key = trade_good_unit_barrel
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_flax }
+		localization_key = trade_good_unit_bale
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fruit }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_furs }
+		localization_key = trade_good_unit_bundle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gems }
+		localization_key = trade_good_unit_bag
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_glass }
+		localization_key = trade_good_unit_crate
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gold }
+		localization_key = trade_good_unit_ingot
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_grain }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_hemp }
+		localization_key = trade_good_unit_bale
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_honey }
+		localization_key = trade_good_unit_vessel
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_horses }
+		localization_key = trade_good_unit_head
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_incense }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_iron }
+		localization_key = trade_good_unit_ingot
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ivory }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jade }
+		localization_key = trade_good_unit_block
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jewelry }
+		localization_key = trade_good_unit_bag
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_lacquerware }
+		localization_key = trade_good_unit_crate
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_leather }
+		localization_key = trade_good_unit_bundle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_meat }
+		localization_key = trade_good_unit_bundle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_medicaments }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_millet }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_oil }
+		localization_key = trade_good_unit_vessel
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_rice }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_salt }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silk }
+		localization_key = trade_good_unit_bundle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silver }
+		localization_key = trade_good_unit_ingot
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_spices }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_stone }
+		localization_key = trade_good_unit_block
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_sugar }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_tea }
+		localization_key = trade_good_unit_sack
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_textiles }
+		localization_key = trade_good_unit_bundle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wine }
+		localization_key = trade_good_unit_barrel
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wood }
+		localization_key = trade_good_unit_pile
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wool }
+		localization_key = trade_good_unit_bale
+	}
+	# CSR: Add slaves
+	text = {
+		trigger = { this = trade_good_type:trade_good_carnx_slaves }
+		localization_key = carnx_trade_good_unit_group
+	}
+}
+
+GetTgfGoodLook = {
+	type = all
+
+	text = {
+		trigger = { this = trade_good_type:trade_good_grain }
+		localization_key = gdp_tgf_good_grain
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_millet }
+		localization_key = gdp_tgf_good_millet
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_rice }
+		localization_key = gdp_tgf_good_rice
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_meat }
+		localization_key = gdp_tgf_good_meat
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fish }
+		localization_key = gdp_tgf_good_fish
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cheese }
+		localization_key = gdp_tgf_good_cheese
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fruit }
+		localization_key = gdp_tgf_good_fruit
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_oil }
+		localization_key = gdp_tgf_good_oil
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_honey }
+		localization_key = gdp_tgf_good_honey
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_tea }
+		localization_key = gdp_tgf_good_tea
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_horses }
+		localization_key = gdp_tgf_good_horses
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cattle }
+		localization_key = gdp_tgf_good_cattle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silver }
+		localization_key = gdp_tgf_good_silver
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gold }
+		localization_key = gdp_tgf_good_gold
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_iron }
+		localization_key = gdp_tgf_good_iron
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_copper }
+		localization_key = gdp_tgf_good_copper
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_beer }
+		localization_key = gdp_tgf_good_beer
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wine }
+		localization_key = gdp_tgf_good_wine
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gems }
+		localization_key = gdp_tgf_good_gems
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_amber }
+		localization_key = gdp_tgf_good_amber
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ivory }
+		localization_key = gdp_tgf_good_ivory
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jade }
+		localization_key = gdp_tgf_good_jade
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wood }
+		localization_key = gdp_tgf_good_wood
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_hemp }
+		localization_key = gdp_tgf_good_hemp
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wool }
+		localization_key = gdp_tgf_good_wool
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cotton }
+		localization_key = gdp_tgf_good_cotton
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_flax }
+		localization_key = gdp_tgf_good_flax
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_textiles }
+		localization_key = gdp_tgf_good_textiles
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_furs }
+		localization_key = gdp_tgf_good_furs
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_leather }
+		localization_key = gdp_tgf_good_leather
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_sugar }
+		localization_key = gdp_tgf_good_sugar
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_spices }
+		localization_key = gdp_tgf_good_spices
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ceramics }
+		localization_key = gdp_tgf_good_ceramics
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_glass }
+		localization_key = gdp_tgf_good_glass
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jewelry }
+		localization_key = gdp_tgf_good_jewelry
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_lacquerware }
+		localization_key = gdp_tgf_good_lacquerware
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silk }
+		localization_key = gdp_tgf_good_silk
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_incense }
+		localization_key = gdp_tgf_good_incense
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_medicaments }
+		localization_key = gdp_tgf_good_medicaments
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_stone }
+		localization_key = gdp_tgf_good_stone
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_salt }
+		localization_key = gdp_tgf_good_salt
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_alum }
+		localization_key = gdp_tgf_good_alum
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_dyes }
+		localization_key = gdp_tgf_good_dyes
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_books_paper }
+		localization_key = gdp_tgf_good_books_paper
+	}
+	# CSR: Add slaves
+	text = {
+		trigger = { this = trade_good_type:trade_good_carnx_slaves }
+		localization_key = carnx_tgf_good_slaves
+	}
+}
+
+GetTgfGoodNickname = {
+	type = all
+
+	text = {
+		trigger = { this = trade_good_type:trade_good_grain }
+		localization_key = nick_tgf_grain
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_millet }
+		localization_key = nick_tgf_millet
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_rice }
+		localization_key = nick_tgf_rice
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_meat }
+		localization_key = nick_tgf_meat
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fish }
+		localization_key = nick_tgf_fish
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cheese }
+		localization_key = nick_tgf_cheese
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_fruit }
+		localization_key = nick_tgf_fruit
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_oil }
+		localization_key = nick_tgf_oil
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_honey }
+		localization_key = nick_tgf_honey
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_tea }
+		localization_key = nick_tgf_tea
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_horses }
+		localization_key = nick_tgf_horses
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cattle }
+		localization_key = nick_tgf_cattle
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silver }
+		localization_key = nick_tgf_silver
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gold }
+		localization_key = nick_tgf_gold
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_iron }
+		localization_key = nick_tgf_iron
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_copper }
+		localization_key = nick_tgf_copper
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_beer }
+		localization_key = nick_tgf_beer
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wine }
+		localization_key = nick_tgf_wine
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_gems }
+		localization_key = nick_tgf_gems
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_amber }
+		localization_key = nick_tgf_amber
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ivory }
+		localization_key = nick_tgf_ivory
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jade }
+		localization_key = nick_tgf_jade
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wood }
+		localization_key = nick_tgf_wood
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_hemp }
+		localization_key = nick_tgf_hemp
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_wool }
+		localization_key = nick_tgf_wool
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_cotton }
+		localization_key = nick_tgf_cotton
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_flax }
+		localization_key = nick_tgf_flax
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_textiles }
+		localization_key = nick_tgf_textiles
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_furs }
+		localization_key = nick_tgf_furs
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_leather }
+		localization_key = nick_tgf_leather
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_sugar }
+		localization_key = nick_tgf_sugar
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_spices }
+		localization_key = nick_tgf_spices
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_ceramics }
+		localization_key = nick_tgf_ceramics
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_glass }
+		localization_key = nick_tgf_glass
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_jewelry }
+		localization_key = nick_tgf_jewelry
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_lacquerware }
+		localization_key = nick_tgf_lacquerware
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_silk }
+		localization_key = nick_tgf_silk
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_incense }
+		localization_key = nick_tgf_incense
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_medicaments }
+		localization_key = nick_tgf_medicaments
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_stone }
+		localization_key = nick_tgf_stone
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_salt }
+		localization_key = nick_tgf_salt
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_alum }
+		localization_key = nick_tgf_alum
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_dyes }
+		localization_key = nick_tgf_dyes
+	}
+	text = {
+		trigger = { this = trade_good_type:trade_good_books_paper }
+		localization_key = nick_tgf_books_paper
+	}
+	# CSR: Add slaves
+	text = {
+		trigger = { this = trade_good_type:trade_good_carnx_slaves }
+		localization_key = carnx_nick_tgf_slaves
+	}
+}

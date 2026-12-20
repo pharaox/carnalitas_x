@@ -1,0 +1,12 @@
+﻿@msg_construction_soundeffect = "event:/SFX/UI/Notifications/Messages/Themes/sfx_ui_message_construction"
+
+msg_building_done = {
+	icon = "building"
+	title = msg_building_done
+	desc = msg_building_done_desc
+	style = good
+	soundeffect = @msg_construction_soundeffect
+	message_filter_type = building_completed
+	# CSR: Combine the messages for all buildings of a slave district
+	combine_into_one = yes
+}

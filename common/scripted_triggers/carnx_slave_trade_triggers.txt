@@ -1,0 +1,123 @@
+﻿# Checks if slavery of other faiths is legal; without slavery content, rites have no slavery doctrines
+carnx_is_slave_trade_legal_trigger = {
+	NOT = { has_game_rule = carn_slavery_content_disabled }
+	rite = {
+		NOT = { rite_has_parameter = other_slavery_illegal }
+	}
+}
+
+# Checks if the culture supplies slaves from its military, market, and port districts
+carnx_is_slave_exporter_trigger = {
+	culture = {
+		OR = {
+			has_cultural_parameter = carnx_slave_exporter
+			has_cultural_parameter = culture_can_raid_at_sea_even_if_feudal
+		}
+	}
+}
+
+# Checks if the culture starts with the Slave Labor innovation
+carnx_is_slavery_tolerant_historical_trigger = {
+	has_game_rule = carnx_universe_historical
+	OR = {
+		# Middle East and North Africa
+		has_cultural_pillar = heritage_arabic
+		has_cultural_pillar = heritage_berber
+		has_cultural_pillar = heritage_egyptian
+		has_cultural_pillar = heritage_iranian
+		has_cultural_pillar = heritage_syriac
+		# Mediterranean and Black Sea
+		has_cultural_pillar = heritage_byzantine
+		has_cultural_pillar = heritage_caucasian
+		has_cultural_pillar = heritage_iberian
+		has_cultural_pillar = heritage_latin
+		# Sub-Saharan Africa
+		has_cultural_pillar = heritage_akan
+		has_cultural_pillar = heritage_bantu
+		has_cultural_pillar = heritage_central_african
+		has_cultural_pillar = heritage_east_african
+		has_cultural_pillar = heritage_sahelian
+		has_cultural_pillar = heritage_senegambian
+		has_cultural_pillar = heritage_somalian
+		has_cultural_pillar = heritage_west_african
+		has_cultural_pillar = heritage_yoruba
+		# Steppe
+		has_cultural_pillar = heritage_hunnic
+		has_cultural_pillar = heritage_magyar
+		has_cultural_pillar = heritage_mongolic
+		has_cultural_pillar = heritage_tungusic
+		has_cultural_pillar = heritage_turkic
+		# Northern and Eastern Europe
+		has_cultural_pillar = heritage_balto_finnic
+		has_cultural_pillar = heritage_baltic
+		has_cultural_pillar = heritage_east_slavic
+		has_cultural_pillar = heritage_goidelic
+		has_cultural_pillar = heritage_north_germanic
+		has_cultural_pillar = heritage_south_slavic
+		has_cultural_pillar = heritage_ugro_permian
+		has_cultural_pillar = heritage_volga_finnic
+		has_cultural_pillar = heritage_west_slavic
+		# Asia
+		has_cultural_pillar = heritage_austronesian
+		has_cultural_pillar = heritage_burman
+		has_cultural_pillar = heritage_buyeo
+		has_cultural_pillar = heritage_dravidian
+		has_cultural_pillar = heritage_korean
+		has_cultural_pillar = heritage_mon_khmer
+	}
+}
+
+# Checks if the culture starts with the Slave Traders tradition
+carnx_is_slave_exporter_historical_trigger = {
+	has_game_rule = carnx_universe_historical
+	OR = {
+		# Trans-Saharan trade
+		has_cultural_pillar = heritage_central_african
+		has_cultural_pillar = heritage_sahelian
+		has_cultural_pillar = heritage_senegambian
+		has_cultural_pillar = heritage_west_african
+		this = culture:zaghawa
+		# Baltic and North Sea
+		this = culture:norse
+		this = culture:norse_gael
+		this = culture:estonian
+		# Volga
+		this = culture:bolghar
+		# Nile, Red Sea, and Indian Ocean
+		this = culture:nubian
+		this = culture:somali
+		this = culture:swahili
+	}
+}
+
+# Checks if the holding has the slot of the slave district
+carnx_has_slave_district_modifier_trigger = {
+	has_province_modifier = carnx_slave_district_modifier
+}
+
+# Checks if the slave district can be added, and would be active
+carnx_can_add_slave_district_trigger = {
+	carnx_is_slave_trade_legal_trigger = yes
+	carnx_has_slave_district_modifier_trigger = no
+	district_slots < define:NProvince|MAX_DISTRICTS
+	num_districts <= district_slots
+	carnx_needed_slave_buildings_value > 0
+}
+
+# Checks if the slave district can be removed; an inactive one has level 0
+carnx_can_remove_slave_district_trigger = {
+	carnx_has_slave_district_modifier_trigger = yes
+	carnx_slave_district_level_value <= 1
+}
+
+# Checks if the main building of the slave district can be upgraded
+carnx_can_upgrade_slave_district_trigger = {
+	carnx_is_slave_trade_legal_trigger = yes
+	carnx_slave_district_level_value >= 1
+	carnx_slave_district_level_value < carnx_slave_district_max_level_value
+}
+
+# Checks if the main building of the slave district can be downgraded
+carnx_can_downgrade_slave_district_trigger = {
+	carnx_slave_district_level_value >= 2
+}

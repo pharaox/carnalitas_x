@@ -54,3 +54,95 @@ carnx_stats_count_pool_slave_owners_value = {
 		add = 1
 	}
 }
+
+carnx_stats_count_inactive_slave_districts_value = {
+	value = 0
+	every_province = {
+		limit = {
+			carnx_has_slave_district_modifier_trigger = yes
+			carnx_slave_district_level_value = 0
+		}
+		add = 1
+	}
+}
+
+carnx_stats_count_slave_districts_tier_1_value = {
+	value = 0
+	every_province = {
+		limit = {
+			carnx_has_slave_district_modifier_trigger = yes
+			carnx_slave_district_level_value = 1
+		}
+		add = 1
+	}
+}
+
+carnx_stats_count_slave_districts_tier_2_value = {
+	value = 0
+	every_province = {
+		limit = {
+			carnx_has_slave_district_modifier_trigger = yes
+			carnx_slave_district_level_value = 2
+		}
+		add = 1
+	}
+}
+
+carnx_stats_count_slave_districts_tier_3_value = {
+	value = 0
+	every_province = {
+		limit = {
+			carnx_has_slave_district_modifier_trigger = yes
+			carnx_slave_district_level_value = 3
+		}
+		add = 1
+	}
+}
+
+carnx_stats_count_slave_districts_tier_4_value = {
+	value = 0
+	every_province = {
+		limit = {
+			carnx_has_slave_district_modifier_trigger = yes
+			carnx_slave_district_level_value = 4
+		}
+		add = 1
+	}
+}
+
+carnx_stats_slave_production_value = {
+	value = 0
+	every_province = {
+		add = "production_of_trade_good_type(trade_good_type:trade_good_carnx_slaves)"
+	}
+}
+
+carnx_stats_slave_surplus_value = {
+	value = 0
+	every_province = {
+		limit = { barony.trade_market.trade_market_capital.title_province ?= this }
+		barony.trade_market = {
+			add = "trade_good_surplus(trade_good_type:trade_good_carnx_slaves)"
+		}
+	}
+}
+
+carnx_stats_slave_need_value = {
+	value = 0
+	every_province = {
+		limit = { barony.trade_market.trade_market_capital.title_province ?= this }
+		barony.trade_market = {
+			add = "trade_good_need(trade_good_type:trade_good_carnx_slaves)"
+		}
+	}
+}
+
+carnx_stats_slave_unfulfilled_need_value = {
+	value = 0
+	every_province = {
+		limit = { barony.trade_market.trade_market_capital.title_province ?= this }
+		barony.trade_market = {
+			add = "trade_good_unfulfilled_need(trade_good_type:trade_good_carnx_slaves)"
+		}
+	}
+}

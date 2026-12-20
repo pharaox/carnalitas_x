@@ -1,0 +1,17 @@
+﻿# Adds the slot for the slave district
+carnx_slave_district_modifier = {
+	icon = trade_goods_positive
+	district_slot_add = 1
+}
+
+# Supplies captives from a raid, scaled by its loot
+carnx_raid_captives_modifier = {
+	icon = trade_goods_positive
+	trade_good_carnx_slaves_production_add = 1
+	stacking = yes
+	scale = {
+		value = carnx_raid_captives_value
+		display_mode = scaled
+		show_base_value = no
+	}
+}

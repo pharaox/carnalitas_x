@@ -1,0 +1,22 @@
+﻿# Represents slave trade and ownership in the holding, can only be added by effects
+carnx_slave_district = {
+	primary_building = carnx_slave_district_01
+	can_be_replaced = no
+	can_construct_potential = {
+		has_province_modifier = carnx_slave_district_modifier
+	}
+	buildings = {
+		carnx_entrepot_relay_1
+		carnx_military_supply_1
+		carnx_market_supply_1
+		carnx_household_demand_1
+		carnx_military_demand_1
+		carnx_market_demand_1
+		carnx_field_demand_1
+		carnx_mine_demand_1
+		carnx_craft_demand_1
+		carnx_temple_demand_1
+		carnx_entertainment_demand_1
+		carnx_labor_demand_1
+	}
+}

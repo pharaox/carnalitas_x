@@ -1,0 +1,23 @@
+﻿tgp_silk_road_feudalize_holding_effect = {
+	save_temporary_scope_as = county_temp
+	if = {
+		limit = {
+			prev = { holding_is_nomad = yes }
+		}
+		random_county_situation = {
+			limit = {
+				situation_type = silk_road_situation
+				situation_has_catalyst = catalyst_silk_road_mpo_region_resettled
+			}
+			trigger_situation_catalyst = {
+				catalyst = catalyst_silk_road_mpo_region_resettled
+				county = scope:county_temp.title_province #Unop The county argument takes a province, not a title
+				character = scope:actor
+			}
+		}
+	}
+	# CSR: Take out the slave district before the holding type changes
+	prev = {
+		hidden_effect = { carnx_pre_convert_holding_effect = yes }
+	}
+}

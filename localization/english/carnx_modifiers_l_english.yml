@@ -12,3 +12,9 @@
 
  carnx_slavery_attitude_employer_modifier:0 "Slave Employer"
  carnx_slavery_attitude_employer_modifier_desc:0 "This character likes employing slaves since he considers them more loyal.\n$EFFECT_LIST_BULLET$ Can employ slaves in additional occupations and for lower salaries"
+
+ carnx_slave_district_modifier: "$carnx_slave_district$"
+ carnx_slave_district_modifier_desc: "The trade and ownership of slaves are encouraged in this [holding|E]."
+
+ carnx_raid_captives_modifier: "Raid Captives"
+ carnx_raid_captives_modifier_desc: "Captives from a recent [raid|E] are sold here."

@@ -1,0 +1,163 @@
+﻿# Adds or upgrades a slave district
+carnx_encourage_slavery_decision = {
+	desc = carnx_encourage_slavery_decision_desc
+
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/market_east.dds"
+	}
+
+	is_shown = {
+		NOT = { has_game_rule = carn_slavery_content_disabled }
+		any_directly_owned_province = {
+			OR = {
+				carnx_can_add_slave_district_trigger = yes
+				carnx_can_upgrade_slave_district_trigger = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = carnx_other_slavery_is_crime
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
+
+	widget = {
+		controller = select_barony_title_in_realm
+		title_valid = {
+			trigger_if = {
+				limit = { exists = this }
+				holder = scope:ruler
+				title_province = {
+					OR = {
+						carnx_can_add_slave_district_trigger = yes
+						carnx_can_upgrade_slave_district_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				custom_description = {
+					text = carnx_encourage_slavery_decision_select_barony_tt
+					always = no
+				}
+			}
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { exists = scope:title }
+				scope:title.title_province = {
+					add = carnx_encourage_slavery_gold_cost_value
+				}
+			}
+		}
+		prestige = carnx_encourage_slavery_prestige_cost_value
+	}
+
+	effect = {
+		scope:title.title_province ?= {
+			if = {
+				limit = { carnx_can_add_slave_district_trigger = yes }
+				carnx_add_slave_district_effect = yes
+			}
+			else = {
+				carnx_upgrade_slave_district_effect = yes
+			}
+			hidden_effect = {
+				carnx_sync_slave_district_buildings_effect = yes
+				carnx_debug_log_effect = { MSG = carnx_debug_msg_slavery_encouraged }
+			}
+		}
+	}
+
+	ai_check_interval = 0
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+# Removes or downgrades a slave district
+carnx_discourage_slavery_decision = {
+	desc = carnx_discourage_slavery_decision_desc
+
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/market_east.dds"
+	}
+
+	is_shown = {
+		NOT = { has_game_rule = carn_slavery_content_disabled }
+		any_directly_owned_province = {
+			OR = {
+				carnx_can_remove_slave_district_trigger = yes
+				carnx_can_downgrade_slave_district_trigger = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	widget = {
+		controller = select_barony_title_in_realm
+		title_valid = {
+			trigger_if = {
+				limit = { exists = this }
+				holder = scope:ruler
+				title_province = {
+					OR = {
+						carnx_can_remove_slave_district_trigger = yes
+						carnx_can_downgrade_slave_district_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				custom_description = {
+					text = carnx_discourage_slavery_decision_select_barony_tt
+					always = no
+				}
+			}
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { exists = scope:title }
+				scope:title.title_province = {
+					add = carnx_discourage_slavery_gold_cost_value
+				}
+			}
+		}
+		prestige = carnx_discourage_slavery_prestige_cost_value
+	}
+
+	effect = {
+		scope:title.title_province ?= {
+			if = {
+				limit = { carnx_can_remove_slave_district_trigger = yes }
+				carnx_remove_slave_district_effect = yes
+			}
+			else = {
+				carnx_downgrade_slave_district_effect = yes
+			}
+			hidden_effect = {
+				carnx_sync_slave_district_buildings_effect = yes
+				carnx_debug_log_effect = { MSG = carnx_debug_msg_slavery_discouraged }
+			}
+		}
+	}
+
+	ai_check_interval = 0
+
+	ai_will_do = {
+		base = 0
+	}
+}

@@ -1,31 +1,91 @@
-﻿# SPIKE: temporary, to verify trade good and building mechanics
+﻿# Trade good
 trade_good_carnx_slaves_production_add = {
 	decimals = 0
 }
+
 trade_good_carnx_slaves_production_mult = {
 	decimals = 0
 	percent = yes
 }
+
 trade_good_carnx_slaves_production_flat = {
 	decimals = 0
 }
+
 trade_good_carnx_slaves_buy_price_add = {
 	decimals = 3
 	prefix = MOD_GOLD_PREFIX
 	color = bad
 }
+
 trade_good_carnx_slaves_buy_price_mult = {
 	decimals = 2
 	prefix = MOD_GOLD_PREFIX
 	percent = yes
 	color = bad
 }
+
 trade_good_carnx_slaves_sell_price_add = {
 	decimals = 3
 	prefix = MOD_GOLD_PREFIX
 }
+
 trade_good_carnx_slaves_sell_price_mult = {
 	decimals = 2
 	prefix = MOD_GOLD_PREFIX
 	percent = yes
+}
+
+# Trade good category
+trade_category_carnx_slaves_xp_gain_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trade_category_carnx_slaves_xp_gain_add = {
+	decimals = 0
+}
+
+trade_category_carnx_slaves_xp_decline_mult = {
+	decimals = 0
+	percent = yes
+	color = bad
+}
+
+trade_category_carnx_slaves_production_mult = {
+	decimals = 0
+	percent = yes
+}
+
+trade_category_carnx_slaves_buy_price_mult = {
+	decimals = 2
+	prefix = MOD_GOLD_PREFIX
+	color = bad
+	percent = yes
+}
+
+trade_category_carnx_slaves_sell_price_mult = {
+	decimals = 2
+	prefix = MOD_GOLD_PREFIX
+	percent = yes
+}
+
+trade_category_carnx_slaves_sell_price_add = {
+	decimals = 3
+	prefix = MOD_GOLD_PREFIX
+}
+
+# Slave district
+carnx_slave_district_district_build_speed = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_TIME_PREFIX
+}
+
+carnx_slave_district_district_build_gold_cost = {
+	decimals = 0
+	color = bad
+	percent = yes
+	prefix = MOD_COST_PREFIX
 }

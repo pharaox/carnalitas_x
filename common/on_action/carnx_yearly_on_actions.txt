@@ -62,5 +62,7 @@ carnx_yearly_stats = {
 	effect = {
 		carnx_debug_log_effect = { MSG = carnx_debug_msg_stats }
 		error_log = carnx_debug_msg_stats
+		carnx_debug_log_effect = { MSG = carnx_debug_msg_slave_trade_stats }
+		error_log = carnx_debug_msg_slave_trade_stats
 	}
 }
