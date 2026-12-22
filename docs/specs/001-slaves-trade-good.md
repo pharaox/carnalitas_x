@@ -360,3 +360,75 @@ If slavery content is disabled in the game rules, Carnalitas removes these doctr
 
 - **AI**: it doesn't use the decisions yet. It could use *Encourage Slavery* in holdings below their [starting level](#game-start), recalculated with the current points. This would also restart districts that were lost to razing or a [conversion](#conversion), while players decide on their own. A slot that was left without a district must be removed first. How does the AI select a holding?
 - **Build queue**: how to deal with upgrades that can be queued, but never start?
+
+## Notes
+
+Working notes for continuing the work, as of CK3 1.21.2. They are not part of the design.
+
+### Next Steps
+
+- **Restore message**: `carnx_post_convert_holding_effect` gives up without a message if `carnx_can_add_slave_district_trigger` fails. A debug message would explain cases like Thurso, see [Observer Games](#observer-games).
+- **Leftover slots**: remove a slot that was left without a district, but not one with an inactive district, which becomes active again when the settlement grows.
+- **Balance** and **AI**: see [Open Questions](#open-questions).
+- **Docs**: README, CHANGELOG, and `misc/files.md`, including the overrides below, and the texts in the other languages.
+- **Tiger**: optionally report the quoted trigger form below as a tiger issue.
+
+Decided so far: vanilla events aren't changed for this, CSR's own events are out of scope for now, and vanilla's razing of main buildings is not fixed in Unop.
+
+### Overrides
+
+| File | Overrides |
+| --- | --- |
+| `common/customizable_localization/zzz_carnx_gdp_custom_loc.txt` | The custom localizations that list goods by name, see [Trade Good](#trade-good) |
+| `common/messages/zzz_carnx_01_domain_messages.txt`, `localization/english/replace/zzz_carnx_messages_l_english.yml` | `msg_building_done`, see [Sync](#sync) |
+| `common/scripted_effects/zzz_carnx_10_dlc_tgp_silk_road_scripted_effects.txt` | `tgp_silk_road_feudalize_holding_effect`, based on Unop's version, see [Conversion](#conversion) |
+
+### Engine Facts
+
+- **Holding type**: there is no on_action for a changed holding type. Right before `holding_pre_feudalize_effect`, vanilla stores the holding's `combined_building_level` for generated buildings in `tribal_to_feudal_building_level`, `tribal_to_mandala_building_level`, or `generic_to_mandala_building_level`, for 1 day. CSR recalculates them without the slave district.
+- **Other conversions**: about 20 other `set_holding_type` calls don't use `holding_pre_feudalize_effect`. Most are for empty baronies or nomads, but some convert existing holdings, such as `bp2_yearly.1065`, which turns a holding into a temple, and `burgher_win_self_rule_effect`, which turns a temple into a city.
+- **Inactive districts**: `every_built_regular_district` skips them, unless it has `include_inactive = yes`. `carnx_slave_district_level_value` is then 0.
+- **Needs by good**: the buildings declare their need by good, so `trade_category_need` returns 0 for slaves. Use `trade_good_need`, `trade_good_surplus`, and `trade_good_unfulfilled_need` with the good.
+- **Quoted triggers**: the form `"trade_good_need(trade_good_type:trade_good_carnx_slaves)"` works in game, also for `production_of_trade_good_type`, `trade_good_surplus`, and `trade_good_unfulfilled_need`. Tiger reports it, so `ck3-tiger.conf` ignores it in `carnx_stats_values.txt`. There is no tiger issue yet, but #388 on `variable_map(...)` may be related.
+- **Script value aliases**: `a = b` fails at load if `b` is a formula, use `a = { value = b }`. Only `error.log` shows it, not tiger.
+- **Capitals**: landless rulers usually have a `capital_province`, but a few rulers have none, so use `capital_province ?= { }` when iterating rulers.
+- **Decision costs**: `cost` can use `scope:title` of the `select_barony_title_in_realm` widget, as in vanilla's `pam_monastic_order_new_movement_decision`. `minimum_cost` is shown like a cost, but not paid.
+- **Yearly pulse**: after loading a save, the yearly global pulse ran 8 times on the first day. In normal play, it runs once a year on 2 January.
+- **Debug log**: `carnx_debug_log_effect` writes to `debug.log` only in debug mode. The game stops writing these lines after a while, in the second observer game in August 889. The yearly statistics also go to `error.log`, which works without debug mode.
+
+### Testing
+
+- **Console**: levels II and higher of the main building and all slave buildings can only be built while `carnx_syncing_slave_district` is set on the province, so console tests that change them must set it first. To simulate razing in a province, first downgrade the main building to level I, as other levels leave the district without one, and then fire the on_action:
+  ```
+  effect province:1995 = { set_variable = carnx_syncing_slave_district every_built_regular_district = { limit = { has_building_or_higher = carnx_slave_district_01 } downgrade_building_effect = carnx_slave_district_01 } remove_variable = carnx_syncing_slave_district }
+  effect province:1995 = { save_scope_as = province } trigger_event = { on_action = carnx_on_holding_razed }
+  ```
+- **Observer games**: start in 867 with debug mode, save every 10 years, and check the saves. Each new game starts with different random vanilla buildings, so compare districts only within a game.
+- **Save checks**, with throwaway Python scripts on the unpacked `gamestate`:
+  - districts and buildings against the [game start](#game-start) points and the [mapping](#mapping), and buildings that wait for a slot;
+  - holdings that changed type or lost the district since the previous save, slots without a district, and districts without a main building;
+  - market totals of slaves (need, import-only need, production, surplus, imports), routes that carry slaves, prices, and loops.
+
+### Observer Games
+
+The first game, from 867 to 897, lost all 38 districts of converted tribes, which led to the [conversion](#conversion) override. The second game, with the fixes:
+
+| Year | Districts | Supply | Demand | Waiting supply | Traded | Routes with slaves |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 877 | 1501 | 8400 | 9725 | 1240 | 2046 | 105 of 899 |
+| 887 | 1497 | 8800 | 10030 | 4200 | 2545 | 129 of 964 |
+| 897 | 1496 | 9320 | 10310 | 7160 | 2659 | 128 of 1025 |
+
+Supply and demand are those of the buildings, without raids. Waiting supply is that of supply buildings that wait for a slot.
+
+- **Conversions**: 28 of 32 converted holdings kept the district. Two became temples, 3166 through `bp2_yearly.1065` and 3856 probably too. Cabardinia (603) was razed and became a nomad camp. Thurso (1707) became a castle, and its slot was removed, but the district was not restored, and it also lost its resource district. Thurso is not the county capital.
+- **Razing**: removed 3 districts with their slots, without leaving broken districts.
+- **Other**: 13 to 23 districts are inactive at any time. Raids bring about 390 slaves at any time. Prices stay at about 0.081 to buy and 0.103 to sell.
+
+### Conventions
+
+- **Symmetry**: opposite effects, triggers, and decisions, such as add and remove, upgrade and downgrade, or encourage and discourage, have the same structure, names, and usage. Breaking it needs an explicit, well-motivated decision.
+- **Comments**: short ones on the more important objects, such as "Does something" or "Represents something", and ones that break long lists into sections. No separator lines, no references to the spec, and no reasons for parameters, which go in the spec.
+- **Texts**: never "masters", ownership and trade are described in a neutral way.
+- **Names**: values end with `_value`, except for chances and multipliers. Scopes have short names without the mod prefix, and temporary scopes are used where they are enough. Variables keep the prefix. Use `min` and `max`, not `smallest` and `largest`.
+- **Simplicity**: inline a simple trigger that is used once, use vanilla's defines such as `define:NProvince|MAX_DISTRICTS`, and no `count` in a `while` with a `limit`.
