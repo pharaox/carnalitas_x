@@ -25,7 +25,7 @@ carnx_migrate_slaver_liberator_traits_effect = {
 					multiply = -1
 				}
 			}
-			remove_variable = liberator_counter
+			remove_variable = carnx_liberator_counter
 			remove_trait = carnx_liberator
 		}
 		else_if = {
@@ -37,12 +37,12 @@ carnx_migrate_slaver_liberator_traits_effect = {
 					multiply = -1
 				}
 			}
-			remove_variable = slaver_counter
+			remove_variable = carnx_slaver_counter
 			remove_trait = carnx_slaver
 		}
 		else = {
-			remove_variable = slaver_counter
-			remove_variable = liberator_counter
+			remove_variable = carnx_slaver_counter
+			remove_variable = carnx_liberator_counter
 			remove_trait = carnx_slaver
 			remove_trait = carnx_liberator
 		}
