@@ -1,0 +1,147 @@
+﻿@company_purpose_cooldown_years = 5
+@company_purpose_prestige_cost = 500
+@company_purpose_ai_will_do_malus_t2 = -20
+@company_purpose_ai_will_do_bonus_t1 = 10
+@company_purpose_ai_will_do_bonus_t2 = 20
+@company_purpose_ai_will_do_bonus_t3 = 30
+
+company_purpose_caravaneer = {
+	law_group_type = company_purpose
+	index = 3
+
+	pass_phrase = company_purpose_pass_phrase
+	confirmation_title = company_purpose_pass_phrase
+	confirmation_button_text = company_purpose_confirmation_button_text
+
+	flag = uses_company_purpose
+	flag = can_change_succession_laws
+	flag = diplomacy_company_purpose
+
+	can_keep = { realm_law_use_company_purpose = yes }
+
+	can_pass = {
+		custom_description = {
+			subject = root
+			text = has_company_purpose_cooldown
+			NOT = { has_variable = company_purpose_cooldown }
+		}
+		custom_tooltip = {
+			text = company_purpose_child_blocker_tt
+			is_adult = yes
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					NOR = {
+						has_realm_law_flag = can_change_purpose_for_free
+						has_character_flag = free_starting_merchant_purpose_change
+					}
+				}
+				value = @company_purpose_prestige_cost
+			}
+		}
+	}
+
+	on_pass = {
+		set_variable = {
+			name = company_purpose_cooldown
+			years = @company_purpose_cooldown_years
+		}
+		remove_character_flag = free_starting_merchant_purpose_change
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+		merchant_company_law_purpose_effect = yes
+	}
+
+	modifier = {
+		trade_category_luxury_consumption_xp_gain_mult = 0.2
+		trade_category_incense_xp_gain_mult = 0.2
+		trade_category_medicaments_xp_gain_mult = 0.2
+		trade_category_comforts_xp_gain_mult = 0.2
+		trade_category_alcohol_xp_gain_mult = 0.2
+		trade_category_salt_xp_gain_mult = 0.2
+		trade_category_beasts_of_burden_xp_gain_mult = 0.2
+		# CSR: Add slaves
+		trade_category_carnx_slaves_xp_gain_mult = 0.2
+		trait_track_caravaneer_xp_gain_mult = 0.15
+		ignore_negative_culture_opinion = yes
+		ignore_negative_opinion_of_culture = yes
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	ai_will_do = {
+		# If we've picked a purpose, don't change it.
+		if = {
+			limit = {
+				NOT = { has_realm_law = company_purpose_caravaneer }
+			}
+			value = 0
+		}
+		else = {
+			# Traits.
+			## Education
+			if = {
+				limit = { has_trait = education_diplomacy }
+				add = @company_purpose_ai_will_do_bonus_t3
+			}
+			if = {
+				limit = { has_trait = education_stewardship }
+				add = @company_purpose_ai_will_do_bonus_t2
+			}
+			## Cultures
+			if = {
+				limit = {
+					culture = { has_cultural_tradition = tradition_caravaneers }
+				}
+				add = @company_purpose_ai_will_do_bonus_t3
+			}
+			## Personality
+			### Lazy
+			if = {
+				limit = { has_trait = lazy }
+				add = @company_purpose_ai_will_do_malus_t2
+			}
+			### Athletic
+			if = {
+				limit = { has_trait = athletic }
+				add = @company_purpose_ai_will_do_bonus_t3
+			}
+			### Brave
+			if = {
+				limit = { has_trait = brave }
+				add = @company_purpose_ai_will_do_bonus_t2
+			}
+			### Craven
+			if = {
+				limit = { has_trait = craven }
+				add = @company_purpose_ai_will_do_malus_t2
+			}
+			### Stubborn
+			if = {
+				limit = { has_trait = stubborn }
+				add = @company_purpose_ai_will_do_bonus_t1
+			}
+			### Fickle
+			if = {
+				limit = { has_trait = fickle }
+				add = @company_purpose_ai_will_do_bonus_t2
+			}
+			### Humble
+			if = {
+				limit = { has_trait = humble }
+				add = @company_purpose_ai_will_do_bonus_t2
+			}
+			### Arrogant
+			if = {
+				limit = { has_trait = arrogant }
+				add = @company_purpose_ai_will_do_malus_t2
+			}
+		}
+	}
+}

@@ -30,6 +30,18 @@ carnx_on_building_completed = {
 	}
 }
 
+# Called once a year
+yearly_global_pulse = {
+	on_actions = { carnx_on_yearly_global_pulse }
+}
+
+# Syncs the slave supply of yurts, as they move and change their levels
+carnx_on_yearly_global_pulse = {
+	effect = {
+		carnx_sync_yurt_slaves_effect = yes
+	}
+}
+
 # Called once a year for each ruler of count tier or higher
 yearly_playable_pulse = {
 	on_actions = { carnx_on_yearly_playable_pulse }
@@ -136,6 +148,28 @@ carnx_on_raid_loot_delivered = {
 				years = 5
 			}
 			carnx_debug_log_effect = { MSG = carnx_debug_msg_raid_captives_added }
+		}
+	}
+}
+
+on_siege_looting = {
+	on_actions = { carnx_on_siege_looting }
+}
+
+# Adds captives to the capital of the sieger
+carnx_on_siege_looting = {
+	trigger = {
+		exists = scope:barony.title_province
+		carnx_is_slave_trade_legal_trigger = yes
+		exists = capital_province
+	}
+	effect = {
+		capital_province = {
+			add_province_modifier = {
+				modifier = carnx_siege_captives_modifier
+				years = 5
+			}
+			carnx_debug_log_effect = { MSG = carnx_debug_msg_siege_captives_added }
 		}
 	}
 }

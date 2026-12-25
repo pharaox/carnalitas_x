@@ -121,6 +121,22 @@ carnx_sync_slave_district_buildings_effect = {
 			}
 			carnx_add_max_priority_slave_building_effect = yes
 		}
+		while = {
+			limit = {
+				OR = {
+					AND = {
+						carnx_max_missing_slave_building_priority_value > 2000
+						carnx_min_built_slave_building_priority_value < 2000
+					}
+					AND = {
+						carnx_max_missing_slave_building_priority_value > 1000
+						carnx_min_built_slave_building_priority_value < 1000
+					}
+				}
+			}
+			carnx_remove_min_priority_slave_building_effect = yes
+			carnx_add_max_priority_slave_building_effect = yes
+		}
 		carnx_level_slave_buildings_effect = yes
 		remove_variable = carnx_syncing_slave_district
 	}
@@ -435,5 +451,32 @@ carnx_set_up_slave_trade_effect = {
 			carnx_upgrade_slave_district_to_level_effect = { LEVEL = scope:starting_level }
 			carnx_sync_slave_district_buildings_effect = yes
 		}
+	}
+	carnx_sync_yurt_slaves_effect = yes
+}
+
+# Moves the slave supply of yurts to their current locations and levels
+carnx_sync_yurt_slaves_effect = {
+	every_province = {
+		limit = { has_province_modifier = carnx_yurt_slaves_modifier }
+		remove_province_modifier = carnx_yurt_slaves_modifier
+	}
+	every_domicile = {
+		limit = { carnx_is_slave_trading_yurt_trigger = yes }
+		save_temporary_scope_value_as = {
+			name = level
+			value = carnx_yurt_level_value
+		}
+		domicile_location = {
+			set_variable = {
+				name = carnx_yurt_level
+				value = scope:level
+			}
+		}
+	}
+	every_province = {
+		limit = { has_variable = carnx_yurt_level }
+		add_province_modifier = carnx_yurt_slaves_modifier
+		remove_variable = carnx_yurt_level
 	}
 }

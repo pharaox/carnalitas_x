@@ -2,13 +2,13 @@
 	random_ruler = {
 		limit = {
 			is_landed_or_landless_administrative_or_theocratic = yes
-			capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1800 } }
+			capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1800 } }
 			carnx_is_valid_template_character_trigger = { CHARACTER = $CHARACTER$ }
 			carnx_is_valid_template_character_trigger = { CHARACTER = $CHARACTER2$ }
 		}
 		alternative_limit = {
 			is_landed_or_landless_administrative_or_theocratic = yes
-			capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_2400 } }
+			capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_2400 } }
 			carnx_is_valid_template_character_trigger = { CHARACTER = $CHARACTER$ }
 		}
 		alternative_limit = {
@@ -19,31 +19,31 @@
 			# Nearby rulers more likely
 			base = 1
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_200 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_200 } }
 				factor = 2
 			}
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_400 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_400 } }
 				factor = 2
 			}
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_600 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_600 } }
 				factor = 2
 			}
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_800 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_800 } }
 				factor = 2
 			}
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1000 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1000 } }
 				factor = 2
 			}
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1200 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1200 } }
 				factor = 2
 			}
 			modifier = {
-				capital_province = { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1400 } }
+				capital_province ?= { squared_distance = { target = $CHARACTER$.capital_province value <= carnx_squared_distance_1400 } }
 				factor = 2
 			}
 			modifier = {

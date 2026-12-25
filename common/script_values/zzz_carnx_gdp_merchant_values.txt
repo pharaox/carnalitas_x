@@ -1,0 +1,10 @@
+﻿# Trade Expertise level needed to study a good
+gdp_tgf_study_expertise_level_value = {
+	value = 10
+	# CSR: Exclude slaves from event 1021, which creates no curio for them
+	# Its route trigger saves scope:tgf_study_cat_temp before using this
+	if = {
+		limit = { scope:tgf_study_cat_temp ?= trade_good_category:trade_category_carnx_slaves }
+		value = 1000 # Unreachable
+	}
+}

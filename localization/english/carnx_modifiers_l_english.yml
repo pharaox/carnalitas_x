@@ -18,3 +18,19 @@
 
  carnx_raid_captives_modifier: "Raid Captives"
  carnx_raid_captives_modifier_desc: "Captives from a recent [raid|E] are sold here."
+
+ carnx_siege_captives_modifier: "Siege Captives"
+ carnx_siege_captives_modifier_desc: "Captives from a recent [siege|E] are sold here."
+
+ carnx_yurt_slaves_modifier: "Steppe Captives"
+ carnx_yurt_slaves_modifier_desc: "Captives of the [nomadic|E] realms are sold at their [yurt|E]."
+
+ league_focused_category_carnx_slaves_modifier: "League Focus: [GetTradeGoodCategory('trade_category_carnx_slaves').GetNameNoTooltip]"
+ league_focused_category_carnx_slaves_modifier_desc: "This [trade_league|E] has made [GetTradeGoodCategory('trade_category_carnx_slaves').GetName] its [league_focus|E]."
+
+ gdp_tgf_outside_partners_carnx_slaves_modifier: "$gdp_tgf_outside_partners_modifier$"
+ gdp_tgf_outside_partners_carnx_slaves_modifier_desc: "$gdp_tgf_outside_partners_modifier_desc$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier: "$gdp_tgf_kept_in_family_modifier$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier_desc: "$gdp_tgf_kept_in_family_modifier_desc$"
+ gdp_tgf_old_habits_carnx_slaves_modifier: "$gdp_tgf_old_habits_modifier$"
+ gdp_tgf_old_habits_carnx_slaves_modifier_desc: "$gdp_tgf_old_habits_modifier_desc$"

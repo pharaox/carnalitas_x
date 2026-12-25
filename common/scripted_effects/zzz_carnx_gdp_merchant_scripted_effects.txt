@@ -1,0 +1,151 @@
+﻿# Adds gdp_tgf_$MODIFIER$_<category>_modifier for 10 years, for scope:tgf_category, the category of the event's good
+gdp_tgf_add_category_modifier_effect = {
+	if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_alcohol }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_alcohol_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_comforts }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_comforts_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_cereals }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_cereals_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_meat }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_meat_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_beasts_of_burden }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_beasts_of_burden_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_salt }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_salt_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_clothes }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_clothes_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_fabrics }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_fabrics_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_dyes }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_dyes_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_alum }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_alum_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_stone }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_stone_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_carpentry_supplies }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_carpentry_supplies_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_base_metals }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_base_metals_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_luxury_items }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_luxury_items_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_jewelry_materials }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_jewelry_materials_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_precious_metals }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_precious_metals_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_medicaments }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_medicaments_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_incense }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_incense_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_luxury_consumption }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_luxury_consumption_modifier
+			years = 10
+		}
+	}
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_books }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_books_modifier
+			years = 10
+		}
+	}
+	# CSR: Add slaves
+	else_if = {
+		limit = { scope:tgf_category = trade_good_category:trade_category_carnx_slaves }
+		add_character_modifier = {
+			modifier = gdp_tgf_$MODIFIER$_carnx_slaves_modifier
+			years = 10
+		}
+	}
+}

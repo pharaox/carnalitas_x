@@ -1,17 +1,67 @@
 ﻿# Adds the slot for the slave district
 carnx_slave_district_modifier = {
-	icon = trade_goods_positive
+	icon = prison_positive
 	district_slot_add = 1
 }
 
 # Supplies captives from a raid, scaled by its loot
 carnx_raid_captives_modifier = {
-	icon = trade_goods_positive
-	trade_good_carnx_slaves_production_add = 1
+	icon = prison_positive
+	trade_good_carnx_slaves_production_add = 2
 	stacking = yes
 	scale = {
 		value = carnx_raid_captives_value
 		display_mode = scaled
 		show_base_value = no
 	}
+}
+
+# Supplies captives from a siege, scaled by the size of the looted settlement
+carnx_siege_captives_modifier = {
+	icon = prison_positive
+	trade_good_carnx_slaves_production_add = 2
+	stacking = yes
+	scale = {
+		value = carnx_siege_captives_value
+		display_mode = scaled
+		show_base_value = no
+	}
+}
+
+# Supplies slaves from the yurts in the province, scaled by their levels
+carnx_yurt_slaves_modifier = {
+	icon = prison_positive
+	trade_good_carnx_slaves_production_add = 1
+	scale = {
+		value = carnx_yurt_slaves_value
+		display_mode = scaled
+		show_base_value = no
+	}
+}
+
+# Represents a trade league's focus on slaves
+league_focused_category_carnx_slaves_modifier = {
+	icon = trade_goods_positive
+	stacking = no
+	trade_category_carnx_slaves_xp_gain_mult = gdp_league_focused_category_xp_gain_mult
+	trade_category_carnx_slaves_sell_price_mult = gdp_league_focused_category_sell_price_mult
+	trade_category_carnx_slaves_production_mult = gdp_league_focused_category_production_mult
+}
+
+# Represents new investors' ideas in the slave trade, from a merchant event
+gdp_tgf_outside_partners_carnx_slaves_modifier = {
+	icon = stewardship_negative
+	trade_category_carnx_slaves_xp_gain_mult = -0.15
+}
+
+# Represents a slave trade run with family members, from a merchant event
+gdp_tgf_kept_in_family_carnx_slaves_modifier = {
+	icon = stewardship_positive
+	trade_category_carnx_slaves_xp_gain_mult = 0.15
+}
+
+# Represents an old slave trade, from a merchant event
+gdp_tgf_old_habits_carnx_slaves_modifier = {
+	icon = stewardship_positive
+	trade_category_carnx_slaves_xp_decline_mult = -0.4
 }

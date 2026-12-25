@@ -1,0 +1,143 @@
+﻿gdp_clear_league_focused_category_modifiers_effect = {
+	switch = {
+		trigger = has_character_modifier
+		league_focused_category_alcohol_modifier = {
+			remove_character_modifier = league_focused_category_alcohol_modifier
+		}
+		league_focused_category_comforts_modifier = {
+			remove_character_modifier = league_focused_category_comforts_modifier
+		}
+		league_focused_category_cereals_modifier = {
+			remove_character_modifier = league_focused_category_cereals_modifier
+		}
+		league_focused_category_meat_modifier = {
+			remove_character_modifier = league_focused_category_meat_modifier
+		}
+		league_focused_category_beasts_of_burden_modifier = {
+			remove_character_modifier = league_focused_category_beasts_of_burden_modifier
+		}
+		league_focused_category_salt_modifier = {
+			remove_character_modifier = league_focused_category_salt_modifier
+		}
+		league_focused_category_clothes_modifier = {
+			remove_character_modifier = league_focused_category_clothes_modifier
+		}
+		league_focused_category_fabrics_modifier = {
+			remove_character_modifier = league_focused_category_fabrics_modifier
+		}
+		league_focused_category_dyes_modifier = {
+			remove_character_modifier = league_focused_category_dyes_modifier
+		}
+		league_focused_category_alum_modifier = {
+			remove_character_modifier = league_focused_category_alum_modifier
+		}
+		league_focused_category_stone_modifier = {
+			remove_character_modifier = league_focused_category_stone_modifier
+		}
+		league_focused_category_carpentry_supplies_modifier = {
+			remove_character_modifier = league_focused_category_carpentry_supplies_modifier
+		}
+		league_focused_category_base_metals_modifier = {
+			remove_character_modifier = league_focused_category_base_metals_modifier
+		}
+		league_focused_category_luxury_items_modifier = {
+			remove_character_modifier = league_focused_category_luxury_items_modifier
+		}
+		league_focused_category_jewelry_materials_modifier = {
+			remove_character_modifier = league_focused_category_jewelry_materials_modifier
+		}
+		league_focused_category_precious_metals_modifier = {
+			remove_character_modifier = league_focused_category_precious_metals_modifier
+		}
+		league_focused_category_medicaments_modifier = {
+			remove_character_modifier = league_focused_category_medicaments_modifier
+		}
+		league_focused_category_incense_modifier = {
+			remove_character_modifier = league_focused_category_incense_modifier
+		}
+		league_focused_category_luxury_consumption_modifier = {
+			remove_character_modifier = league_focused_category_luxury_consumption_modifier
+		}
+		league_focused_category_books_modifier = {
+			remove_character_modifier = league_focused_category_books_modifier
+		}
+		# CSR: Add slaves
+		league_focused_category_carnx_slaves_modifier = {
+			remove_character_modifier = league_focused_category_carnx_slaves_modifier
+		}
+	}
+}
+
+gdp_apply_league_focused_category_modifier_effect = {
+	$CATEGORY$ = { save_temporary_scope_as = league_focus_category }
+	$CHARACTER$ = {
+		gdp_clear_league_focused_category_modifiers_effect = yes
+		switch = {
+			trigger = scope:league_focus_category
+			trade_good_category:trade_category_alcohol = {
+				add_character_modifier = league_focused_category_alcohol_modifier
+			}
+			trade_good_category:trade_category_comforts = {
+				add_character_modifier = league_focused_category_comforts_modifier
+			}
+			trade_good_category:trade_category_cereals = {
+				add_character_modifier = league_focused_category_cereals_modifier
+			}
+			trade_good_category:trade_category_meat = {
+				add_character_modifier = league_focused_category_meat_modifier
+			}
+			trade_good_category:trade_category_beasts_of_burden = {
+				add_character_modifier = league_focused_category_beasts_of_burden_modifier
+			}
+			trade_good_category:trade_category_salt = {
+				add_character_modifier = league_focused_category_salt_modifier
+			}
+			trade_good_category:trade_category_clothes = {
+				add_character_modifier = league_focused_category_clothes_modifier
+			}
+			trade_good_category:trade_category_fabrics = {
+				add_character_modifier = league_focused_category_fabrics_modifier
+			}
+			trade_good_category:trade_category_dyes = {
+				add_character_modifier = league_focused_category_dyes_modifier
+			}
+			trade_good_category:trade_category_alum = {
+				add_character_modifier = league_focused_category_alum_modifier
+			}
+			trade_good_category:trade_category_stone = {
+				add_character_modifier = league_focused_category_stone_modifier
+			}
+			trade_good_category:trade_category_carpentry_supplies = {
+				add_character_modifier = league_focused_category_carpentry_supplies_modifier
+			}
+			trade_good_category:trade_category_base_metals = {
+				add_character_modifier = league_focused_category_base_metals_modifier
+			}
+			trade_good_category:trade_category_luxury_items = {
+				add_character_modifier = league_focused_category_luxury_items_modifier
+			}
+			trade_good_category:trade_category_jewelry_materials = {
+				add_character_modifier = league_focused_category_jewelry_materials_modifier
+			}
+			trade_good_category:trade_category_precious_metals = {
+				add_character_modifier = league_focused_category_precious_metals_modifier
+			}
+			trade_good_category:trade_category_medicaments = {
+				add_character_modifier = league_focused_category_medicaments_modifier
+			}
+			trade_good_category:trade_category_incense = {
+				add_character_modifier = league_focused_category_incense_modifier
+			}
+			trade_good_category:trade_category_luxury_consumption = {
+				add_character_modifier = league_focused_category_luxury_consumption_modifier
+			}
+			trade_good_category:trade_category_books = {
+				add_character_modifier = league_focused_category_books_modifier
+			}
+			# CSR: Add slaves
+			trade_good_category:trade_category_carnx_slaves = {
+				add_character_modifier = league_focused_category_carnx_slaves_modifier
+			}
+		}
+	}
+}

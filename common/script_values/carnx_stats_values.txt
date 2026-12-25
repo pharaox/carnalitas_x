@@ -146,3 +146,64 @@ carnx_stats_slave_unfulfilled_need_value = {
 		}
 	}
 }
+
+carnx_stats_waiting_slave_supply_value = {
+	value = 0
+	every_province = {
+		limit = {
+			carnx_has_slave_district_modifier_trigger = yes
+			carnx_slave_district_level_value >= 1
+		}
+		if = {
+			limit = {
+				carnx_military_supply_combined_level_value > 0
+				NOT = { has_building_or_higher = carnx_military_supply_1 }
+			}
+			add = {
+				value = carnx_military_supply_combined_level_value
+				divide = carnx_combined_levels_per_building_level_value
+				ceiling = yes
+				max = 5
+				multiply = carnx_slave_supply_tier_1_value
+			}
+		}
+		if = {
+			limit = {
+				carnx_market_supply_combined_level_value > 0
+				NOT = { has_building_or_higher = carnx_market_supply_1 }
+			}
+			add = {
+				value = carnx_market_supply_combined_level_value
+				divide = carnx_combined_levels_per_building_level_value
+				ceiling = yes
+				max = 5
+				multiply = carnx_slave_supply_tier_1_value
+			}
+		}
+	}
+}
+
+carnx_stats_count_profit_route_listings_value = {
+	value = 0
+	every_living_character = {
+		limit = { num_trade_routes > 0 }
+		every_trade_route = {
+			limit = { is_profit_route = yes }
+			every_traded_good = { add = 1 }
+		}
+	}
+}
+
+carnx_stats_count_slave_profit_routes_value = {
+	value = 0
+	every_living_character = {
+		limit = { num_trade_routes > 0 }
+		every_trade_route = {
+			limit = {
+				is_profit_route = yes
+				any_traded_good = { this = trade_good_type:trade_good_carnx_slaves }
+			}
+			add = 1
+		}
+	}
+}

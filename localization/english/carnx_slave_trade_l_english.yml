@@ -16,6 +16,7 @@
  carnx_tgf_good_slaves_sold: "sold to buyers from near and far"
  carnx_tgf_good_slaves_smallest: "slave"
  carnx_tgf_good_slaves_flaw: "too weak to work"
+ carnx_tgf_gatherers_slavers: "slavers"
  carnx_nick_tgf_slaves: "the Slave Trader"
 
  # Trade Good Modifiers
@@ -40,7 +41,7 @@
 
  # Slave District
  carnx_slave_district: "Slave Economy"
- carnx_slave_district_desc: "$DISTRICT_FOCUS_HEADING$#indent_newline:6 $BULLET_WITH_TAB$Its [buildings|E] need or supply [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon], depending on the other [districts|E] of the [holding|E]#!\n#indent_newline:6 $BULLET_WITH_TAB$Gives small bonuses if supplied with [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon]#!\n#indent_newline:6 $BULLET_WITH_TAB$Reduces [county_control|E] and [popular_opinion|E]#!"
+ carnx_slave_district_desc: "$DISTRICT_FOCUS_HEADING$#indent_newline:6 $BULLET_WITH_TAB$Its [buildings|E] need or supply [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon], depending on the other [districts|E] of the [holding|E]#!\n#indent_newline:6 $BULLET_WITH_TAB$Gives small bonuses if supplied with [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon], or if it supplies them#!\n#indent_newline:6 $BULLET_WITH_TAB$Reduces [county_control|E] and [popular_opinion|E] in the same cases#!"
  carnx_slave_district_desc_flavor: "Slavery is woven into everyday life here. Slaves work in fields, workshops, and noble halls, and much of the local wealth depends on their labor and trade."
  carnx_slave_district_district_build_speed: "[GetDistrictType('carnx_slave_district').GetName] [buildings|E] Construction Time"
  carnx_slave_district_district_build_gold_cost: "[GetDistrictType('carnx_slave_district').GetName] Construction Cost"
@@ -50,8 +51,8 @@
  carnx_slave_district_02: "$carnx_slave_district$ II"
  carnx_slave_district_03: "$carnx_slave_district$ III"
  carnx_slave_district_04: "$carnx_slave_district$ IV"
- carnx_slave_district_upgrade_tt: "Can only be upgraded with the $carnx_encourage_slavery_decision$ [decision|E]"
- carnx_slave_district_building_tt: "Changes by itself with the other [districts|E] of the [holding|E]"
+ carnx_slave_district_upgrade_tt: "This [building|E] can only be upgraded with the $carnx_encourage_slavery_decision$ [decision|E]. Don't queue the upgrade, as it would never start."
+ carnx_slave_district_building_tt: "This [building|E] changes its level by itself, following the other [districts|E] of the [holding|E]. Don't queue the upgrade, as it would never start."
 
  # Slave District Buildings
  carnx_entrepot_relay: "Slave Entrepôt"
@@ -83,16 +84,16 @@
 
  carnx_household_demand: "Household Slaves"
  building_type_carnx_household_demand_1: "$carnx_household_demand$"
- building_type_carnx_household_demand_1_desc: "Cooks, maids, guards, and clerks serve in the halls of the powerful. Not all of them are free to leave."
+ building_type_carnx_household_demand_1_desc: "Concubines, eunuchs, maids, and clerks fill the halls of the powerful, and show off their wealth to every guest."
  carnx_household_demand_1: "$carnx_household_demand$"
  carnx_household_demand_2: "$carnx_household_demand$ II"
  carnx_household_demand_3: "$carnx_household_demand$ III"
  carnx_household_demand_4: "$carnx_household_demand$ IV"
  carnx_household_demand_5: "$carnx_household_demand$ V"
 
- carnx_military_demand: "Military Slaves"
+ carnx_military_demand: "Slave Soldiers"
  building_type_carnx_military_demand_1: "$carnx_military_demand$"
- building_type_carnx_military_demand_1_desc: "Bought abroad and trained for years in riding and arms, these slaves are professional soldiers. Few free warriors can match their skill and discipline."
+ building_type_carnx_military_demand_1_desc: "Bought as boys in distant lands and trained for years in riding and arms, they become professional soldiers. Few free warriors can match their skill and discipline."
  carnx_military_demand_1: "$carnx_military_demand$"
  carnx_military_demand_2: "$carnx_military_demand$ II"
  carnx_military_demand_3: "$carnx_military_demand$ III"
@@ -161,3 +162,12 @@
  carnx_labor_demand_3: "$carnx_labor_demand$ III"
  carnx_labor_demand_4: "$carnx_labor_demand$ IV"
  carnx_labor_demand_5: "$carnx_labor_demand$ V"
+
+ # Merchant Company Buildings
+ merchant_company_carnx_slave_traders_01_domicile_building: "Slave Traders"
+ merchant_company_carnx_slave_traders_02_domicile_building: "$merchant_company_carnx_slave_traders_01_domicile_building$"
+ merchant_company_carnx_slave_traders_03_domicile_building: "$merchant_company_carnx_slave_traders_01_domicile_building$"
+ merchant_company_carnx_slave_traders_04_domicile_building: "$merchant_company_carnx_slave_traders_01_domicile_building$"
+ merchant_company_carnx_slave_traders_05_domicile_building: "$merchant_company_carnx_slave_traders_01_domicile_building$"
+ merchant_company_carnx_slave_traders_06_domicile_building: "$merchant_company_carnx_slave_traders_01_domicile_building$"
+ gdp_renown_building_expertise_trade_category_carnx_slaves_tt: "[expertise_level|E] #V $gdp_renown_expertise_gate$#! or higher in [GetTradeGoodCategory('trade_category_carnx_slaves').GetName]"

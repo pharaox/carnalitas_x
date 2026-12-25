@@ -4,28 +4,37 @@ carnx_slave_district_slots_tier_2_value = 2
 carnx_slave_district_slots_tier_3_value = 4
 carnx_slave_district_slots_tier_4_value = 7
 
-carnx_slave_district_control_tier_1_value = -3
-carnx_slave_district_control_tier_2_value = -6
-carnx_slave_district_control_tier_3_value = -9
-carnx_slave_district_control_tier_4_value = -12
-
-carnx_slave_district_popular_opinion_tier_1_value = -3
-carnx_slave_district_popular_opinion_tier_2_value = -6
-carnx_slave_district_popular_opinion_tier_3_value = -9
-carnx_slave_district_popular_opinion_tier_4_value = -12
-
 # Supply and demand
-carnx_slave_supply_tier_1_value = 40
-carnx_slave_supply_tier_2_value = 80
-carnx_slave_supply_tier_3_value = 120
-carnx_slave_supply_tier_4_value = 160
-carnx_slave_supply_tier_5_value = 200
+carnx_slave_supply_tier_1_value = 20
+carnx_slave_supply_tier_2_value = 40
+carnx_slave_supply_tier_3_value = 60
+carnx_slave_supply_tier_4_value = 80
+carnx_slave_supply_tier_5_value = 100
 
 carnx_slave_demand_tier_1_value = 5
 carnx_slave_demand_tier_2_value = 10
 carnx_slave_demand_tier_3_value = 15
 carnx_slave_demand_tier_4_value = 20
 carnx_slave_demand_tier_5_value = 25
+
+carnx_slave_control_tier_1_value = -0.5
+carnx_slave_control_tier_2_value = -1
+carnx_slave_control_tier_3_value = -1.5
+carnx_slave_control_tier_4_value = -2
+carnx_slave_control_tier_5_value = -2.5
+
+carnx_slave_popular_opinion_tier_1_value = -1
+carnx_slave_popular_opinion_tier_2_value = -2
+carnx_slave_popular_opinion_tier_3_value = -3
+carnx_slave_popular_opinion_tier_4_value = -4
+carnx_slave_popular_opinion_tier_5_value = -5
+
+# Supply bonuses
+carnx_slave_supply_bonus_tier_1_value = 0.05
+carnx_slave_supply_bonus_tier_2_value = 0.1
+carnx_slave_supply_bonus_tier_3_value = 0.15
+carnx_slave_supply_bonus_tier_4_value = 0.2
+carnx_slave_supply_bonus_tier_5_value = 0.25
 
 # Demand bonuses
 @household_bonus = 0.01
@@ -615,6 +624,18 @@ carnx_built_slave_buildings_value = {
 	}
 }
 
+# Counts the inactive districts, which lost their slot and take the next free one
+carnx_inactive_districts_value = {
+	value = 0
+	every_built_regular_district = {
+		include_inactive = yes
+		add = 1
+	}
+	every_built_regular_district = {
+		subtract = 1
+	}
+}
+
 # Calculates the level of the main building, 0 if there is no active slave district
 carnx_slave_district_level_value = {
 	value = 0
@@ -688,8 +709,8 @@ carnx_slave_district_max_level_value = {
 	max = 4
 }
 
-# Calculates the level at game start, 0 for no slave district
-carnx_slave_district_starting_level_value = {
+# Calculates the points for the level of the slave district
+carnx_slave_district_points_value = {
 	value = -3
 	# Culture
 	if = {
@@ -716,25 +737,6 @@ carnx_slave_district_starting_level_value = {
 		limit = { barony.trade_market.trade_market_capital.title_province ?= this }
 		add = 1
 	}
-	if = {
-		limit = {
-			OR = {
-				carnx_entrepot_relay_combined_level_value > 0
-				carnx_military_supply_combined_level_value > 0
-				carnx_market_supply_combined_level_value > 0
-			}
-		}
-		add = 1
-	}
-	if = {
-		limit = {
-			province_owner ?= {
-				highest_held_title_tier >= tier_kingdom
-				capital_province ?= prev
-			}
-		}
-		add = 1
-	}
 	# Settlement size
 	if = {
 		limit = { province_size_level >= 7 }
@@ -757,6 +759,11 @@ carnx_slave_district_starting_level_value = {
 		}
 		add = 1
 	}
+}
+
+# Calculates the level at game start and the AI's target level, 0 for no slave district
+carnx_slave_district_starting_level_value = {
+	value = carnx_slave_district_points_value
 	min = 0
 	max = carnx_slave_district_max_level_value
 }
@@ -813,4 +820,46 @@ carnx_raid_captives_value = {
 	ceiling = yes
 	min = 1
 	max = 10
+}
+
+# Calculates the captives from a siege by the size of the looted settlement
+carnx_siege_captives_value = {
+	value = scope:barony.title_province.province_size_level
+	min = 1
+	max = 10
+}
+
+# Calculates the slaves from the level of the yurt in the province
+carnx_yurt_slaves_value = {
+	value = var:carnx_yurt_level
+	multiply = carnx_slave_supply_tier_1_value
+}
+
+# Calculates the level of the main yurt building
+carnx_yurt_level_value = {
+	value = 0
+	if = {
+		limit = { has_domicile_building_or_higher = yurt_main_06 }
+		add = 6
+	}
+	else_if = {
+		limit = { has_domicile_building_or_higher = yurt_main_05 }
+		add = 5
+	}
+	else_if = {
+		limit = { has_domicile_building_or_higher = yurt_main_04 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_domicile_building_or_higher = yurt_main_03 }
+		add = 3
+	}
+	else_if = {
+		limit = { has_domicile_building_or_higher = yurt_main_02 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_domicile_building_or_higher = yurt_main_01 }
+		add = 1
+	}
 }

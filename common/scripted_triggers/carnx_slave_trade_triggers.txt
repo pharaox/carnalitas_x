@@ -101,6 +101,7 @@ carnx_can_add_slave_district_trigger = {
 	carnx_has_slave_district_modifier_trigger = no
 	district_slots < define:NProvince|MAX_DISTRICTS
 	num_districts <= district_slots
+	carnx_inactive_districts_value = 0
 	carnx_needed_slave_buildings_value > 0
 }
 
@@ -120,4 +121,34 @@ carnx_can_upgrade_slave_district_trigger = {
 # Checks if the main building of the slave district can be downgraded
 carnx_can_downgrade_slave_district_trigger = {
 	carnx_slave_district_level_value >= 2
+}
+
+# Checks if the AI should add or upgrade the slave district, as it is below its target level
+carnx_ai_should_encourage_slavery_trigger = {
+	OR = {
+		carnx_can_add_slave_district_trigger = yes
+		carnx_can_upgrade_slave_district_trigger = yes
+	}
+	carnx_slave_district_starting_level_value > carnx_slave_district_level_value
+}
+
+# Checks if the AI should remove or downgrade the slave district, as it is illegal or its points are 2 below its level
+carnx_ai_should_discourage_slavery_trigger = {
+	OR = {
+		carnx_can_remove_slave_district_trigger = yes
+		carnx_can_downgrade_slave_district_trigger = yes
+	}
+	OR = {
+		carnx_is_slave_trade_legal_trigger = no
+		carnx_slave_district_points_value <= {
+			value = carnx_slave_district_level_value
+			subtract = 2
+		}
+	}
+}
+
+# Checks if the domicile is a yurt whose owner trades slaves
+carnx_is_slave_trading_yurt_trigger = {
+	is_domicile_type = yurt
+	owner ?= { carnx_is_slave_trade_legal_trigger = yes }
 }

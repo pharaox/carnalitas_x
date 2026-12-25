@@ -4,8 +4,6 @@ carnx_slave_district_01 = {
 	cost_gold = district_tier_1_cost
 	province_modifier = {
 		building_slots_for_host_district = carnx_slave_district_slots_tier_1_value
-		control_baseline_add = carnx_slave_district_control_tier_1_value
-		popular_opinion_add = carnx_slave_district_popular_opinion_tier_1_value
 	}
 	next_building = carnx_slave_district_02
 	type_icon = "district_buildings/carnx_slave_district.dds"
@@ -25,8 +23,6 @@ carnx_slave_district_02 = {
 	}
 	province_modifier = {
 		building_slots_for_host_district = carnx_slave_district_slots_tier_2_value
-		control_baseline_add = carnx_slave_district_control_tier_2_value
-		popular_opinion_add = carnx_slave_district_popular_opinion_tier_2_value
 	}
 	next_building = carnx_slave_district_03
 	ai_value = {
@@ -45,8 +41,6 @@ carnx_slave_district_03 = {
 	}
 	province_modifier = {
 		building_slots_for_host_district = carnx_slave_district_slots_tier_3_value
-		control_baseline_add = carnx_slave_district_control_tier_3_value
-		popular_opinion_add = carnx_slave_district_popular_opinion_tier_3_value
 	}
 	next_building = carnx_slave_district_04
 	ai_value = {
@@ -65,8 +59,6 @@ carnx_slave_district_04 = {
 	}
 	province_modifier = {
 		building_slots_for_host_district = carnx_slave_district_slots_tier_4_value
-		control_baseline_add = carnx_slave_district_control_tier_4_value
-		popular_opinion_add = carnx_slave_district_popular_opinion_tier_4_value
 	}
 	ai_value = {
 		base = 0
@@ -216,9 +208,12 @@ carnx_military_supply_1 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_1_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_1_value
+		control_baseline_add = carnx_slave_control_tier_1_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 	}
 	next_building = carnx_military_supply_2
-	type_icon = "regular_buildings/warrior_lodges.dds"
+	type_icon = "regular_buildings/carnx_military_supply.dds"
 	ai_value = {
 		base = 0
 	}
@@ -235,6 +230,9 @@ carnx_military_supply_2 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_2_value
+		control_baseline_add = carnx_slave_control_tier_2_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 	}
 	next_building = carnx_military_supply_3
 	ai_value = {
@@ -253,6 +251,9 @@ carnx_military_supply_3 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_3_value
+		control_baseline_add = carnx_slave_control_tier_3_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 	}
 	next_building = carnx_military_supply_4
 	ai_value = {
@@ -271,6 +272,9 @@ carnx_military_supply_4 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_4_value
+		control_baseline_add = carnx_slave_control_tier_4_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 	}
 	next_building = carnx_military_supply_5
 	ai_value = {
@@ -289,6 +293,9 @@ carnx_military_supply_5 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_5_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_5_value
+		control_baseline_add = carnx_slave_control_tier_5_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 	}
 	ai_value = {
 		base = 0
@@ -307,9 +314,12 @@ carnx_market_supply_1 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_1_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_1_value
+		control_baseline_add = carnx_slave_control_tier_1_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 	}
 	next_building = carnx_market_supply_2
-	type_icon = "regular_buildings/wholesale_market.dds"
+	type_icon = "regular_buildings/ambassadorial_residences.dds"
 	ai_value = {
 		base = 0
 	}
@@ -326,6 +336,9 @@ carnx_market_supply_2 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_2_value
+		control_baseline_add = carnx_slave_control_tier_2_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 	}
 	next_building = carnx_market_supply_3
 	ai_value = {
@@ -344,6 +357,9 @@ carnx_market_supply_3 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_3_value
+		control_baseline_add = carnx_slave_control_tier_3_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 	}
 	next_building = carnx_market_supply_4
 	ai_value = {
@@ -362,6 +378,9 @@ carnx_market_supply_4 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_4_value
+		control_baseline_add = carnx_slave_control_tier_4_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 	}
 	next_building = carnx_market_supply_5
 	ai_value = {
@@ -380,6 +399,9 @@ carnx_market_supply_5 = {
 	province_rite_modifier = {
 		not_parameter = other_slavery_illegal
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_5_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_5_value
+		control_baseline_add = carnx_slave_control_tier_5_value
+		popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 	}
 	ai_value = {
 		base = 0
@@ -402,6 +424,14 @@ carnx_household_demand_1 = {
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_1_value
+			}
+			province_modifier = {
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -428,6 +458,14 @@ carnx_household_demand_2 = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_2_value
 			}
+			province_modifier = {
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
 		}
 	}
 	next_building = carnx_household_demand_3
@@ -451,6 +489,14 @@ carnx_household_demand_3 = {
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_3_value
+			}
+			province_modifier = {
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -476,6 +522,14 @@ carnx_household_demand_4 = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_4_value
 			}
+			province_modifier = {
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
 		}
 	}
 	next_building = carnx_household_demand_5
@@ -500,6 +554,14 @@ carnx_household_demand_5 = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_5_value
 			}
+			province_modifier = {
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
 		}
 	}
 	ai_value = {
@@ -523,6 +585,12 @@ carnx_military_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -548,6 +616,12 @@ carnx_military_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -572,6 +646,12 @@ carnx_military_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -596,6 +676,12 @@ carnx_military_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -620,6 +706,12 @@ carnx_military_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -644,11 +736,17 @@ carnx_market_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
 	next_building = carnx_market_demand_2
-	type_icon = "regular_buildings/day_market.dds"
+	type_icon = "regular_buildings/ambassadorial_residences.dds"
 	ai_value = {
 		base = 0
 	}
@@ -669,6 +767,12 @@ carnx_market_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -693,6 +797,12 @@ carnx_market_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -717,6 +827,12 @@ carnx_market_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -741,6 +857,12 @@ carnx_market_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -765,6 +887,12 @@ carnx_field_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -790,6 +918,12 @@ carnx_field_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -814,6 +948,12 @@ carnx_field_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -838,6 +978,12 @@ carnx_field_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -862,6 +1008,12 @@ carnx_field_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -886,6 +1038,12 @@ carnx_mine_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -911,6 +1069,12 @@ carnx_mine_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -935,6 +1099,12 @@ carnx_mine_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -959,6 +1129,12 @@ carnx_mine_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -983,6 +1159,12 @@ carnx_mine_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -1007,6 +1189,12 @@ carnx_craft_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -1032,6 +1220,12 @@ carnx_craft_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -1056,6 +1250,12 @@ carnx_craft_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -1080,6 +1280,12 @@ carnx_craft_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -1104,6 +1310,12 @@ carnx_craft_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -1128,6 +1340,12 @@ carnx_temple_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -1153,6 +1371,12 @@ carnx_temple_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -1177,6 +1401,12 @@ carnx_temple_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -1201,6 +1431,12 @@ carnx_temple_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -1225,6 +1461,12 @@ carnx_temple_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -1249,11 +1491,17 @@ carnx_entertainment_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
 	next_building = carnx_entertainment_demand_2
-	type_icon = "regular_buildings/performance_stage.dds"
+	type_icon = "regular_buildings/domicile_building_trailing_musicians.dds"
 	ai_value = {
 		base = 0
 	}
@@ -1274,6 +1522,12 @@ carnx_entertainment_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -1298,6 +1552,12 @@ carnx_entertainment_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -1322,6 +1582,12 @@ carnx_entertainment_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -1346,6 +1612,12 @@ carnx_entertainment_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}
@@ -1370,6 +1642,12 @@ carnx_labor_demand_1 = {
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_1_value
+				control_baseline_add = carnx_slave_control_tier_1_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 			}
 		}
 	}
@@ -1395,6 +1673,12 @@ carnx_labor_demand_2 = {
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_2_value
+				control_baseline_add = carnx_slave_control_tier_2_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 			}
 		}
 	}
@@ -1419,6 +1703,12 @@ carnx_labor_demand_3 = {
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_3_value
+				control_baseline_add = carnx_slave_control_tier_3_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 			}
 		}
 	}
@@ -1443,6 +1733,12 @@ carnx_labor_demand_4 = {
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_4_value
+				control_baseline_add = carnx_slave_control_tier_4_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
 			}
 		}
 	}
@@ -1467,6 +1763,12 @@ carnx_labor_demand_5 = {
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_5_value
+				control_baseline_add = carnx_slave_control_tier_5_value
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
+			}
+			province_culture_modifier = {
+				not_parameter = carnx_slavery_tolerant
+				popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 			}
 		}
 	}

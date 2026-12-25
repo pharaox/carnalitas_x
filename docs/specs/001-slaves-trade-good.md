@@ -4,7 +4,7 @@ Carnalitas Slavery Reimagined (alias `CSR`) is a comprehensive rework of the Car
 
 CK3 1.21 added a trade system with trade goods, markets, and trade routes. This document describes how CSR adds slaves to it as a trade good, with their own demand and supply.
 
-Some parameters and behavior are still open, see [Open Questions](#open-questions). Facts about vanilla are for CK3 1.21.1.1.
+Facts about vanilla are for CK3 1.21.2.
 
 ## Principles
 
@@ -28,6 +28,7 @@ Only the parts that this design depends on are summarized here. Facts marked as 
 - **Gates**: a need takes at most one of each gate, such as `not_rite_parameter`, `culture_parameter`, or `is_coastal`. It can't have a trigger.
 - **Market window**: a good that is alone in its need category is shown at the bottom under *Misc.* (*tested*), like vanilla's own one-good categories.
 - **Scale**: a main resource produces 60 at tier 1 and 465 at tier 10, while tribal economy buildings produce 5 to 25. Most needs are 3 to 30.
+- **Prices** don't depend on supply or need, only on the base price, prosperity, and modifiers. Much of the need stays unmet, also for vanilla's goods with the most need (*tested*).
 
 ### Trade Routes
 
@@ -35,6 +36,7 @@ Only the parts that this design depends on are summarized here. Facts marked as 
 - **Distribution routes** only carry basic goods.
 - **Size**: a route has a base length of 10 provinces, 3 markets, and a capacity of 35. AI profit routes are typically 10 to 20 provinces long, and buy about 27 of a good (*tested*).
 - **Trade expertise**: a need category needs a `levels` block, or merchants gain no expertise in it.
+- **Changes**: AI merchants change the goods of their routes only every few years, so a good's share of the routes follows a change in its supply over several years (*tested*).
 
 ### Entrepots
 
@@ -42,24 +44,63 @@ Only the parts that this design depends on are summarized here. Facts marked as 
 - **Resale**: in vanilla's entrepot buildings, a met need produces the same amount again, through a `trade_good_<x>_production_flat` modifier. It can only be exported, so an entrepot passes goods on, but doesn't create any (*tested*).
 - **Origin**: an entrepot can't supply another one that is closer to the good's `origin`, so a good can only move away from it. Without an origin, goods move between entrepots in any direction.
 
+### Trade Bonuses
+
+- **Categories**: a good is in one need category, and in any number of others, which only group goods for modifiers. Categories list their goods, so adding one needs an override.
+- **All goods**: about 150 price and production modifiers use `trade_category_all`, such as those of perks, merchant buildings, and sieges, which halve production.
+- **Complements**: `trade_category_non_<theme>`, for construction, food, luxury, and medicinal goods, are only used by market disruptions, such as sieges or epidemics.
+- **Themes**, such as `trade_category_minerals`, raise the production of goods from vanilla's buildings.
+- **Order**: a category's modifiers can only name categories that are defined before it, or the game may crash, according to tiger. `trade_category_all` is defined in a `00_` file, and vanilla's need categories, which use `trade_category_all_buy_price_mult`, in a `01_` file.
+
+### Merchants
+
+- **Company buildings**: internal buildings extend external ones through `previous_building`, so new ones need no override. Most categories and many goods have their own traders, such as `merchant_company_alcohol_traders_01`.
+- **Purposes**: the artisan, creditor, and caravaneer purposes each give +20% expertise gain in 6 or 7 need categories, so each vanilla category is in one of them. Many features and the tracks of the merchant trait are tied to these purposes by name.
+- **Trade posts**: the district lists its buildings, so a new one needs an override. Most raise the prices of a few goods, such as `trade_secure_storeroom_01`.
+- **Trade leagues**: *Set League Focus* offers all categories with an expertise track, also slaves, but adds its modifier by the category's name.
+
+### Merchant Events
+
+- **Selection**: 46 of the 50 generic events, `gdp_trade_good_flavor.1001` to `1050`, can pick slaves. Some exclude goods with triggers, such as `gdp_tgf_good_fits_packing_trigger`, but many only with triggers in the event file, or not at all.
+- **Effects** that choose by the name of the good or its category have no fallback, so they do nothing for slaves, such as `gdp_tgf_create_study_curio_effect`.
+
 ### Districts and Buildings
 
 - **Slots**: all slots other than regular ones are limited to one per province, and vanilla uses all of them. Regular slots come from settlement size, up to 6. The maximum is 7, `MAX_DISTRICTS`, and slots beyond it are ignored (*tested*).
 - **Extra slot**: a static province modifier with `district_slot_add = 1` adds a regular slot at once (*tested*).
 - **District by effect**: `add_regular_district` builds a district with its main building instantly, also at game start, and even if the holding type doesn't list it (*tested*). The district then doesn't show in the build list. It can't be replaced with `can_be_replaced = no` (*tested*).
 - **Lost slot**: if a slot is lost, the last district becomes inactive, and players can reorder districts (*tested*). So a district must be removed before its slot. Slots are also lost when a settlement shrinks, and in vanilla's history some holdings have more districts than slots (*tested*).
+- **Inactive districts**: `num_districts` doesn't count them, and `every_built_regular_district` skips them, unless it has `include_inactive = yes`.
 - **Building slots**: `building_slots_for_host_district` in the main building sets how many buildings the district holds, up to 8 with the main building, `MAX_BUILDINGS`.
 - **Effects**: `add_building`, `upgrade_building_effect`, `downgrade_building_effect`, and `remove_building` are instant and free, but still check the building's requirements. Main buildings can't be removed, and can only be downgraded to level 1. Downgrading one to a higher level with `downgrade_building_effect`, `downgrade_this_building`, or `replace_building_effect` leaves the district without a main building (*tested*).
-- **Sync hook**: `on_building_completed` also fires the day after a building is added or removed by effect (*tested*), but not for all changes. In an observer game, slave buildings that raids had destroyed were not restored, and removing a whole district didn't fire it.
-- **Holding type**: when it changes, all regular districts are lost, but province modifiers stay, so the extra slot does too. Vanilla then often fills all slots with generated districts. Before almost all conversions of a tribal holding, it calls `holding_pre_feudalize_effect`.
-- **Razing**: each time nomads raze a holding, every regular district loses one level of its main building. At level 1 the main building is destroyed, even if the district has other buildings, which stay behind without it. `on_holding_razed` fires each time.
-- **Build queue**: a building that has a next level can always be queued in the UI, even if its requirements fail. Such an upgrade never starts and stays in the queue (*tested*). According to the docs, `downgrade_building_effect` cancels ongoing upgrade work, so downgrading and upgrading the building again may clear it, but not at level 1.
+- **Random damage**: `destroy_random_building_variable_effect`, which raids and some events use, downgrades a random building other than the main one in a random regular district. It fails for a building whose requirements fail, and `error.log` reports it (*tested*).
+- **Sync hook**: `on_building_completed` also fires the day after a building is added or removed by effect (*tested*), but not for all changes: it didn't fire when raids damaged buildings, or when a whole district was removed (*tested*).
+- **Holding type**: when it changes, all regular districts are lost, but province modifiers stay, so the extra slot does too. Vanilla then often fills all slots with generated districts. There is no on_action for it. Before almost all conversions of a tribal holding, vanilla calls `holding_pre_feudalize_effect`, and right before it stores the holding's `combined_building_level` for the generated buildings for 1 day, in `tribal_to_feudal_building_level`, `tribal_to_mandala_building_level`, or `generic_to_mandala_building_level`.
+- **Other conversions**: about 20 other `set_holding_type` calls don't use `holding_pre_feudalize_effect`. Most are for empty baronies or nomads, but some convert existing holdings, such as `bp2_yearly.1065`, which turns a holding into a temple, and `burgher_win_self_rule_effect`, which turns a temple into a city.
+- **Razing**: each time nomads raze a holding, every regular district loses one level of its main building. At level 1 the main building is destroyed, even if the district has other buildings, which stay behind without it. `on_holding_razed` fires each time. This is left as it is, and the [sync](#sync) removes a slave district whose main building was destroyed.
+- **Build queue**: a building that has a next level can always be queued in the UI, even if its requirements fail. Such an upgrade never starts and stays in the queue (*tested*). An upgrade's `can_construct_potential` works like `can_construct_showing_failures_only`, so it can't hide the upgrade.
 - **Nomad and herder holdings** can't have buildings.
 
-### Raids
+### Decision Widgets
 
-- `on_raid_loot_delivered` fires when a raid army delivers its loot, with `scope:raider` and `scope:raid_loot`. `on_siege_looting` fires when a siege loots a holding.
-- The `scale` of a static modifier is calculated once, when the modifier is added, so each raid can add a production of its own (*tested*).
+- **AI**: the engine sets `scope:title` of the `select_barony_title_in_realm` widget, and selects only titles that pass `title_valid` (*tested*). There the title is the root, and the ruler is `scope:ruler`.
+
+### Raids and Sieges
+
+- `on_raid_loot_delivered` fires when a raid army delivers its loot, with `scope:raider` and `scope:raid_loot`. `on_siege_looting` fires once for each siege that loots a holding, with the sieger as root and `scope:barony` (*tested*).
+- The `scale` of a static modifier is calculated once, when the modifier is added, so each raid can add a production of its own (*tested*). The save stores it as `multiplier`, so it survives a reload (*tested*).
+
+### Domiciles
+
+- **Yurts**: nomadic rulers have a yurt, a domicile whose main building has 6 levels, `yurt_main_01` to `_06`. It moves with the realm capital, and `on_domicile_moved` fires in each province on the way.
+- **Scopes**: `every_domicile` iterates all domiciles, and `every_province_domicile` those in a province. During play, `every_province_domicile` can list a yurt twice, until a reload rebuilds the lists (*tested*). It's not known if `every_domicile` can do the same. `owner` is the owner, and `domicile_location` the province.
+- **Orphaned yurts**: when a nomadic ruler dies and their camp title, `x_c_nomad_<n>`, is destroyed, the yurt stays in the save with its location, but `every_domicile` skips it, or its `owner` is empty (*tested*).
+- **Buildings**: the AI mostly builds the herd and warfare buildings of yurts, and almost never the raiding ones, such as `raid_main_yurt` (*tested*).
+
+### Counties
+
+- **Popular opinion**: its levels are 25 points wide, Neutral from -25 to 25, and below -25 they lower urban and civic taxes, levies, and the control baseline. Counties join peasant and populist factions only below 0.
+- **Control** levels are 5 points wide. Below 50, each level lowers all taxes and levies by 5% or 10%, and above it, only levies, by 1% to 5%.
 
 ## Trade Good
 
@@ -72,9 +113,9 @@ Only the parts that this design depends on are summarized here. Facts marked as 
 | Icon | The shackles of `carnx_chain.dds`, as in CSR's slave interactions |
 | Need category | `trade_category_carnx_slaves`, with `levels` for trade expertise |
 
-Some of vanilla's custom localizations list goods by name without a fallback: `GetTradeGood`, `GetTradeGoodCategory`, `GetTradeGoodUnit`, `GetTgfGoodLook`, and `GetTgfGoodNickname`. They can only be replaced as a whole, so CSR overrides them with an added entry for slaves.
+Some of vanilla's custom localizations list goods by name without a fallback: `GetTradeGood`, `GetTradeGoodCategory`, `GetTradeGoodUnit`, `GetTgfGoodLook`, and `GetTgfGoodNickname`. Others have a fallback that doesn't fit slaves: the singular of `GetTgfGoodIsAre`, `GetTgfGoodIsThat`, `GetTgfGoodItIs`, and `GetTgfGoodItThem`, and the "gatherers" of `GetTgfGoodGatherers`. They can only be replaced as a whole, so CSR overrides them with an added entry for slaves.
 
-The trade good is not linked to slave characters. They are still bought, sold, and captured as before.
+The trade good is not linked to slave characters. They are still bought, sold, and captured as before, and CSR's own events don't use the good.
 
 ## Slave District
 
@@ -84,7 +125,7 @@ The slave district, `carnx_slave_district`, is a regular district in an extra sl
 
 A holding gets the district at game start, see [Game Start](#game-start), or from the *Encourage Slavery* decision.
 
-It can't get the district if it already has more regular districts than slots, which `num_districts` and `district_slots` show, as the district would be inactive. If the settlement shrinks later, the slave district is the first to become inactive, like the last district in vanilla.
+It can't get the district if it already has more regular districts than slots, which `num_districts` and `district_slots` show, or if it has an inactive district, which `num_districts` doesn't count. In both cases the district would be inactive, as a new slot goes to an inactive district first (*tested*). If the settlement shrinks later, the slave district is the first to become inactive, like the last district in vanilla.
 
 ### Decisions
 
@@ -99,19 +140,32 @@ Vanilla's UI can't downgrade buildings, so the decisions are the only way to cha
 
 Both decisions cost 25 prestige and half the gold cost of the [level](#main-building) that they add or remove.
 
+### AI
+
+The AI uses both decisions to keep each holding near its target level, the [starting level](#game-start) with the current points:
+
+- **Encourage**: in a holding below its target level.
+- **Discourage**: where the slave trade is illegal, or the points are 2 below the current level. Without this band, many districts would be removed and added again as prosperity goes up and down around 10.
+- **Budget**: only if the gold cost is within the ruler's short-term budget, `short_term_gold`.
+- **Personality**: the chance to take *Encourage Slavery* is 50%, and greed raises it and compassion lowers it by up to 50 each, so greedy or callous rulers always take it and compassionate or generous ones never do. CSR's slavery attitudes add or subtract 15, as in its interactions. For *Discourage Slavery*, it's the reverse. It slows the growth of districts, but hardly changes the route share (*tested*).
+- **Selection**: AI rulers check the decisions once a year. For them, the widget's `title_valid` also checks the band and the budget, so the engine selects a matching holding (*tested*).
+
+This also restores districts that razing removed. Players decide on their own.
+
 ### Main Building
 
-| Level | Other buildings | Gold cost | County control baseline | Popular opinion |
-| --- | ---: | ---: | ---: | ---: |
-| I | 1 | 50 | -3 | -3 |
-| II | 2 | 100 | -6 | -6 |
-| III | 4 | 200 | -9 | -9 |
-| IV | 7 | 300 | -12 | -12 |
+| Level | Other buildings | Gold cost |
+| --- | ---: | ---: |
+| I | 1 | 50 |
+| II | 2 | 100 |
+| III | 4 | 200 |
+| IV | 7 | 300 |
 
 - **Levels and costs** are the same as for vanilla's main buildings.
 - **Needed level**: the lowest level with enough room for the buildings of all [mapped](#mapping) districts and the [entrepot relay](#entrepot-relay).
 - **Limit**: at most one level above the needed level, so there is room for new districts, but players can't pay for many slots that stay empty.
 - **Need**: none, all demand comes from the demand buildings.
+- **Queue**: as for any upgrade, players can queue the next level of the main building and of the slave buildings, but it never starts, as their levels only change through the [decisions](#decisions) and the [sync](#sync). Their tooltips say so.
 
 ### Game Start
 
@@ -123,8 +177,6 @@ Every holding that has at least one mapped district or an entrepot gets a starti
 | Faith | `carn_doctrine_other_slavery_accepted` | 1 |
 | Faith | `carn_doctrine_same_slavery_accepted` | 1 |
 | Importance | Trade market capital | 1 |
-| Importance | Has an entrepot or a district that supplies slaves | 1 |
-| Importance | Realm capital of a king or higher | 1 |
 | Settlement size | 4 or more / 7 or more | 1 / 2 |
 | Prosperity | 10 or more / 20 or more | 1 / 2 |
 
@@ -132,15 +184,15 @@ Some examples in 867:
 
 | Holding | Culture | Faith | Importance | Size | Prosperity | Level |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Constantinople | 2 | 1 | 3 | 2 | 2 | IV, the highest |
-| Kumbi | 2 | 2 | 3 | 1 | 1 | III, its limit |
-| Venice | 2 | 1 | 3 | 1 | 1 | IV, its limit |
-| Aden | 2 | 1 | 2 | 1 | 0 | III |
+| Constantinople | 2 | 1 | 1 | 2 | 2 | IV, the highest |
+| Kumbi | 2 | 2 | 1 | 1 | 1 | III, its limit |
+| Venice | 2 | 1 | 1 | 1 | 1 | III |
+| Aden | 2 | 1 | 1 | 1 | 0 | II |
 | A minor tribal holding in Poland | 2 | 2 | 0 | 0 | 0 | I |
 | A minor holding in Arabia | 2 | 1 | 0 | 0 | 0 | None |
 | A market capital in Germany | 0 | 1 | 1 | 0 | 0 | None |
 
-In 867, about 1500 of 6200 holdings get a slave district, and their total supply is slightly below their demand, 8500 to 9200.
+Supply grows as tribes build military districts. In later starts, more holdings get the district, as there are more developed holdings, but fewer tribes supply slaves, so [captives](#captives) and [yurts](#nomads) matter more.
 
 The setup runs in `on_game_start_after_lobby`, after Carnalitas adds its doctrines to all rites. It first adds the [innovation](#tolerant-cultures) and the [tradition](#slave-exporters) to their cultures, and then the districts.
 
@@ -186,7 +238,9 @@ Each of vanilla's 19 regular and 29 resource districts maps to exactly one group
 Demand and supply are separate buildings, `carnx_<group>_demand` and `carnx_<group>_supply`. Only `military` and `market` have both.
 
 - **Demand** buildings have a slave need, and give a [bonus](#bonuses) while it's met.
-- **Supply** buildings produce slaves.
+- **Supply** buildings produce slaves, and give a bonus.
+
+Both have [costs](#costs) while they have slaves.
 
 A holding has at most 6 regular districts and 1 resource district, so its groups always fit in the 7 slots that a district can have next to its main building. With an [entrepot relay](#entrepot-relay), they could need 8, but usually several districts map to the same group.
 
@@ -206,10 +260,16 @@ A supply building covers the need of its own holding, and leaves a surplus that 
 
 | Level | I | II | III | IV | V |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Supply | 40 | 80 | 120 | 160 | 200 |
+| Supply | 20 | 40 | 60 | 80 | 100 |
 | Demand | 5 | 10 | 15 | 20 | 25 |
 
-A level I supplier then has about 30 slaves left to sell. With much less, it's not worth a route of its own, and can't fill a relay.
+A level I supplier then has about 10 slaves left to sell. The supply is set so that slaves are one of the most traded goods, and a less prominent one in later starts, as fewer tribes supply them. The targets are for their share of the goods on profit routes, from about 30 years after the start:
+
+| Start | 867 | 1066 | 1178 |
+| --- | ---: | ---: | ---: |
+| Route share | 9% to 12% | 6% to 9% | 3% to 6% |
+
+Observer games from all three starts stay within them (*tested*). In a game from 867, the share holds as the game goes on, and falls only slowly once nomads settle and fewer yurts supply slaves (*tested*).
 
 ### Bonuses
 
@@ -232,6 +292,18 @@ Each level needs 5 more slaves and adds the same amount again, so at level V the
 | `temple` | `monthly_religious_tax` |
 | `entertainment` | `monthly_urban_tax` |
 | `labor` | `province_size_baseline_add` |
+
+A supply building gives `monthly_commerce_tax`, half of what vanilla's resource buildings give for the same production, so 0.05 for each level, the same as the `market` bonus (*tested*).
+
+### Costs
+
+Each level of a building lowers the county control baseline by 0.5 and popular opinion by 1, while a demand building's need is met or a supply building produces. The costs are in the same modifiers as the bonuses, so a building without slaves costs nothing, and neither does the main building (*tested*).
+
+Vanilla's needs usually give +1 control and +1 popular opinion. Control affects taxes and levies much more than popular opinion, so its cost is half of that, as for the bonuses, while popular opinion's is the same.
+
+In cultures that aren't [tolerant](#tolerant-cultures), demand buildings lower popular opinion twice as much, through a `province_culture_modifier` in the need (*tested*). Supply buildings don't, as the rite is already the gate of their costs, and a modifier takes only one gate. Almost all of them are in tolerant cultures anyway.
+
+The costs push few counties down a popular opinion level, and don't add counties to peasant or populist factions (*tested*).
 
 ### Slave Exporters
 
@@ -262,13 +334,16 @@ At game start, these cultures get the tradition, even if they don't have a free 
 
 1. Remove the building with the lowest priority, while there are more buildings than slots, or while it's no longer needed.
 2. Add the missing building with the highest priority, while there are free slots and it's needed.
-3. Upgrade or downgrade each building to its level.
+3. Replace the building with the lowest priority with the missing one with the highest, while the missing one is of a higher priority kind.
+4. Upgrade or downgrade each building to its level.
 
-The relay has the highest priority, then supply, and then demand. Within supply and demand, the group with the highest combined level comes first. Downgrading the main building rebuilds the district, so the buildings with the highest priority remain. A missing building does not replace one with a lower priority, but waits for a free slot.
+The relay has the highest priority, then supply, and then demand. Within supply and demand, the group with the highest combined level comes first. Downgrading the main building rebuilds the district, so the buildings with the highest priority remain.
+
+A missing relay or supply building replaces one of a lower priority kind, so holdings supply slaves as soon as they can, such as tribes that build military districts after the start. Within a kind, a missing building waits for a free slot, so buildings don't change with every small change of the combined levels.
 
 The game sends a message for each building that effects add or upgrade. CSR overrides vanilla's `msg_building_done` so that these messages are combined into one, which also applies to all other buildings.
 
-These buildings can only be built while the sync sets a variable on the province, so neither players nor the AI can build them.
+These buildings can only be built while the sync sets a variable on the province, so neither players nor the AI can build them. Vanilla effects that damage a random building, such as raids, skip the slave district, as damage to the other districts already lowers its buildings.
 
 The sync runs:
 
@@ -288,7 +363,7 @@ When a tribal holding is converted, such as to a castle, it keeps its slave dist
 
 For this, CSR overrides vanilla's `tgp_silk_road_feudalize_holding_effect`, a small effect that only `holding_pre_feudalize_effect` calls.
 
-A few other conversions don't call it, such as when a holding becomes a nomad camp, a temple becomes a city, or an event turns a holding into a temple. The district is then lost, and the extra slot stays. *Encourage Slavery* can only add the district again after *Discourage Slavery* has removed this slot.
+A few other conversions don't call it, such as when a holding becomes a nomad camp, a temple becomes a city, or an event turns a holding into a temple. The district is then lost, and the extra slot stays, which vanilla then fills with one of its own districts (*tested*). *Encourage Slavery* can only add the district again after *Discourage Slavery* has removed this slot, which the AI rarely does. This is rare, and removing the slot would make the vanilla district inactive, see [Districts and Buildings](#districts-and-buildings).
 
 ## Entrepot Relay
 
@@ -296,7 +371,8 @@ Vanilla's entrepot districts pass goods on over long distances. In a holding tha
 
 - **Import-only need**: only slaves imported from other markets can meet it, and they are resold. The amounts are the same as in vanilla's entrepot buildings, from 25 at level I to 200 at level V.
 - **Level**: from the entrepot district's combined building level, as for the [other buildings](#level).
-- **No origin**: slaves were brought to the Mediterranean and the Middle East from all sides, and a good with an origin can only move away from it. In two observer games from 867 to 897, relays didn't trade the same slaves back and forth (*tested*).
+- **No origin**: slaves were brought to the Mediterranean and the Middle East from all sides, and a good with an origin can only move away from it. Relays don't trade the same slaves back and forth (*tested*).
+- **No costs**: the slaves only pass through, so the relay has no [costs](#costs).
 
 Many of vanilla's 42 entrepots are on historical slave trade routes:
 
@@ -307,15 +383,68 @@ Many of vanilla's 42 entrepots are on historical slave trade routes:
 | Central Europe | Regensburg, Venice |
 | Zanj | Aden, Hormuz, Baghdad |
 
-## Raid Captives
+## Captives
 
-When a raid delivers its loot, the captives are sold in the raider's capital. Its province gets a modifier that produces slaves for 5 years, 1 for every 10 loot, rounded up, from 1 to 10. Each raid adds its own.
+When a raid delivers its loot, the captives are sold in the raider's capital. Its province gets *Raid Captives*, a modifier that produces slaves for 5 years, 2 for every 10 loot, rounded up, from 2 to 20. When a siege loots a holding, the sieger's capital gets *Siege Captives* in the same way, 2 for each level of the settlement's size, from 2 to 20. Each raid or siege adds its own modifier. Sieges of the province cut this production, as for other goods, and the same holds for *Steppe Captives* (*tested*).
 
-This is the only supply of nomads and herders, whose holdings can't have buildings. Sieges could work in the same way through `on_siege_looting`.
+## Nomads
+
+Nomad and herder holdings can't have buildings, so nomads supply slaves through their [yurts](#domiciles). A province gets *Steppe Captives*, a modifier that produces 20 slaves for each level of the main building of a yurt there whose owner's rite allows the slave trade, the same as a supply building's level. If there are several such yurts, only one counts, which is rare, as yurts move with their realm capitals.
+
+`carnx_sync_yurt_slaves_effect` removes the modifier everywhere and adds it again where the yurts are, at game start and on `yearly_global_pulse`. It sets each yurt's level in a variable of its province, and then adds the modifier where the variable is set, so no province counts a yurt twice. Between syncs, it stays where the yurts were, as `on_domicile_moved` fires in every province that a yurt passes.
+
+Nomads have no demand, so this is all surplus. It matters most in later starts, where few holdings supply slaves.
+
+## Trade Features
+
+Slaves take part in vanilla's other trade features like other goods. CSR overrides categories, triggers, a script value, effects, and custom localizations for them, but no events. Vanilla's other lists of goods, such as `is_breakable_trade_good_trigger` or `county_potential_trade_good_count_value`, already fit slaves.
+
+### Categories
+
+Slaves are in `trade_category_all` and its 4 complements, so they get the same general bonuses and maluses as other goods, such as those of merchant buildings or sieges (*tested*). They are in no theme, as none stands for slave labor. The override is in a file that sorts between vanilla's `00_` and `01_` files, see [Trade Bonuses](#trade-bonuses).
+
+### Merchant Companies
+
+- **Traders**: *Slave Traders*, `merchant_company_carnx_slave_traders_01` to `_06`, is a trader building for slaves in the *Marketplace*, like *Bullion Traders*. It can only be built where the slave trade is legal, see [Religion](#religion). There is no renown building in the *Guilds*, such as *Grain Exchange*, as merchant companies don't produce slaves.
+- **Purpose**: the caravaneer purpose also gives +20% expertise gain for slaves, for the caravan trade (*tested*).
+
+### Trade Leagues
+
+A league can focus on slaves, which adds `league_focused_category_carnx_slaves_modifier`, like vanilla's for other categories (*tested*).
+
+### Merchant Events
+
+Generic events can pick slaves, and describe them with CSR's [localizations](#trade-good) (*tested*). Where their texts or effects don't fit, slaves are excluded through these triggers and values:
+
+| Trigger or value | Events |
+| --- | --- |
+| `gdp_tgf_not_livestock_good_trigger` | 1001, 1015, 1023, 1030, 1037, 1048, 1050 |
+| `gdp_tgf_good_fits_imitator_trigger` | 1010 |
+| `gdp_tgf_good_fits_sample_trigger` | 1017 |
+| `gdp_tgf_good_fits_display_trigger` | 1032 |
+| `gdp_tgf_good_fits_packing_trigger` | 1036 |
+| `gdp_tgf_fledgling_buy_market_trigger` | 1014 |
+| `gdp_tgf_study_expertise_level_value` | 1021 |
+| `gdp_tgf_renowned_in_category_trigger` | 1022 |
+| `gdp_tgf_stranger_holder_market_trigger` | 2018 |
+
+The last four exclude slaves only in their events, which pick their goods through triggers in the event file. Only 1014 uses the first, and the other three read a temporary scope that only their event saves before using them.
+
+- *Ask the Old Hands* (1014) would pack slaves. It can't use a market where the route buys them.
+- *Know the Goods* (1021) and *Trading Names* (1022) would give no curio or nickname for slaves. Slaves never count as studied or renowned in them (*tested*).
+- *Have You Herd* (2018) would pick slaves as livestock, since `gdp_tgf_not_livestock_good_trigger` excludes them. It can't use a market where the merchant's routes trade them.
+
+Other events keep slaves, although their texts fit them less well:
+
+- *Portrait of Wealth* (1043) and *Goods from Home* (1049) have no variants for other goods in vanilla either, such as horses.
+- *Dreams of Profit* (1005) and *An Heir in the Making* (1009) have variants for livestock, but pick their good through `gdp_tgf_setup_good_effect`, which 4 events with fitting texts share.
+- *Wrong Measure* (1018) excludes livestock, but its triggers call no shared trigger after saving their temporary scopes.
+
+`gdp_tgf_add_category_modifier_effect` gives slaves the same modifiers as other categories (1031, 1033) (*tested*).
 
 ## Religion
 
-A rite with the `other_slavery_illegal` doctrine parameter from Carnalitas has no demand, supply, or relay, and its raiders bring no captives. Rites that only shun slavery trade as usual.
+A rite with the `other_slavery_illegal` doctrine parameter from Carnalitas has no demand, supply, or relay, its raiders and siegers bring no captives, and the yurts of its rulers supply no slaves. Rites that only shun slavery trade as usual.
 
 If slavery content is disabled in the game rules, Carnalitas removes these doctrines from all rites, so no rite has the parameter and the check passes. All features must therefore also check the `carn_slavery_content` rule.
 
@@ -331,6 +460,8 @@ If slavery content is disabled in the game rules, Carnalitas removes these doctr
 | An origin for the good | Any single point blocks some of the historical routes between entrepots |
 | Several slave goods, each with its own origin | Every need and supply would have to handle all of them |
 | A need of the main building | It took half of a level I supply, and a need has no gate to exclude suppliers |
+| Lower costs for tolerant cultures | They hold almost all slave buildings, so the costs would be lower almost everywhere |
+| Costs of the main building | They applied also without slaves, so where demand was unmet, which is most districts in later starts, a district cost more than it gave |
 | Raising `MAX_DISTRICTS` | Not needed for one extra slot, and it's a global value that may conflict with other mods |
 | Building the main building's levels in the UI | Vanilla's UI has no downgrade |
 | Only vanilla's culture parameters for slave exporters | Except for the one for pirates, they don't match our list |
@@ -340,61 +471,42 @@ If slavery content is disabled in the game rules, Carnalitas removes these doctr
 | One building with both a need and production, switched by culture | Needs several "none of these parameters" gates, and a need takes only one |
 | Potential trade goods for slave exporters | A fixed list of counties that no effect can change |
 | Restarting lost districts automatically, with the game start logic | It can't tell them from districts that players have removed, and razed holdings would get them back for free |
+| A new merchant company purpose | The tracks of the merchant trait and many features are tied to vanilla's purposes by name |
+| A slave building in trade posts | Needs an override of the district, and takes a slot from vanilla's buildings for a small bonus in one market |
+| Slaves in an existing trade post building | Needs overrides of all its levels, and doesn't fit its goods |
+| Points for supply districts or entrepots, and for the realm capitals of kings | With the supply point, the AI would upgrade most tribes that build military districts, and supply would far exceed the need. The route share needs neither |
+| A supply bonus for market capitals | The route share doesn't need it |
+| An AI check of the market's unmet need | The band is enough, and it would only add complexity |
+| Yurt supply from a building other than the main one, such as the raiding ones | The AI almost never builds the raiding ones, and the ones that it builds don't fit captives |
+| 10 slaves per yurt level | It would cut the trade most in later starts, where it's already the lowest |
+| Yurt supply only for independent rulers | Vassals own many of the yurts, and later starts, where yurts matter most, can't spare their supply |
+| Bonuses or maluses of the *Slave Labor* innovation | It only marks tolerant cultures, and the district already has its own |
+| Blocking the queue of slave buildings in the UI | Needs an override of vanilla's county view, a large GUI file that other mods often override |
+| Overrides of merchant events | Copies of large vanilla events, to be updated with the game |
+| Generic texts for merchant events | They change vanilla's texts for all goods, in all languages |
 
-## Open Questions
-
-### Parameters
-
-- **Balance**: do the prices, supply, demand, costs, and bonuses work well in long games? In an observer game from 867 to 897, total supply stayed slightly below demand, 9300 to 10300, but:
-  - Military supply of about 6900 was waiting for a free slot. If the AI upgraded these districts, supply would far exceed demand.
-  - About 4400 of the markets' need of 7100 was not met, although other markets had a surplus of 6400.
-- **Spread**: do the starting points and culture lists put slavery where it was common historically?
-- **Popular opinion**: should tolerant cultures lose less of it?
-- **Innovation**: should *Slave Labor* have small bonuses or maluses of its own?
-
-### Trade
-
-- **Merchant events**: vanilla's generic trade good events can pick slaves. Do their texts fit, or do they need changes?
-
-### Behavior
-
-- **AI**: it doesn't use the decisions yet. It could use *Encourage Slavery* in holdings below their [starting level](#game-start), recalculated with the current points. This would also restart districts that were lost to razing or a [conversion](#conversion), while players decide on their own. A slot that was left without a district must be removed first. How does the AI select a holding?
-- **Build queue**: how to deal with upgrades that can be queued, but never start?
-
-## Notes
-
-Working notes for continuing the work, as of CK3 1.21.2. They are not part of the design.
-
-### Next Steps
-
-- **Restore message**: `carnx_post_convert_holding_effect` gives up without a message if `carnx_can_add_slave_district_trigger` fails. A debug message would explain cases like Thurso, see [Observer Games](#observer-games).
-- **Leftover slots**: remove a slot that was left without a district, but not one with an inactive district, which becomes active again when the settlement grows.
-- **Balance** and **AI**: see [Open Questions](#open-questions).
-- **Docs**: README, CHANGELOG, and `misc/files.md`, including the overrides below, and the texts in the other languages.
-- **Tiger**: optionally report the quoted trigger form below as a tiger issue.
-
-Decided so far: vanilla events aren't changed for this, CSR's own events are out of scope for now, and vanilla's razing of main buildings is not fixed in Unop.
-
-### Overrides
+## Vanilla Overrides
 
 | File | Overrides |
 | --- | --- |
 | `common/customizable_localization/zzz_carnx_gdp_custom_loc.txt` | The custom localizations that list goods by name, see [Trade Good](#trade-good) |
+| `common/laws/zzz_carnx_00_realm_laws.txt` | `company_purpose_caravaneer`, see [Merchant Companies](#merchant-companies) |
 | `common/messages/zzz_carnx_01_domain_messages.txt`, `localization/english/replace/zzz_carnx_messages_l_english.yml` | `msg_building_done`, see [Sync](#sync) |
+| `common/script_values/zzz_carnx_gdp_merchant_values.txt` | `gdp_tgf_study_expertise_level_value`, see [Trade Features](#trade-features) |
+| `common/scripted_effects/zzz_carnx_00_building_effects.txt` | `destroy_random_building_variable_effect`, see [Sync](#sync) |
 | `common/scripted_effects/zzz_carnx_10_dlc_tgp_silk_road_scripted_effects.txt` | `tgp_silk_road_feudalize_holding_effect`, based on Unop's version, see [Conversion](#conversion) |
+| `common/scripted_effects/zzz_carnx_gdp_merchant_scripted_effects.txt` | `gdp_tgf_add_category_modifier_effect`, see [Trade Features](#trade-features) |
+| `common/scripted_effects/zzz_carnx_gdp_republic_effects.txt` | `gdp_apply_league_focused_category_modifier_effect` and `gdp_clear_league_focused_category_modifiers_effect`, see [Trade Leagues](#trade-leagues) |
+| `common/scripted_triggers/zzz_carnx_gdp_merchant_triggers.txt` | The 8 triggers that exclude slaves from merchant events, see [Trade Features](#trade-features) |
+| `common/trade/trade_good_categories/00_zzz_carnx_trade_good_categories.txt` | `trade_category_all` and its 4 complements, see [Categories](#categories) |
 
-### Engine Facts
+## Notes
 
-- **Holding type**: there is no on_action for a changed holding type. Right before `holding_pre_feudalize_effect`, vanilla stores the holding's `combined_building_level` for generated buildings in `tribal_to_feudal_building_level`, `tribal_to_mandala_building_level`, or `generic_to_mandala_building_level`, for 1 day. CSR recalculates them without the slave district.
-- **Other conversions**: about 20 other `set_holding_type` calls don't use `holding_pre_feudalize_effect`. Most are for empty baronies or nomads, but some convert existing holdings, such as `bp2_yearly.1065`, which turns a holding into a temple, and `burgher_win_self_rule_effect`, which turns a temple into a city.
-- **Inactive districts**: `every_built_regular_district` skips them, unless it has `include_inactive = yes`. `carnx_slave_district_level_value` is then 0.
-- **Needs by good**: the buildings declare their need by good, so `trade_category_need` returns 0 for slaves. Use `trade_good_need`, `trade_good_surplus`, and `trade_good_unfulfilled_need` with the good.
-- **Quoted triggers**: the form `"trade_good_need(trade_good_type:trade_good_carnx_slaves)"` works in game, also for `production_of_trade_good_type`, `trade_good_surplus`, and `trade_good_unfulfilled_need`. Tiger reports it, so `ck3-tiger.conf` ignores it in `carnx_stats_values.txt`. There is no tiger issue yet, but #388 on `variable_map(...)` may be related.
-- **Script value aliases**: `a = b` fails at load if `b` is a formula, use `a = { value = b }`. Only `error.log` shows it, not tiger.
-- **Capitals**: landless rulers usually have a `capital_province`, but a few rulers have none, so use `capital_province ?= { }` when iterating rulers.
-- **Decision costs**: `cost` can use `scope:title` of the `select_barony_title_in_realm` widget, as in vanilla's `pam_monastic_order_new_movement_decision`. `minimum_cost` is shown like a cost, but not paid.
-- **Yearly pulse**: after loading a save, the yearly global pulse ran 8 times on the first day. In normal play, it runs once a year on 2 January.
-- **Debug log**: `carnx_debug_log_effect` writes to `debug.log` only in debug mode. The game stops writing these lines after a while, in the second observer game in August 889. The yearly statistics also go to `error.log`, which works without debug mode.
+Working notes for continuing the work. They are not part of the design.
+
+### Next Steps
+
+- **Docs**: README, CHANGELOG, and `misc/files.md`, including the [overrides](#vanilla-overrides), and the texts in the other languages.
 
 ### Testing
 
@@ -403,11 +515,14 @@ Decided so far: vanilla events aren't changed for this, CSR's own events are out
   effect province:1995 = { set_variable = carnx_syncing_slave_district every_built_regular_district = { limit = { has_building_or_higher = carnx_slave_district_01 } downgrade_building_effect = carnx_slave_district_01 } remove_variable = carnx_syncing_slave_district }
   effect province:1995 = { save_scope_as = province } trigger_event = { on_action = carnx_on_holding_razed }
   ```
-- **Observer games**: start in 867 with debug mode, save every 10 years, and check the saves. Each new game starts with different random vanilla buildings, so compare districts only within a game.
+- **Observer games**: save every 10 years, check the saves, and keep each game's `error.log`, which the next game overwrites. Run them in debug mode, as the yearly statistics and the decisions are only logged then. The yearly statistics count the markets' need without local use, so it's lower than the need below. Each new game starts with different random vanilla buildings, so compare districts only within a game.
+- **Played characters**: to play a character from an observer game, use *Switch Character*. After the console's `play`, decisions such as *Set League Focus* can't be taken.
 - **Save checks**, with throwaway Python scripts on the unpacked `gamestate`:
   - districts and buildings against the [game start](#game-start) points and the [mapping](#mapping), and buildings that wait for a slot;
   - holdings that changed type or lost the district since the previous save, slots without a district, and districts without a main building;
-  - market totals of slaves (need, import-only need, production, surplus, imports), routes that carry slaves, prices, and loops.
+  - market totals of slaves (need, import-only need, production, surplus, imports), routes that carry slaves, prices, and loops;
+  - the yurt supply of each province against the yurts of owners whose rite allows the slave trade, in saves from soon after 2 January;
+  - the popular opinion of counties with and without the district, which the save stores as `opinion_of_liege` in `county_manager`, faction members, and the met needs of demand buildings.
 
 ### Observer Games
 
@@ -419,16 +534,118 @@ The first game, from 867 to 897, lost all 38 districts of converted tribes, whic
 | 887 | 1497 | 8800 | 10030 | 4200 | 2545 | 129 of 964 |
 | 897 | 1496 | 9320 | 10310 | 7160 | 2659 | 128 of 1025 |
 
-Supply and demand are those of the buildings, without raids. Waiting supply is that of supply buildings that wait for a slot.
+The third game, with the [trade features](#trade-features):
+
+| Year | Districts | Supply | Demand | Waiting supply | Traded | Routes with slaves |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 877 | 1501 | 8440 | 9480 | 920 | 2234 | 109 of 872 |
+| 887 | 1496 | 9000 | 9775 | 4000 | 2306 | 120 of 941 |
+| 897 | 1490 | 9400 | 10055 | 6800 | 2363 | 129 of 1005 |
+
+Supply and demand are those of the buildings, without raids and the relays' import-only need. Waiting supply is that of supply buildings that wait for a slot.
 
 - **Conversions**: 28 of 32 converted holdings kept the district. Two became temples, 3166 through `bp2_yearly.1065` and 3856 probably too. Cabardinia (603) was razed and became a nomad camp. Thurso (1707) became a castle, and its slot was removed, but the district was not restored, and it also lost its resource district. Thurso is not the county capital.
 - **Razing**: removed 3 districts with their slots, without leaving broken districts.
 - **Other**: 13 to 23 districts are inactive at any time. Raids bring about 390 slaves at any time. Prices stay at about 0.081 to buy and 0.103 to sell.
+- **Third game**: the balance is the same as in the second, and every slave district has the buildings that the [sync](#sync) gives it. In 897, the markets produce 9814 slaves for a need of 7415, but routes export only 2363 of the surplus of 6273, and most unmet need is in markets without slave production.
+- **Merchants**: in 897, *Slave Traders* is the second most common trader building, 11 of 71 after 13 *Clothes Traders*, which may be too many for a single good. Slaves are also the second most common company expertise, in 121 of 521 companies. All owners of *Slave Traders* have rites that allow the slave trade. No league focuses on slaves.
 
-### Conventions
+The fourth game, with the current [game start](#game-start) points, supply of 20 per level, and the [AI](#ai). From 897, the [sync](#sync) also replaced buildings of a lower kind:
 
-- **Symmetry**: opposite effects, triggers, and decisions, such as add and remove, upgrade and downgrade, or encourage and discourage, have the same structure, names, and usage. Breaking it needs an explicit, well-motivated decision.
-- **Comments**: short ones on the more important objects, such as "Does something" or "Represents something", and ones that break long lists into sections. No separator lines, no references to the spec, and no reasons for parameters, which go in the spec.
-- **Texts**: never "masters", ownership and trade are described in a neutral way.
-- **Names**: values end with `_value`, except for chances and multipliers. Scopes have short names without the mod prefix, and temporary scopes are used where they are enough. Variables keep the prefix. Use `min` and `max`, not `smallest` and `largest`.
-- **Simplicity**: inline a simple trigger that is used once, use vanilla's defines such as `define:NProvince|MAX_DISTRICTS`, and no `count` in a `while` with a `limit`.
+| Year | Districts | Production | Need | Waiting supply | Exported | Route share |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 877 | 1451 | 3864 | 9060 | 380 | 880 | 6.5%, 4th |
+| 887 | 1471 | 3957 | 9485 | 2000 | 1011 | 7.3%, 4th |
+| 897 | 1539 | 4243 | 10035 | 3620 | 1116 | 6.1%, 5th |
+| 907 | 1567 | 9287 | 9135 | 40 | 2147 | 6.9%, 4th |
+| 917 | 1636 | 10444 | 9685 | 60 | 2536 | 7.5%, 3rd |
+| 927 | 1715 | 11506 | 10515 | 120 | 2781 | 7.2%, 3rd |
+
+Production and need are the markets' totals, with raids and relays. The route share is that of slaves among the goods on profit routes, and its rank among all goods.
+
+- **Start**: in 867, 1446 holdings got the district, with a production of 3512 for a need of 8805.
+- **Waiting supply**: until 897, it grew with the tribes' new military districts. The replacement then raised production to 7300 within a year, and the route share followed over several years. After 907, production and need both grew by about 1% a year.
+- **AI**: from 907, it took about 10 decisions a year, all in holdings within the band. From 897 to 907, the decision costs logged errors, which probably blocked most AI decisions, as it took only 36. In 927, about 50 holdings were in the band, as their holders lacked the gold or the short-term budget.
+- **Fixes**: adding the district failed in holdings with an inactive district, see [Origin](#origin), and random building damage failed in the slave district, see [Sync](#sync).
+- **Other goods**: in 927, textiles led with 11.5%, followed by incense with 9.0%, and salt was 4th with 7.0%.
+
+The fifth game, from 867, adds [captives](#captives) from sieges and the [yurt supply](#nomads), with captives at half their current amount. The sync replaces buildings from the start:
+
+| Year | Districts | Production | Yurts | Need | Exported | Route share |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 877 | 1449 | 9988 | 5240 | 8995 | 1777 | 9.1%, 3rd |
+| 887 | 1463 | 11436 | 4680 | 8770 | 2354 | 10.4%, 2nd |
+| 897 | 1503 | 13209 | 4500 | 8930 | 2467 | 9.9%, 2nd |
+| 907 | 1561 | 15475 | 5120 | 9240 | 2566 | 9.4%, 2nd |
+
+- **Share**: highest at 11.4% in 889, then about 9.5% from 900, as other goods gained routes. Textiles led with 12.5% in 907.
+- **Surplus**: production grew by about 200 a year, mostly from military supply districts, but after 897 exports stayed at about 2500 and unmet need at about 46%. So routes, not supply, limit the trade.
+- **Yurts**: a third to a half of the supply. Their markets left almost all of it unsold, and had 16% of the routes with slaves in 907.
+- **Captives**: raids and sieges brought about 6% of the supply, with most modifiers at the lowest amount, which led to doubling them. Each siege that looted added its captives.
+
+The sixth game, from 1066, with the same code:
+
+| Year | Districts | Production | Yurts | Need | Exported | Route share |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1068 | 2184 | 6479 | 4660 | 17350 | 559 | 2.3%, 15th |
+| 1077 | 2202 | 9203 | 6080 | 19210 | 1911 | 5.1%, 5th |
+| 1087 | 2365 | 10975 | 6380 | 22625 | 3063 | 5.9%, 5th |
+| 1097 | 2521 | 13226 | 6880 | 26100 | 3867 | 7.5%, 3rd |
+| 1107 | 2675 | 13594 | 6580 | 29385 | 3859 | 8.1%, 2nd |
+
+- **Without yurts and siege captives**, an earlier game from 1066 reached only 3.0% (13th) in 1077, and about 5% (5th) in 1097 and 1107, with a production of 6800 in 1107.
+- **Yurts**: 47% to 64% of the supply, and their markets exported 78% of the slaves in 1068, and 42% to 60% later, as few holdings supply them. Military supply districts produced only 2480 in 1068.
+- **Need** grew by about 1.4% a year, faster than production, which levelled off at about 14000, so unmet need rose to 79%. In 1107, textiles led with 13.3%, and salt fell to 4th with 6.8%.
+
+The seventh game, from 1178, with the doubled captives:
+
+| Year | Districts | Production | Yurts | Need | Exported | Route share |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1180 | 3405 | 7389 | 5040 | 40965 | 1793 | 3.8%, 9th |
+| 1190 | 3460 | 10662 | 6320 | 47085 | 2657 | 4.0%, 9th |
+| 1200 | 3514 | 12752 | 7000 | 53470 | 3745 | 4.1%, 9th |
+| 1210 | 3576 | 14755 | 8780 | 57925 | 4976 | 4.3%, 7th |
+| 1220 | 3609 | 17957 | 10120 | 63585 | 6357 | 4.4%, 7th |
+
+- **Share**: 2.7% in 1179, then 3.7% to 4.4%, rising slowly. In 1220, 204 of 1626 profit routes carried slaves, more than in the other starts, but the goods on all routes were twice as many as in 1107. Textiles led with 9.7%, and slaves trailed salt, 6th, by 0.4 points. More captives would raise all starts alike, as sieges and raids are about as common as in the other starts.
+- **Yurts**: 54% to 64% of the supply, and their markets exported 57% to 69% of the slaves. Military supply districts produced 2740 in 1180 and 7040 in 1220. Captives were 8% to 11% of the supply from 1190. Vassals owned 79% of the yurt levels in 1220, against 42% in 907 and 26% in 1107.
+- **Double counting**: in 1210 and 1220, 14 and 22 provinces counted their yurt twice, which added 560 in 1210, see [Domiciles](#domiciles). A reload cleared all of them, which led to the new [yurt sync](#nomads).
+- **Need** grew by about 1.1% a year, slower than production, so unmet need fell from 91% to 84%.
+
+Costs, from the saves of 907, 1107, and 1220, with the former costs of the main building, -3 control and popular opinion per level:
+
+- **Popular opinion**: the costs pushed 4% to 8% of the counties with a level I district down a popular opinion level, and 11% to 20% with level II. In all groups, 1% to 3% of the counties were in peasant or populist factions, with or without the district. Tolerant cultures held 90% to 99% of the districts, 99.4% to 100% of the supply buildings, and 94% to 99% of the demand buildings.
+- **Control**: 75% to 83% of the counties were below 50 control, where each point costs 1% to 2% of all taxes and levies, against about 0.1% for a point of popular opinion.
+- **Met needs**: 53% of the demand buildings in 907, 26% in 1107, and 20% in 1220. 37% to 79% of the districts had neither supply nor a met need, depending on start and level.
+
+The eighth game, from 867 to 1050, with the doubled captives and the new [yurt sync](#nomads), the former costs of the main building, and without the AI's [personality](#ai):
+
+| Year | Districts | Production | Yurts | Need | Exported | Route share |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 890 | 1480 | 13485 | 5540 | 8985 | 2263 | 10.9%, 2nd |
+| 930 | 1772 | 20295 | 7020 | 11280 | 4951 | 11.2%, 1st |
+| 970 | 2071 | 23060 | 7560 | 15760 | 6183 | 11.7%, 1st |
+| 1010 | 2148 | 21179 | 7280 | 18780 | 7020 | 10.8%, 1st |
+| 1050 | 2464 | 18887 | 5620 | 26300 | 9307 | 9.9%, 1st |
+
+- **Share**: by the yearly statistics, 11.2% on average from 897 to 989, above 11% in 74 of 93 years, with a high of 12.1%. Then 10.9% from 990 to 1034, falling to 9.8% in 1043. Slaves led from 910, as textiles fell from 15.3% in 868 to 8.0% in 1050.
+- **Supply**: production peaked at about 23500 around 990. Military supply districts gave 56% to 63% of it, about 12000 from 950, and captives 4% to 6%. The yurts that supply slaves fell from 242 in 890 to 142 in 1050, while yurts without an owner grew from 89 to 1356.
+- **Need** grew all game, faster than production from 970, so production fell below it at about 1020.
+- **Discouraging**: around 991, the Roman Rite made slavery of other faiths a crime, and the AI removed about 180 districts in the next 9 years, 132 of them by 993.
+- **Yurt sync**: exact in the saves from soon after 2 January. Those from 1 January are from before that year's sync.
+- **Leftover slots**: 1 province had the extra slot without the district in 890, 4 in 970, and 8 in 1050, all temples, and vanilla districts filled them. Province 102 kept its leftover slot from 890 to 1050.
+- **Errors**: none from the slave trade. From the 950s, `carnx_get_template_character_effect` logged about 10000 `capital_province` errors a decade, for rulers without a capital, which led to `capital_province ?=` there. `error.log` ended in July 1043, at 51 MB.
+
+The ninth game, from 867 to 907, with all changes, including the AI's [personality](#ai) and the new [costs](#costs):
+
+| Year | Districts | Production | Yurts | Need | Exported | Route share |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 877 | 1444 | 10478 | 5500 | 8795 | 1496 | 9.7%, 3rd |
+| 887 | 1449 | 12140 | 5040 | 8805 | 2141 | 12.0%, 1st |
+| 897 | 1492 | 14207 | 4940 | 9055 | 2561 | 11.9%, 1st |
+| 907 | 1547 | 16499 | 5900 | 9395 | 2659 | 10.8%, 1st |
+
+- **Personality**: the AI took 142 decisions to encourage slavery by 907, against 209 in the eighth game, and the first ones only in 879, as the rulers who took them early in the eighth game were generous or lacked gold. By the yearly statistics, districts grew by 114 instead of 160 from 877 to 907, but production was about the same in 907, at about 16700.
+- **Share**: 12.0% on average from 881 to 897, against 11.3% in the eighth game, with more slaves on about as many routes, and then 10.8% to 11.1% from 900, as in the eighth game. From 897 to 907, both averaged about 11%. Slaves led from 887, with textiles 2nd at 10.5% in 907.
+- **Costs**, in 907: 923 counties had costs, almost all in tolerant cultures, of 1.5 popular opinion and 0.8 control on average. They pushed about 2% of them down a popular opinion level, and about 5% below 0. 2.1% of them were in peasant or populist factions, against 3.1% to 3.4% of the tolerant counties without costs. 87% of them were below 50 control, and 57% of the demand buildings had their need met.
+- **Yurt sync**: exact in 907. No errors from the slave trade.

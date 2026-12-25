@@ -237,9 +237,10 @@
  carnx_debug_msg_slave_district_restored: "$carnx_debug_province_prefix$: Slave district restored, $carnx_slave_district_level$"
  carnx_debug_msg_slave_district_removed: "$carnx_debug_province_prefix$: Slave district removed"
  carnx_debug_msg_raid_captives_added: "$carnx_debug_province_prefix$: Raid captives added: [SCOPE.ScriptValue('carnx_raid_captives_value')]"
+ carnx_debug_msg_siege_captives_added: "$carnx_debug_province_prefix$: Siege captives added: [SCOPE.ScriptValue('carnx_siege_captives_value')]"
 
  carnx_debug_msg_stats: "[GetCurrentDate.GetStringShort]: CSR statistics: [SCOPE.ScriptValue('carnx_stats_count_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_pool_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_former_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_female_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_owners_value')],[SCOPE.ScriptValue('carnx_stats_count_pool_slave_owners_value')]"
- carnx_debug_msg_slave_trade_stats: "[GetCurrentDate.GetStringShort]: CSR slave trade statistics: districts: [SCOPE.ScriptValue('carnx_stats_count_inactive_slave_districts_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_1_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_2_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_3_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_4_value')], production: [SCOPE.ScriptValue('carnx_stats_slave_production_value')|0], surplus: [SCOPE.ScriptValue('carnx_stats_slave_surplus_value')|0], need: [SCOPE.ScriptValue('carnx_stats_slave_need_value')|0], unfulfilled need: [SCOPE.ScriptValue('carnx_stats_slave_unfulfilled_need_value')|0]"
+ carnx_debug_msg_slave_trade_stats: "[GetCurrentDate.GetStringShort]: CSR slave trade statistics: districts: [SCOPE.ScriptValue('carnx_stats_count_inactive_slave_districts_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_1_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_2_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_3_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_4_value')], production: [SCOPE.ScriptValue('carnx_stats_slave_production_value')|0], surplus: [SCOPE.ScriptValue('carnx_stats_slave_surplus_value')|0], need: [SCOPE.ScriptValue('carnx_stats_slave_need_value')|0], unfulfilled need: [SCOPE.ScriptValue('carnx_stats_slave_unfulfilled_need_value')|0], waiting supply: [SCOPE.ScriptValue('carnx_stats_waiting_slave_supply_value')|0], profit route listings: [SCOPE.ScriptValue('carnx_stats_count_profit_route_listings_value')], slave profit routes: [SCOPE.ScriptValue('carnx_stats_count_slave_profit_routes_value')]"
 
  carnx_buyer: "[THIS.Var('buyer').Char.GetFullNameNoTooltip] ([THIS.Var('buyer').Char.GetID]$carnx_buyer_merchant_type$)"
  carnx_seller: "[THIS.Var('seller').Char.GetFullNameNoTooltip] ([THIS.Var('seller').Char.GetID]$carnx_seller_merchant_type$)"
@@ -249,7 +250,7 @@
  carnx_buyer_merchant_type: "[Select_CString(THIS.Var('buyer').Var('at_merchant_type').IsSet, Concatenate(', ', THIS.Var('buyer').Var('at_merchant_type').GetFlagName), '')]"
  carnx_seller_merchant_type: "[Select_CString(THIS.Var('seller').Var('at_merchant_type').IsSet, Concatenate(', ', THIS.Var('seller').Var('at_merchant_type').GetFlagName), '')]"
 
- carnx_slave_district_level: "level: [THIS.ScriptValue('carnx_slave_district_level_value')]"
+ carnx_slave_district_level: "level: [THIS.ScriptValue('carnx_slave_district_level_value')], points: [THIS.ScriptValue('carnx_slave_district_points_value')]"
 
  carnx_location: "[THIS.Char.GetCurrentLocation.GetNameNoTooltip]"
  carnx_holding_type: "[THIS.Char.Custom('LocalHoldingType')]"

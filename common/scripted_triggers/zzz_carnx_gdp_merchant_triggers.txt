@@ -1,0 +1,149 @@
+﻿# this = character whose company has reached the renowned Trade Expertise tier in $CATEGORY$
+gdp_tgf_renowned_in_category_trigger = {
+	# CSR: Exclude slaves from event 1022, which gives no nickname for them
+	trigger_if = {
+		limit = { exists = scope:tgf_nickname_cat_temp }
+		NOT = { $CATEGORY$ = trade_good_category:trade_category_carnx_slaves }
+	}
+	any_held_title = {
+		gdp_merchant_company_title_trigger = yes
+		trade_good_category_level = {
+			target = $CATEGORY$
+			value >= gdp_tgf_renowned_expertise_level_value
+		}
+	}
+}
+
+# this = trade market whose holder is an available adult AI other than root
+# ROOT = the merchant
+gdp_tgf_stranger_holder_market_trigger = {
+	trade_market_owner ?= {
+		NOT = { this = root }
+		is_physically_able_ai_adult = yes
+	}
+	# CSR: Exclude slaves from event 2018, which picks them as livestock
+	trigger_if = {
+		limit = { exists = scope:tgf_raider_market_temp }
+		root = {
+			NOT = {
+				any_trade_route = {
+					OR = {
+						is_buying_trade_good_in_market = {
+							trade_market = scope:tgf_raider_market_temp
+							trade_good_type = trade_good_type:trade_good_carnx_slaves
+						}
+						is_selling_trade_good_in_market = {
+							trade_market = scope:tgf_raider_market_temp
+							trade_good_type = trade_good_type:trade_good_carnx_slaves
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# this = market where $ROUTE$ buys a good whose category root is still fledgling in
+# ROOT = the merchant
+gdp_tgf_fledgling_buy_market_trigger = {
+	save_temporary_scope_as = tgf_fledgling_market_temp
+	exists = trade_market_capital.title_province.county
+	$ROUTE$ = {
+		# CSR: Exclude slaves from event 1014, which packs them
+		NOT = {
+			is_buying_trade_good_in_market = {
+				trade_market = scope:tgf_fledgling_market_temp
+				trade_good_type = trade_good_type:trade_good_carnx_slaves
+			}
+		}
+		any_traded_good = {
+			save_temporary_scope_as = tgf_fledgling_good_temp
+			$ROUTE$ = {
+				is_buying_trade_good_in_market = {
+					trade_market = scope:tgf_fledgling_market_temp
+					trade_good_type = scope:tgf_fledgling_good_temp
+				}
+			}
+			trade_good_need_category = {
+				save_temporary_scope_as = tgf_fledgling_cat_temp
+			}
+			root = {
+				gdp_tgf_fledgling_in_category_trigger = { CATEGORY = scope:tgf_fledgling_cat_temp }
+			}
+		}
+	}
+}
+
+# this = trade good that is not livestock, so it can be packed, sealed or carted
+gdp_tgf_not_livestock_good_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_horses
+		this = trade_good_type:trade_good_cattle
+		# CSR: Add slaves, to exclude them from events 1001, 1015, 1023, 1030, 1037, 1048 and 1050
+		this = trade_good_type:trade_good_carnx_slaves
+	}
+}
+
+# Goods carried in crates that can be imitated
+gdp_tgf_good_fits_imitator_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_wood
+		this = trade_good_type:trade_good_stone
+		this = trade_good_type:trade_good_beer
+		this = trade_good_type:trade_good_wine
+		this = trade_good_type:trade_good_oil
+		this = trade_good_type:trade_good_honey
+		# CSR: Add slaves, to exclude them from event 1010
+		this = trade_good_type:trade_good_carnx_slaves
+	}
+}
+
+# A trade good a seller can reasonably hold out a unit of in their hand (in a category root is still fledgling in)
+gdp_tgf_good_fits_sample_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_wood
+		this = trade_good_type:trade_good_stone
+		this = trade_good_type:trade_good_jade
+		this = trade_good_type:trade_good_fish
+		this = trade_good_type:trade_good_beer
+		this = trade_good_type:trade_good_wine
+		this = trade_good_type:trade_good_wool
+		this = trade_good_type:trade_good_cotton
+		this = trade_good_type:trade_good_flax
+		this = trade_good_type:trade_good_hemp
+		this = trade_good_type:trade_good_ceramics
+		this = trade_good_type:trade_good_glass
+		this = trade_good_type:trade_good_lacquerware
+		# CSR: Add slaves, to exclude them from event 1017
+		this = trade_good_type:trade_good_carnx_slaves
+	}
+	trade_good_need_category = { save_temporary_scope_as = tgf_fledgling_cat_temp }
+	root = {
+		gdp_tgf_fledgling_in_category_trigger = { CATEGORY = scope:tgf_fledgling_cat_temp }
+	}
+}
+
+# Random logs and rocks hardly make for nice display items in your halls...
+gdp_tgf_good_fits_display_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_stone
+		this = trade_good_type:trade_good_wood
+		# CSR: Add slaves, to exclude them from event 1032
+		this = trade_good_type:trade_good_carnx_slaves
+	}
+}
+
+# Trade goods packed in sacks, bales or crates, that can split on the road
+gdp_tgf_good_fits_packing_trigger = {
+	NOR = {
+		this = trade_good_type:trade_good_horses
+		this = trade_good_type:trade_good_cattle
+		this = trade_good_type:trade_good_iron
+		this = trade_good_type:trade_good_copper
+		this = trade_good_type:trade_good_silver
+		this = trade_good_type:trade_good_gold
+		this = trade_good_type:trade_good_stone
+		# CSR: Add slaves, to exclude them from event 1036
+		this = trade_good_type:trade_good_carnx_slaves
+	}
+}
