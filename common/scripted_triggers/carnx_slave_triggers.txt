@@ -1108,6 +1108,27 @@ carnx_was_enslaved_by_character_trigger = {
 	}
 }
 
+# Saves the party of a slave deal that isn't the actor (buyer, seller, or recipient) as scope:party
+carnx_save_slave_price_party_trigger = {
+	trigger_if = {
+		limit = {
+			exists = scope:buyer
+			scope:buyer != scope:actor
+		}
+		scope:buyer = { save_temporary_scope_as = party }
+	}
+	trigger_else_if = {
+		limit = {
+			exists = scope:seller
+			scope:seller != scope:actor
+		}
+		scope:seller = { save_temporary_scope_as = party }
+	}
+	trigger_else = {
+		scope:recipient ?= { save_temporary_scope_as = party }
+	}
+}
+
 carnx_is_lower_prices_government_trigger = {
 	OR = {
 		government_has_flag = government_is_tribal

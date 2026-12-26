@@ -115,7 +115,7 @@ Only the parts that this design depends on are summarized here. Facts marked as 
 
 Some of vanilla's custom localizations list goods by name without a fallback: `GetTradeGood`, `GetTradeGoodCategory`, `GetTradeGoodUnit`, `GetTgfGoodLook`, and `GetTgfGoodNickname`. Others have a fallback that doesn't fit slaves: the singular of `GetTgfGoodIsAre`, `GetTgfGoodIsThat`, `GetTgfGoodItIs`, and `GetTgfGoodItThem`, and the "gatherers" of `GetTgfGoodGatherers`. They can only be replaced as a whole, so CSR overrides them with an added entry for slaves.
 
-The trade good is not linked to slave characters. They are still bought, sold, and captured as before, and CSR's own events don't use the good.
+Slave characters are still bought, sold, and captured as before, and CSR's own events don't use the good. The good only affects where and at what price they are traded, see [Slave Characters](#slave-characters).
 
 ## Slave District
 
@@ -448,6 +448,28 @@ A rite with the `other_slavery_illegal` doctrine parameter from Carnalitas has n
 
 If slavery content is disabled in the game rules, Carnalitas removes these doctrines from all rites, so no rite has the parameter and the check passes. All features must therefore also check the `carn_slavery_content` rule.
 
+## Slave Characters
+
+The trade good and slave characters stay separate. A few one-way links let the trade good decide where and at what price slave characters are traded, without either system depending on the other.
+
+### Slave Markets
+
+Adventurers and merchants can buy and sell slaves while visiting a holding with a slave market. Besides the holding's prosperity, size, trade districts, and rank, the holding has a slave market if its province has:
+
+- a *Slave Market*, *Slave Entrepôt*, or *Captives* building;
+- *Raid Captives*, *Siege Captives*, or *Steppe Captives*;
+- a domicile with *Slave Traders*.
+
+These replace the tribal *Feast Halls* and *Wantilan* districts, the estate *Market*, and the *Trade Yurt* as conditions.
+
+### Local Prices
+
+Slave prices depend on the slaves in the market where the other party of the deal is: the buyer or the seller who doesn't start it, as for the government factor. Each unit of surplus makes them 0.2% lower, and each unit of unmet need 0.2% higher, up to 100 units, so by at most 20%. Buying and selling prices change alike, and the price breakdown shows it as *Local Market*. Without a market, such as at sea, prices don't change.
+
+### Merchant Prices
+
+A merchant whose trade routes carry slaves, not counting commission routes, gets better prices, like the *Slave Trader* attitude: 10% lower when buying and 10% higher when selling. Both stack. The price breakdown shows them as *Buyer Trade Routes* and *Seller Trade Routes*.
+
 ## Rejected Alternatives
 
 | Alternative | Why not |
@@ -499,6 +521,15 @@ If slavery content is disabled in the game rules, Carnalitas removes these doctr
 | `common/scripted_effects/zzz_carnx_gdp_republic_effects.txt` | `gdp_apply_league_focused_category_modifier_effect` and `gdp_clear_league_focused_category_modifiers_effect`, see [Trade Leagues](#trade-leagues) |
 | `common/scripted_triggers/zzz_carnx_gdp_merchant_triggers.txt` | The 8 triggers that exclude slaves from merchant events, see [Trade Features](#trade-features) |
 | `common/trade/trade_good_categories/00_zzz_carnx_trade_good_categories.txt` | `trade_category_all` and its 4 complements, see [Categories](#categories) |
+
+## Future Work
+
+Further links between the trade good and slave characters, each self-contained like those in [Slave Characters](#slave-characters):
+
+- **Court positions**: slave court positions could get a bonus from the slave district's buildings in the capital, such as *Mameluke Captain* from *Slave Soldiers*, and *Slave Concubine* and *Slave Eunuch* from *Household Slaves*, when their need is met.
+- **Slavery attitudes**: the attitudes could give bonuses or maluses to slave districts or merchant companies, such as more supply income or slave expertise gain for the *Slave Trader*, and less for the *Liberator*.
+- **Merchant events**: CSR's own merchant events could use slaves as the good. For example, a trader on a route that carries slaves brings a notable captive, a real character, whom the merchant can buy, free, or pass on. Such events are outside vanilla's pool of generic events, so they need no overrides.
+- **Slave revolts**: events could lower the control or popular opinion of counties with a slave district, more so with high-level demand buildings, and push them toward the peasant faction.
 
 ## Notes
 

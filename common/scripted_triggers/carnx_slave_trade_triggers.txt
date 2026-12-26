@@ -147,6 +147,15 @@ carnx_ai_should_discourage_slavery_trigger = {
 	}
 }
 
+# Checks if the character is a merchant whose trade routes carry slaves
+carnx_is_slave_trading_merchant_trigger = {
+	government_allows = profit_trade_routes
+	any_trade_route = {
+		is_commission_route = no
+		any_traded_good = { this = trade_good_type:trade_good_carnx_slaves }
+	}
+}
+
 # Checks if the domicile is a yurt whose owner trades slaves
 carnx_is_slave_trading_yurt_trigger = {
 	is_domicile_type = yurt

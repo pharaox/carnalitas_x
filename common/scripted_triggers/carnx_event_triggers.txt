@@ -9,7 +9,7 @@
 	}
 
 	# Has the minimum prosperity level or settlement size, or a relevant district,
-	# or a relevant domicile building, or is a capital of a kingdom or an empire
+	# or a slave trade building or modifier, or is a capital of a kingdom or an empire
 	OR = {
 		# Prosperity, lower for tribal holdings
 		AND = {
@@ -25,20 +25,19 @@
 		province_has_district = port_district
 		province_has_district = entrepot_location_district
 		has_trade_post_district = yes
-		# Tribal
-		province_has_district = tribal_economy_prestige_district
-		province_has_district = tribal_wanua_district
 		# Special
 		has_special_district = yes
 
-		# Domicile buildings
+		# Slave trade buildings and modifiers
+		has_building_or_higher = carnx_market_supply_1
+		has_building_or_higher = carnx_market_demand_1
+		has_building_or_higher = carnx_entrepot_relay_1
+		has_building_or_higher = carnx_military_supply_1
+		has_province_modifier = carnx_raid_captives_modifier
+		has_province_modifier = carnx_siege_captives_modifier
+		has_province_modifier = carnx_yurt_slaves_modifier
 		any_province_domicile = {
-			OR = {
-				# Estate
-				has_domicile_building_or_higher = market_01
-				# Yurt
-				has_domicile_building_or_higher = trade_yurt_01
-			}
+			has_domicile_building_or_higher = merchant_company_carnx_slave_traders_01
 		}
 
 		# Capital of a kingdom or empire

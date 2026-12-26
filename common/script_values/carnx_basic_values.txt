@@ -87,11 +87,15 @@ carnx_enslave_basic_tyranny_gain = 10
 
 # Slave price multipliers for the player
 carnx_slave_ask_price_player_multiplier = 1.0
-carnx_slave_bid_price_player_multiplier = 0.67
+carnx_slave_bid_price_player_multiplier = 0.75
 
 # Slave price multipliers for trader characters
 carnx_slave_price_trader_buyer_multiplier = 0.9
 carnx_slave_price_trader_seller_multiplier = 1.1
+
+# Slave price change per unit of slave surplus or unmet need in the local market, up to the max units
+carnx_slave_price_market_change_per_unit = 0.002
+carnx_slave_price_market_max_units = 100
 
 # Multiplier for the court position salary if held by a slave
 carnx_court_position_salary_slave_regular_multiplier = 0.5
