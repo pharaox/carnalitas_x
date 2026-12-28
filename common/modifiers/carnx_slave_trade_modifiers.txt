@@ -7,7 +7,7 @@ carnx_slave_district_modifier = {
 # Supplies captives from a raid, scaled by its loot
 carnx_raid_captives_modifier = {
 	icon = prison_positive
-	trade_good_carnx_slaves_production_add = 2
+	trade_good_carnx_slaves_production_add = 4
 	stacking = yes
 	scale = {
 		value = carnx_raid_captives_value
@@ -19,7 +19,7 @@ carnx_raid_captives_modifier = {
 # Supplies captives from a siege, scaled by the size of the looted settlement
 carnx_siege_captives_modifier = {
 	icon = prison_positive
-	trade_good_carnx_slaves_production_add = 2
+	trade_good_carnx_slaves_production_add = 4
 	stacking = yes
 	scale = {
 		value = carnx_siege_captives_value
@@ -28,15 +28,21 @@ carnx_siege_captives_modifier = {
 	}
 }
 
-# Supplies slaves from the yurts in the province, scaled by their levels
+# Supplies slaves from the yurt in the province, scaled by its level and the culture of its owner
 carnx_yurt_slaves_modifier = {
 	icon = prison_positive
 	trade_good_carnx_slaves_production_add = 1
 	scale = {
-		value = carnx_yurt_slaves_value
+		value = carnx_stored_yurt_slaves_value
 		display_mode = scaled
 		show_base_value = no
 	}
+}
+
+# Doubles the slave production of a historical slave trade hub
+carnx_slave_hub_modifier = {
+	icon = prison_positive
+	trade_good_carnx_slaves_production_mult = 1
 }
 
 # Represents a trade league's focus on slaves

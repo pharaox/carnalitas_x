@@ -74,10 +74,15 @@ carnx_entrepot_relay_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = entrepot_need_amount
-		not_rite_parameter = other_slavery_illegal
 		skip_internal_fulfillment = yes
 		can_be_filled_multiple_times = 5
 		modifiers = {
@@ -101,10 +106,15 @@ carnx_entrepot_relay_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = entrepot_need_amount
-		not_rite_parameter = other_slavery_illegal
 		skip_internal_fulfillment = yes
 		can_be_filled_multiple_times = 10
 		modifiers = {
@@ -127,10 +137,15 @@ carnx_entrepot_relay_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = entrepot_need_amount
-		not_rite_parameter = other_slavery_illegal
 		skip_internal_fulfillment = yes
 		can_be_filled_multiple_times = 20
 		modifiers = {
@@ -153,10 +168,15 @@ carnx_entrepot_relay_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = entrepot_need_amount
-		not_rite_parameter = other_slavery_illegal
 		skip_internal_fulfillment = yes
 		can_be_filled_multiple_times = 30
 		modifiers = {
@@ -179,10 +199,15 @@ carnx_entrepot_relay_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = entrepot_need_amount
-		not_rite_parameter = other_slavery_illegal
 		skip_internal_fulfillment = yes
 		can_be_filled_multiple_times = 40
 		modifiers = {
@@ -196,8 +221,8 @@ carnx_entrepot_relay_5 = {
 	}
 }
 
-# Supplies slaves captured in raids and wars
-carnx_military_supply_1 = {
+# Supplies slaves captured in raids and wars, twice as many in slave exporter cultures
+carnx_captives_1 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		custom_tooltip = {
@@ -205,127 +230,35 @@ carnx_military_supply_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
+	province_modifier = {
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_1_value
 		monthly_commerce_tax = carnx_slave_supply_bonus_tier_1_value
 		control_baseline_add = carnx_slave_control_tier_1_value
-		popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 	}
-	next_building = carnx_military_supply_2
-	type_icon = "regular_buildings/carnx_military_supply.dds"
-	ai_value = {
-		base = 0
-	}
-}
-
-carnx_military_supply_2 = {
-	construction_time = construction_time_6_months
-	can_construct_potential = {
-		custom_tooltip = {
-			text = carnx_slave_district_building_tt
-			has_variable = carnx_syncing_slave_district
-		}
-	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
-		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
-		monthly_commerce_tax = carnx_slave_supply_bonus_tier_2_value
-		control_baseline_add = carnx_slave_control_tier_2_value
-		popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
-	}
-	next_building = carnx_military_supply_3
-	ai_value = {
-		base = 0
-	}
-}
-
-carnx_military_supply_3 = {
-	construction_time = construction_time_6_months
-	can_construct_potential = {
-		custom_tooltip = {
-			text = carnx_slave_district_building_tt
-			has_variable = carnx_syncing_slave_district
-		}
-	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
-		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
-		monthly_commerce_tax = carnx_slave_supply_bonus_tier_3_value
-		control_baseline_add = carnx_slave_control_tier_3_value
-		popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
-	}
-	next_building = carnx_military_supply_4
-	ai_value = {
-		base = 0
-	}
-}
-
-carnx_military_supply_4 = {
-	construction_time = construction_time_6_months
-	can_construct_potential = {
-		custom_tooltip = {
-			text = carnx_slave_district_building_tt
-			has_variable = carnx_syncing_slave_district
-		}
-	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
-		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
-		monthly_commerce_tax = carnx_slave_supply_bonus_tier_4_value
-		control_baseline_add = carnx_slave_control_tier_4_value
-		popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
-	}
-	next_building = carnx_military_supply_5
-	ai_value = {
-		base = 0
-	}
-}
-
-carnx_military_supply_5 = {
-	construction_time = construction_time_6_months
-	can_construct_potential = {
-		custom_tooltip = {
-			text = carnx_slave_district_building_tt
-			has_variable = carnx_syncing_slave_district
-		}
-	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
-		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_5_value
-		monthly_commerce_tax = carnx_slave_supply_bonus_tier_5_value
-		control_baseline_add = carnx_slave_control_tier_5_value
-		popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
-	}
-	ai_value = {
-		base = 0
-	}
-}
-
-# Supplies slaves sold on the local market
-carnx_market_supply_1 = {
-	construction_time = construction_time_6_months
-	can_construct_potential = {
-		custom_tooltip = {
-			text = carnx_slave_district_building_tt
-			has_variable = carnx_syncing_slave_district
-		}
-	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
+	province_culture_modifier = {
+		parameter = carnx_slave_exporter
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_1_value
 		monthly_commerce_tax = carnx_slave_supply_bonus_tier_1_value
 		control_baseline_add = carnx_slave_control_tier_1_value
+	}
+	province_culture_modifier = {
+		not_parameter = carnx_slavery_tolerant
 		popular_opinion_add = carnx_slave_popular_opinion_tier_1_value
 	}
-	next_building = carnx_market_supply_2
-	type_icon = "regular_buildings/ambassadorial_residences.dds"
+	next_building = carnx_captives_2
+	type_icon = "regular_buildings/carnx_captives.dds"
 	ai_value = {
 		base = 0
 	}
 }
 
-carnx_market_supply_2 = {
+carnx_captives_2 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		custom_tooltip = {
@@ -333,20 +266,34 @@ carnx_market_supply_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
+	province_modifier = {
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
 		monthly_commerce_tax = carnx_slave_supply_bonus_tier_2_value
 		control_baseline_add = carnx_slave_control_tier_2_value
+	}
+	province_culture_modifier = {
+		parameter = carnx_slave_exporter
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_2_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_2_value
+		control_baseline_add = carnx_slave_control_tier_2_value
+	}
+	province_culture_modifier = {
+		not_parameter = carnx_slavery_tolerant
 		popular_opinion_add = carnx_slave_popular_opinion_tier_2_value
 	}
-	next_building = carnx_market_supply_3
+	next_building = carnx_captives_3
 	ai_value = {
 		base = 0
 	}
 }
 
-carnx_market_supply_3 = {
+carnx_captives_3 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		custom_tooltip = {
@@ -354,20 +301,34 @@ carnx_market_supply_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
+	province_modifier = {
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
 		monthly_commerce_tax = carnx_slave_supply_bonus_tier_3_value
 		control_baseline_add = carnx_slave_control_tier_3_value
+	}
+	province_culture_modifier = {
+		parameter = carnx_slave_exporter
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_3_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_3_value
+		control_baseline_add = carnx_slave_control_tier_3_value
+	}
+	province_culture_modifier = {
+		not_parameter = carnx_slavery_tolerant
 		popular_opinion_add = carnx_slave_popular_opinion_tier_3_value
 	}
-	next_building = carnx_market_supply_4
+	next_building = carnx_captives_4
 	ai_value = {
 		base = 0
 	}
 }
 
-carnx_market_supply_4 = {
+carnx_captives_4 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		custom_tooltip = {
@@ -375,33 +336,26 @@ carnx_market_supply_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
+	province_modifier = {
 		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
 		monthly_commerce_tax = carnx_slave_supply_bonus_tier_4_value
 		control_baseline_add = carnx_slave_control_tier_4_value
+	}
+	province_culture_modifier = {
+		parameter = carnx_slave_exporter
+		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_4_value
+		monthly_commerce_tax = carnx_slave_supply_bonus_tier_4_value
+		control_baseline_add = carnx_slave_control_tier_4_value
+	}
+	province_culture_modifier = {
+		not_parameter = carnx_slavery_tolerant
 		popular_opinion_add = carnx_slave_popular_opinion_tier_4_value
-	}
-	next_building = carnx_market_supply_5
-	ai_value = {
-		base = 0
-	}
-}
-
-carnx_market_supply_5 = {
-	construction_time = construction_time_6_months
-	can_construct_potential = {
-		custom_tooltip = {
-			text = carnx_slave_district_building_tt
-			has_variable = carnx_syncing_slave_district
-		}
-	}
-	province_rite_modifier = {
-		not_parameter = other_slavery_illegal
-		trade_good_carnx_slaves_production_add = carnx_slave_supply_tier_5_value
-		monthly_commerce_tax = carnx_slave_supply_bonus_tier_5_value
-		control_baseline_add = carnx_slave_control_tier_5_value
-		popular_opinion_add = carnx_slave_popular_opinion_tier_5_value
 	}
 	ai_value = {
 		base = 0
@@ -417,10 +371,15 @@ carnx_household_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_1_value
@@ -450,10 +409,15 @@ carnx_household_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_2_value
@@ -482,10 +446,15 @@ carnx_household_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_3_value
@@ -514,10 +483,15 @@ carnx_household_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_4_value
@@ -546,10 +520,15 @@ carnx_household_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			character_modifier = {
 				monthly_prestige = carnx_household_demand_bonus_tier_5_value
@@ -578,10 +557,15 @@ carnx_military_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_1_value
@@ -609,10 +593,15 @@ carnx_military_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_2_value
@@ -639,10 +628,15 @@ carnx_military_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_3_value
@@ -669,10 +663,15 @@ carnx_military_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_4_value
@@ -699,10 +698,15 @@ carnx_military_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				levy_size = carnx_military_demand_bonus_tier_5_value
@@ -729,10 +733,15 @@ carnx_market_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_1_value
@@ -760,10 +769,15 @@ carnx_market_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_2_value
@@ -790,10 +804,15 @@ carnx_market_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_3_value
@@ -820,10 +839,15 @@ carnx_market_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_4_value
@@ -850,10 +874,15 @@ carnx_market_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_commerce_tax = carnx_market_demand_bonus_tier_5_value
@@ -880,10 +909,15 @@ carnx_field_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_1_value
@@ -911,10 +945,15 @@ carnx_field_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_2_value
@@ -941,10 +980,15 @@ carnx_field_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_3_value
@@ -971,10 +1015,15 @@ carnx_field_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_4_value
@@ -1001,10 +1050,15 @@ carnx_field_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				food_supply_add = carnx_field_demand_bonus_tier_5_value
@@ -1031,10 +1085,15 @@ carnx_mine_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_1_value
@@ -1062,10 +1121,15 @@ carnx_mine_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_2_value
@@ -1092,10 +1156,15 @@ carnx_mine_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_3_value
@@ -1122,10 +1191,15 @@ carnx_mine_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_4_value
@@ -1152,10 +1226,15 @@ carnx_mine_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				mining_tax_mult = carnx_mine_demand_bonus_tier_5_value
@@ -1182,10 +1261,15 @@ carnx_craft_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_1_value
@@ -1213,10 +1297,15 @@ carnx_craft_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_2_value
@@ -1243,10 +1332,15 @@ carnx_craft_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_3_value
@@ -1273,10 +1367,15 @@ carnx_craft_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_4_value
@@ -1303,10 +1402,15 @@ carnx_craft_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				prosperity_growth = carnx_craft_demand_bonus_tier_5_value
@@ -1333,10 +1437,15 @@ carnx_temple_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_1_value
@@ -1364,10 +1473,15 @@ carnx_temple_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_2_value
@@ -1394,10 +1508,15 @@ carnx_temple_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_3_value
@@ -1424,10 +1543,15 @@ carnx_temple_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_4_value
@@ -1454,10 +1578,15 @@ carnx_temple_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_religious_tax = carnx_temple_demand_bonus_tier_5_value
@@ -1484,10 +1613,15 @@ carnx_entertainment_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_1_value
@@ -1515,10 +1649,15 @@ carnx_entertainment_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_2_value
@@ -1545,10 +1684,15 @@ carnx_entertainment_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_3_value
@@ -1575,10 +1719,15 @@ carnx_entertainment_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_4_value
@@ -1605,10 +1754,15 @@ carnx_entertainment_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				monthly_urban_tax = carnx_entertainment_demand_bonus_tier_5_value
@@ -1635,10 +1789,15 @@ carnx_labor_demand_1 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_1_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_1_value
@@ -1666,10 +1825,15 @@ carnx_labor_demand_2 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_2_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_2_value
@@ -1696,10 +1860,15 @@ carnx_labor_demand_3 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_3_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_3_value
@@ -1726,10 +1895,15 @@ carnx_labor_demand_4 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_4_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_4_value
@@ -1756,10 +1930,15 @@ carnx_labor_demand_5 = {
 			has_variable = carnx_syncing_slave_district
 		}
 	}
+	is_enabled = {
+		custom_tooltip = {
+			text = carnx_slave_building_disabled_tt
+			carnx_is_slave_trade_legal_trigger = yes
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_carnx_slaves
 		amount = carnx_slave_demand_tier_5_value
-		not_rite_parameter = other_slavery_illegal
 		modifiers = {
 			province_modifier = {
 				province_size_baseline_add = carnx_labor_demand_bonus_tier_5_value

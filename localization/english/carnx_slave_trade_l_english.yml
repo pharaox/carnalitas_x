@@ -53,6 +53,7 @@
  carnx_slave_district_04: "$carnx_slave_district$ IV"
  carnx_slave_district_upgrade_tt: "This [building|E] can only be upgraded with the $carnx_encourage_slavery_decision$ [decision|E]. Don't queue the upgrade, as it would never start."
  carnx_slave_district_building_tt: "This [building|E] changes its level by itself, following the other [districts|E] of the [holding|E]. Don't queue the upgrade, as it would never start."
+ carnx_slave_building_disabled_tt: "Both $carn_doctrine_same_slavery_name$ and $carn_doctrine_other_slavery_name$ are [criminal|E] in the [faith|E] of the [county|E]"
 
  # Slave District Buildings
  carnx_entrepot_relay: "Slave Entrepôt"
@@ -64,23 +65,13 @@
  carnx_entrepot_relay_4: "$carnx_entrepot_relay$ IV"
  carnx_entrepot_relay_5: "$carnx_entrepot_relay$ V"
 
- carnx_military_supply: "Captives"
- building_type_carnx_military_supply_1: "$carnx_military_supply$"
- building_type_carnx_military_supply_1_desc: "Warriors return from raids and wars with captives, and sell those that nobody ransoms."
- carnx_military_supply_1: "$carnx_military_supply$"
- carnx_military_supply_2: "$carnx_military_supply$ II"
- carnx_military_supply_3: "$carnx_military_supply$ III"
- carnx_military_supply_4: "$carnx_military_supply$ IV"
- carnx_military_supply_5: "$carnx_military_supply$ V"
-
- carnx_market_supply: "Slave Market"
- building_type_carnx_market_supply_1: "$carnx_market_supply$"
- building_type_carnx_market_supply_1_desc: "Slaves from the surrounding lands are sold here. Some stay with local households, but most are bought by traders for distant markets."
- carnx_market_supply_1: "$carnx_market_supply$"
- carnx_market_supply_2: "$carnx_market_supply$ II"
- carnx_market_supply_3: "$carnx_market_supply$ III"
- carnx_market_supply_4: "$carnx_market_supply$ IV"
- carnx_market_supply_5: "$carnx_market_supply$ V"
+ carnx_captives: "Captives"
+ building_type_carnx_captives_1: "$carnx_captives$"
+ building_type_carnx_captives_1_desc: "Warriors return from raids and wars with captives, and sell those that nobody ransoms."
+ carnx_captives_1: "$carnx_captives$"
+ carnx_captives_2: "$carnx_captives$ II"
+ carnx_captives_3: "$carnx_captives$ III"
+ carnx_captives_4: "$carnx_captives$ IV"
 
  carnx_household_demand: "Household Slaves"
  building_type_carnx_household_demand_1: "$carnx_household_demand$"

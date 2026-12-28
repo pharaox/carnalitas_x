@@ -1,19 +1,12 @@
-﻿# Checks if slavery of other faiths is legal; without slavery content, rites have no slavery doctrines
+﻿# Checks if slavery of any faith is legal; without slavery content, rites have no slavery doctrines
 carnx_is_slave_trade_legal_trigger = {
 	NOT = { has_game_rule = carn_slavery_content_disabled }
-	rite = {
-		NOT = { rite_has_parameter = other_slavery_illegal }
-	}
+	carnx_is_slavery_always_crime_trigger = no
 }
 
-# Checks if the culture supplies slaves from its military, market, and port districts
+# Checks if the culture exports slaves, so its captives and yurts supply more of them
 carnx_is_slave_exporter_trigger = {
-	culture = {
-		OR = {
-			has_cultural_parameter = carnx_slave_exporter
-			has_cultural_parameter = culture_can_raid_at_sea_even_if_feudal
-		}
-	}
+	culture = { has_cultural_parameter = carnx_slave_exporter }
 }
 
 # Checks if the culture starts with the Slave Labor innovation
@@ -72,21 +65,40 @@ carnx_is_slave_exporter_historical_trigger = {
 	has_game_rule = carnx_universe_historical
 	OR = {
 		# Trans-Saharan trade
+		has_cultural_pillar = heritage_akan
 		has_cultural_pillar = heritage_central_african
 		has_cultural_pillar = heritage_sahelian
 		has_cultural_pillar = heritage_senegambian
 		has_cultural_pillar = heritage_west_african
+		has_cultural_pillar = heritage_yoruba
 		this = culture:zaghawa
 		# Baltic and North Sea
 		this = culture:norse
 		this = culture:norse_gael
-		this = culture:estonian
-		# Volga
+		has_cultural_pillar = heritage_baltic
+		has_cultural_pillar = heritage_balto_finnic
+		# Slavic lands, until the 10th century
+		AND = {
+			current_date < 1000.1.1
+			OR = {
+				has_cultural_pillar = heritage_east_slavic
+				has_cultural_pillar = heritage_west_slavic
+			}
+		}
+		# Volga and the steppe
 		this = culture:bolghar
+		this = culture:cuman
+		this = culture:khazar
+		this = culture:kipchak
+		this = culture:pecheneg
 		# Nile, Red Sea, and Indian Ocean
-		this = culture:nubian
-		this = culture:somali
-		this = culture:swahili
+		has_cultural_pillar = heritage_bantu
+		has_cultural_pillar = heritage_east_african
+		has_cultural_pillar = heritage_somalian
+		# Malay Archipelago and the Philippines
+		this = culture:malay
+		this = culture:javanese
+		this = culture:bisayan
 	}
 }
 

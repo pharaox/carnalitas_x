@@ -37,6 +37,7 @@ With this mod:
 * **Additional slaves** fit for specific occupations are spawned into the world via events. Useful characters are more likely to be captured (and then enslaved) instead of killed during raids and sieges.
 * There are **slavery-related flavor events**, such as a slave running away, demands for a slave's freedom, etc. There are also hidden events for AI rulers to interact with their slaves in ways that were previously only available to the player, e.g. have sex with them.
 * There are **fame traits** that add roleplaying flavor, such as the negative *Infamous Slaver* trait and the positive *Famous Liberator* trait.
+* **Slaves are a trade good** with their own demand and supply. Holdings get a *Slave Economy* district whose buildings need or supply slaves depending on the holding's type, other districts, culture, and faith, nomads and raiders supply slaves as well, and merchants trade slaves on their trade routes like other goods. This also affects where and at what price slaves are bought and sold.
 
 This mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers and merchants to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC.
 
@@ -105,6 +106,8 @@ Actual buy and sell transactions are settled at the *bid price* (buyer's price) 
 
 Characters with the [*Slave Trader* attitude](#slavery-attitudes) get more favorable prices when buying and selling slaves. Currently, these prices are 10% lower when buying and 10% higher when selling.
 
+Since version 0.34.0, slave prices also depend on the slave surplus or need in local markets, and merchants trading slaves get more favorable prices as well, see [Trading Slaves](#trading-slaves).
+
 #### AI Willingness to Buy or Sell
 
 When buying slaves, the AI acceptance is influenced by a comprehensive estimation of the slave's usefulness based on factors such as:
@@ -145,7 +148,7 @@ The AI uses a slightly different version of the above due to engine limitations.
 
 Starting with version 0.23.0, this mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers, and since version 0.33.0 also for merchants, to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
 
-Slave markets are available in all non-temple holdings above certain prosperity level or settlement size, configurable via the *Slave Market Availability* game rule. Tribal holdings need only half the prosperity. Slave markets are also available in holdings having trade-related districts (market, port, entrepot, or trade post) or special districts, as well as in kingdom or empire capitals.
+Slave markets are available in all non-temple holdings above certain prosperity level or settlement size, configurable via the *Slave Market Availability* game rule. Tribal holdings need only half the prosperity. Slave markets are also available in holdings having trade-related districts (market, port, entrepot, or trade post), special districts, or slave trade buildings or modifiers (see [Trading Slaves](#trading-slaves)), as well as in kingdom or empire capitals.
 
 In addition to buying and selling slaves, the adventurer or merchant may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). Their partner may also object to trading slaves if they are compassionate or pious enough.
 
@@ -273,6 +276,47 @@ In addition, if Carnalitas lactation is enabled, the milk production amount is t
 ### Capturing Slaves during Raids and Sieges
 
 With this mod, characters who can be enslaved and have a base price higher than a threshold are now captured instead of killed during raids and sieges. This threshold is lower for characters with the [*Slaver* attitude](#slavery-attitudes). In addition, characters captured during a raid have 50% chance of getting the "marked for enslavement" modifier, which makes enslavement by the AI more likely. This increases the number of characters enslaved as a result of warfare or raiding.
+
+### Slaves as a Trade Good
+
+Starting with version 0.34.0, this mod adds slaves as a trade good with their own demand and supply in markets. They are supplied where slaves were captured, such as in tribal realms or by raiding, needed where they worked in armies, households, fields, mines, and elsewhere, and traded by merchants on their trade routes like other goods.
+
+#### Slave Economy District
+
+Slave demand and most of the supply come from the *Slave Economy* district. It is added in an extra slot, so it never takes the place of another district. At game start, holdings get it at a level that depends on how much their culture and faith accept slavery, and on their importance, settlement size, and prosperity. After that, you can add or upgrade it in a holding via the *Encourage Slavery* decision, and downgrade or remove it via the *Discourage Slavery* decision. The AI uses these decisions as well, depending on its holdings, personality, and slavery attitude.
+
+The district's buildings can't be built directly. They appear, grow, and disappear with the holding and its other districts, and the level of the district's main building determines how many there can be:
+
+* *Captives*, in tribal holdings, supplies slaves, more for higher holding levels, see [Captives](#captives). It comes before the other buildings, so it takes the only place of a level I district.
+* **Demand** buildings, such as *Slave Soldiers*, *Household Slaves*, or *Field Slaves*, need slaves. While their need is met, they give a bonus that fits their districts, such as levy size, prestige, or food supply.
+* The *Slave Entrepôt*, in holdings with an entrepot, resells slaves imported from other markets.
+
+While their need is met, demand buildings lower county control and popular opinion slightly, and popular opinion twice as much in cultures that don't tolerate slavery. *Captives* raises commerce taxes and lowers county control, twice as much in cultures that export slaves, and lowers popular opinion only in cultures that don't tolerate slavery.
+
+#### Captives
+
+Tribal holdings with a *Slave Economy* district supply slaves through its *Captives* building, more for higher holding levels. Nomads supply slaves through their yurts, whose provinces get *Steppe Captives*, more for higher yurt levels. The supply of yurts is updated once a year. A few historical slave trade hubs, such as Dublin and Kumbi, supply twice as many slaves.
+
+When raiders deliver their loot, the captives are sold in the raider's capital, which gets *Raid Captives* that produce slaves for 5 years, more for more loot. When a siege loots a holding, the besieger's capital gets *Siege Captives* in the same way, more for larger settlements.
+
+#### Cultures and Faiths
+
+* Cultures that tolerate slavery have the *Slave Labor* innovation. At game start, these are most cultures of the Middle East, North Africa, the Mediterranean, Sub-Saharan Africa, the steppe, and Northern and Eastern Europe, as well as some in Asia. The innovation can't be researched or spread, but divergent and hybrid cultures inherit it.
+* Cultures that sold slaves to others, such as the Norse, the Nubians, or the cultures of the Sahel, have the *Slave Traders* tradition. Their tribal holdings and yurts supply twice as many slaves, their castles and temple citadels supply them as well, and their holdings are more likely to have a *Slave Economy* district. The tradition also gives more loot from raids, but slower cultural acceptance, and cultures that adopt it start to tolerate slavery.
+* In faiths where both *Righteous Faith Slavery* and *Hostile Faith Slavery* are *Criminal*, there is no slave demand or supply, raids and sieges bring no captives, and the *Encourage Slavery* decision is not available.
+
+#### Trading Slaves
+
+Slaves take part in vanilla's trade features like other goods:
+
+* Merchant companies can build *Slave Traders*, a trader building for slaves, in their *Marketplace*. The caravaneer purpose also speeds up gaining expertise in slaves.
+* Trade leagues can focus on slaves, and merchant events can involve slaves where their texts fit.
+
+The trade good also affects where and at what price slave characters are bought and sold:
+
+* Holdings in provinces with a *Slave Market*, *Slave Entrepôt*, or *Captives* building, *Raid Captives*, *Siege Captives*, or *Steppe Captives*, or a domicile with *Slave Traders* also have a slave market when [visiting holdings](#buying-and-selling-slaves-while-visiting-holdings).
+* Slave prices are up to 20% lower if the other party of the deal is in a market with a slave surplus, and up to 20% higher if it's in a market with unmet need for slaves.
+* Merchants whose trade routes carry slaves get more favorable prices, the same as with the [*Slave Trader* attitude](#slavery-attitudes).
 
 ### Slavery Attitudes
 
@@ -451,6 +495,7 @@ The sections below list the changes made to existing vanilla objects in somewhat
 * `can_recruit_character_to_court_trigger`: Disabled the *Invite to Court* interaction for slaves.
 * `kick_from_court_validity_trigger`: Disabled the *Dismiss* interaction for slaves.
 * `can_take_religious_vows_disregard_marriage_trigger`: Disabled the *Take Vows* interaction for slaves.
+* `gdp_tgf_not_livestock_good_trigger`, `gdp_tgf_good_fits_imitator_trigger`, `gdp_tgf_good_fits_sample_trigger`, `gdp_tgf_good_fits_display_trigger`, `gdp_tgf_good_fits_packing_trigger`, `gdp_tgf_fledgling_buy_market_trigger`, `gdp_tgf_renowned_in_category_trigger`, `gdp_tgf_stranger_holder_market_trigger`: Excluded slaves from merchant events whose texts or effects don't fit them.
 * `is_available`: Prevented pool slaves from being selected in events.
 * `is_capable_adult`: Prevented pool slaves and slave owners from being selected by pool character selectors.
 * `ep1_is_valid_character_for_inspiration_trigger`: Prevented pool slaves and slave owners from becoming inspired.
@@ -461,7 +506,31 @@ The sections below list the changes made to existing vanilla objects in somewhat
 
 * `prisoner_of_war_capture_effect`: Added marking a certain percentage of characters captured during raids with a special modifier that increases their chance to be enslaved by the AI.
 * `imprison_tyranny_effect`: Ensured slaves can be imprisoned without gaining tyranny.
+* `destroy_random_building_variable_effect`: Excluded the *Slave Economy* district, whose buildings follow the holding's other districts.
+* `tgp_silk_road_feudalize_holding_effect`: Kept the *Slave Economy* district when a tribal holding is converted.
+* `gdp_tgf_add_category_modifier_effect`: Added the merchant event modifiers for slaves.
+* `gdp_apply_league_focused_category_modifier_effect`, `gdp_clear_league_focused_category_modifiers_effect`: Enabled trade leagues to focus on slaves.
 
 ### Modifiers (`scripted_modifiers`)
 
 * `ai_agent_join_chance_hostile_taboo_modifier`, `ai_agent_join_chance_hostile_grievous_modifier`: Made vengeful characters more willing to join schemes against the person who originally enslaved them.
+
+### Script Values (`script_values`)
+
+* `gdp_tgf_study_expertise_level_value`: Slaves never count as studied in the *Know the Goods* merchant event.
+
+### Laws (`laws`)
+
+* `company_purpose_caravaneer`: Added expertise gain for slaves.
+
+### Messages (`messages`)
+
+* `msg_building_done`: Combined the messages for buildings added or upgraded by effects into one.
+
+### Trade Good Categories (`trade_good_categories`)
+
+* `trade_category_all`, `trade_category_non_construction`, `trade_category_non_food`, `trade_category_non_luxury`, `trade_category_non_medicinal`: Added slaves, so they get the same general bonuses and maluses as other goods.
+
+### Custom Localization (`customizable_localization`)
+
+* `GetTradeGood`, `GetTradeGoodCategory`, `GetTradeGoodUnit`, `GetTgfGoodLook`, `GetTgfGoodIsAre`, `GetTgfGoodIsThat`, `GetTgfGoodItIs`, `GetTgfGoodItThem`, `GetTgfGoodGatherers`, `GetTgfGoodNickname`: Added entries for slaves.

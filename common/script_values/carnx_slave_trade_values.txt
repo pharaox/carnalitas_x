@@ -5,11 +5,10 @@ carnx_slave_district_slots_tier_3_value = 4
 carnx_slave_district_slots_tier_4_value = 7
 
 # Supply and demand
-carnx_slave_supply_tier_1_value = 20
-carnx_slave_supply_tier_2_value = 40
-carnx_slave_supply_tier_3_value = 60
-carnx_slave_supply_tier_4_value = 80
-carnx_slave_supply_tier_5_value = 100
+carnx_slave_supply_tier_1_value = 10
+carnx_slave_supply_tier_2_value = 20
+carnx_slave_supply_tier_3_value = 30
+carnx_slave_supply_tier_4_value = 40
 
 carnx_slave_demand_tier_1_value = 5
 carnx_slave_demand_tier_2_value = 10
@@ -34,7 +33,6 @@ carnx_slave_supply_bonus_tier_1_value = 0.05
 carnx_slave_supply_bonus_tier_2_value = 0.1
 carnx_slave_supply_bonus_tier_3_value = 0.15
 carnx_slave_supply_bonus_tier_4_value = 0.2
-carnx_slave_supply_bonus_tier_5_value = 0.25
 
 # Demand bonuses
 @household_bonus = 0.01
@@ -114,44 +112,13 @@ carnx_entrepot_relay_combined_level_value = {
 	}
 }
 
-carnx_military_supply_combined_level_value = {
-	value = 0
-	every_built_regular_district = {
-		limit = {
-			OR = {
-				has_building_or_higher = pb_tribal_military_01
-				has_building_or_higher = pb_tribal_wanua_01
-			}
-		}
-		add = combined_building_level
-	}
+# Matches the level of the main building of a tribal holding, or of a castle or temple citadel of a slave exporter
+carnx_captives_level_value = {
+	value = carnx_tribal_holding_level_value
 	if = {
 		limit = { carnx_is_slave_exporter_trigger = yes }
-		every_built_regular_district = {
-			limit = {
-				OR = {
-					has_building_or_higher = pb_military_01
-					has_building_or_higher = pb_border_forts_01
-				}
-			}
-			add = combined_building_level
-		}
-	}
-}
-
-carnx_market_supply_combined_level_value = {
-	value = 0
-	if = {
-		limit = { carnx_is_slave_exporter_trigger = yes }
-		every_built_regular_district = {
-			limit = {
-				OR = {
-					has_building_or_higher = pb_market_01
-					has_building_or_higher = pb_port_01
-				}
-			}
-			add = combined_building_level
-		}
+		add = carnx_castle_holding_level_value
+		add = carnx_temple_citadel_holding_level_value
 	}
 }
 
@@ -171,28 +138,24 @@ carnx_household_demand_combined_level_value = {
 
 carnx_military_demand_combined_level_value = {
 	value = 0
-	if = {
-		limit = { carnx_is_slave_exporter_trigger = no }
-		every_built_regular_district = {
-			limit = {
-				OR = {
-					has_building_or_higher = pb_military_01
-					has_building_or_higher = pb_border_forts_01
-				}
+	every_built_regular_district = {
+		limit = {
+			OR = {
+				has_building_or_higher = pb_military_01
+				has_building_or_higher = pb_border_forts_01
+				has_building_or_higher = pb_tribal_military_01
+				has_building_or_higher = pb_tribal_wanua_01
 			}
-			add = combined_building_level
 		}
+		add = combined_building_level
 	}
 }
 
 carnx_market_demand_combined_level_value = {
 	value = 0
-	if = {
-		limit = { carnx_is_slave_exporter_trigger = no }
-		every_built_regular_district = {
-			limit = { has_building_or_higher = pb_market_01 }
-			add = combined_building_level
-		}
+	every_built_regular_district = {
+		limit = { has_building_or_higher = pb_market_01 }
+		add = combined_building_level
 	}
 }
 
@@ -297,16 +260,10 @@ carnx_labor_demand_combined_level_value = {
 			OR = {
 				has_building_or_higher = pb_urban_housing_01
 				has_building_or_higher = pb_walls_01
+				has_building_or_higher = pb_port_01
 			}
 		}
 		add = combined_building_level
-	}
-	if = {
-		limit = { carnx_is_slave_exporter_trigger = no }
-		every_built_regular_district = {
-			limit = { has_building_or_higher = pb_port_01 }
-			add = combined_building_level
-		}
 	}
 	if = {
 		limit = { has_resource_district = yes }
@@ -327,7 +284,7 @@ carnx_labor_demand_combined_level_value = {
 	}
 }
 
-# Priorities of the buildings: relay, supply, demand, and then by combined level
+# Priorities of the buildings: relay, captives, demand, and then by level
 carnx_entrepot_relay_priority_value = {
 	value = carnx_entrepot_relay_combined_level_value
 	if = {
@@ -336,18 +293,10 @@ carnx_entrepot_relay_priority_value = {
 	}
 }
 
-carnx_military_supply_priority_value = {
-	value = carnx_military_supply_combined_level_value
+carnx_captives_priority_value = {
+	value = carnx_captives_level_value
 	if = {
-		limit = { carnx_military_supply_combined_level_value > 0 }
-		add = 1000
-	}
-}
-
-carnx_market_supply_priority_value = {
-	value = carnx_market_supply_combined_level_value
-	if = {
-		limit = { carnx_market_supply_combined_level_value > 0 }
+		limit = { carnx_captives_level_value > 0 }
 		add = 1000
 	}
 }
@@ -399,15 +348,9 @@ carnx_max_missing_slave_building_priority_value = {
 	}
 	if = {
 		limit = {
-			NOT = { has_building_or_higher = carnx_military_supply_1 }
+			NOT = { has_building_or_higher = carnx_captives_1 }
 		}
-		min = carnx_military_supply_priority_value
-	}
-	if = {
-		limit = {
-			NOT = { has_building_or_higher = carnx_market_supply_1 }
-		}
-		min = carnx_market_supply_priority_value
+		min = carnx_captives_priority_value
 	}
 	if = {
 		limit = {
@@ -473,12 +416,8 @@ carnx_min_built_slave_building_priority_value = {
 		max = carnx_entrepot_relay_priority_value
 	}
 	if = {
-		limit = { has_building_or_higher = carnx_military_supply_1 }
-		max = carnx_military_supply_priority_value
-	}
-	if = {
-		limit = { has_building_or_higher = carnx_market_supply_1 }
-		max = carnx_market_supply_priority_value
+		limit = { has_building_or_higher = carnx_captives_1 }
+		max = carnx_captives_priority_value
 	}
 	if = {
 		limit = { has_building_or_higher = carnx_household_demand_1 }
@@ -526,11 +465,7 @@ carnx_needed_slave_buildings_value = {
 		add = 1
 	}
 	if = {
-		limit = { carnx_military_supply_combined_level_value > 0 }
-		add = 1
-	}
-	if = {
-		limit = { carnx_market_supply_combined_level_value > 0 }
+		limit = { carnx_captives_level_value > 0 }
 		add = 1
 	}
 	if = {
@@ -579,11 +514,7 @@ carnx_built_slave_buildings_value = {
 		add = 1
 	}
 	if = {
-		limit = { has_building_or_higher = carnx_military_supply_1 }
-		add = 1
-	}
-	if = {
-		limit = { has_building_or_higher = carnx_market_supply_1 }
+		limit = { has_building_or_higher = carnx_captives_1 }
 		add = 1
 	}
 	if = {
@@ -719,6 +650,10 @@ carnx_slave_district_points_value = {
 		}
 		add = 2
 	}
+	if = {
+		limit = { carnx_is_slave_exporter_trigger = yes }
+		add = 1
+	}
 	# Faith
 	if = {
 		limit = {
@@ -829,10 +764,76 @@ carnx_siege_captives_value = {
 	max = 10
 }
 
-# Calculates the slaves from the level of the yurt in the province
+# Calculates the level of the main building of a tribal holding
+carnx_tribal_holding_level_value = {
+	value = 0
+	if = {
+		limit = { has_building_or_higher = tribe_02 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_building_or_higher = tribe_01 }
+		add = 1
+	}
+}
+
+# Calculates the level of the main building of a castle holding
+carnx_castle_holding_level_value = {
+	value = 0
+	if = {
+		limit = { has_building_or_higher = castle_04 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_03 }
+		add = 3
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_02 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_01 }
+		add = 1
+	}
+}
+
+# Calculates the level of the main building of a temple citadel holding
+carnx_temple_citadel_holding_level_value = {
+	value = 0
+	if = {
+		limit = { has_building_or_higher = temple_citadel_04 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_citadel_03 }
+		add = 3
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_citadel_02 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_citadel_01 }
+		add = 1
+	}
+}
+
+# Calculates the slaves from the yurt, by the level of its main building and the culture of its owner
 carnx_yurt_slaves_value = {
-	value = var:carnx_yurt_level
+	value = carnx_yurt_level_value
 	multiply = carnx_slave_supply_tier_1_value
+	if = {
+		limit = {
+			owner = { carnx_is_slave_exporter_trigger = yes }
+		}
+		multiply = 2
+	}
+}
+
+# Returns the slaves from the yurt in the province, as stored by the sync
+carnx_stored_yurt_slaves_value = {
+	value = var:carnx_yurt_slaves
 }
 
 # Calculates the level of the main yurt building

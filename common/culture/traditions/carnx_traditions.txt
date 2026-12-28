@@ -1,4 +1,4 @@
-﻿# Enables the supply of slaves from military, market, and port districts
+﻿# Doubles the supply of slaves from tribal holdings and yurts, and adds it to castles and temple citadels
 carnx_tradition_slave_traders = {
 	category = societal
 

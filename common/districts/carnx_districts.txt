@@ -7,8 +7,7 @@ carnx_slave_district = {
 	}
 	buildings = {
 		carnx_entrepot_relay_1
-		carnx_military_supply_1
-		carnx_market_supply_1
+		carnx_captives_1
 		carnx_household_demand_1
 		carnx_military_demand_1
 		carnx_market_demand_1

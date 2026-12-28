@@ -19,7 +19,7 @@ carnx_encourage_slavery_decision = {
 	is_valid_showing_failures_only = {
 		is_available_adult = yes
 		custom_tooltip = {
-			text = carnx_other_slavery_is_crime
+			text = carnx_slavery_is_always_crime
 			carnx_is_slave_trade_legal_trigger = yes
 		}
 	}

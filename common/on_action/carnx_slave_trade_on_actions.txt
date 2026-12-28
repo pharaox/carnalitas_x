@@ -35,7 +35,7 @@ yearly_global_pulse = {
 	on_actions = { carnx_on_yearly_global_pulse }
 }
 
-# Syncs the slave supply of yurts, as they move and change their levels
+# Syncs the slave supply of yurts, as they move, and their levels and owners change
 carnx_on_yearly_global_pulse = {
 	effect = {
 		carnx_sync_yurt_slaves_effect = yes
@@ -91,40 +91,6 @@ carnx_on_holding_razed = {
 carnx_on_holding_converted = {
 	effect = {
 		carnx_post_convert_holding_effect = yes
-	}
-}
-
-on_county_culture_change = {
-	on_actions = { carnx_on_county_culture_change }
-}
-
-# Syncs the slave districts of a county, as its new culture may export slaves
-carnx_on_county_culture_change = {
-	effect = {
-		every_county_province = {
-			limit = { carnx_has_slave_district_modifier_trigger = yes }
-			carnx_sync_slave_district_buildings_effect = yes
-		}
-	}
-}
-
-on_tradition_added = {
-	on_actions = { carnx_on_tradition_changed }
-}
-
-on_tradition_removed = {
-	on_actions = { carnx_on_tradition_changed }
-}
-
-# Syncs the slave districts of a culture, as it may have started or stopped exporting slaves
-carnx_on_tradition_changed = {
-	effect = {
-		every_culture_county = {
-			every_county_province = {
-				limit = { carnx_has_slave_district_modifier_trigger = yes }
-				carnx_sync_slave_district_buildings_effect = yes
-			}
-		}
 	}
 }
 

@@ -5,7 +5,7 @@
  carnx_tradition_slave_traders_name: "Slave Traders"
  carnx_tradition_slave_traders_desc: "For generations, this culture has sold captives to distant lands. Its warriors, merchants, and sailors all take their share."
  carnx_tradition_slave_traders_rite_tt: "$carn_doctrine_other_slavery_name$ must not be [criminal|E] in the [faith|E] of the [culture_head|E]"
- culture_parameter_carnx_slave_exporter: "Military, market, and port [districts|E] supply [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon] in a [holding|E] with a $carnx_slave_district$"
+ culture_parameter_carnx_slave_exporter: "[tribal|E] [holdings|E] and [yurts|E] supply twice as many [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon] per level, and [castle|E] and [temple_citadel|E] [holdings|E] supply them as well"
  culture_parameter_carnx_slavery_tolerant: "[slavery|E] is tolerated, [holdings|E] are more likely to start with a $carnx_slave_district$"
 
  carnx_innovation_slave_labor: "Slave Labor"
