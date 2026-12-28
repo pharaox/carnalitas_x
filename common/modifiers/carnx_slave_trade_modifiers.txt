@@ -39,10 +39,10 @@ carnx_yurt_slaves_modifier = {
 	}
 }
 
-# Doubles the slave production of a historical slave trade hub
-carnx_slave_hub_modifier = {
+# Supplies slaves at an entrepot or slave trade site, while its relay is active
+carnx_slave_trade_site_modifier = {
 	icon = prison_positive
-	trade_good_carnx_slaves_production_mult = 1
+	trade_good_carnx_slaves_production_add = 20
 }
 
 # Represents a trade league's focus on slaves

@@ -78,6 +78,7 @@ carnx_on_holding_razed = {
 			if = {
 				limit = { carnx_slave_district_level_value = 0 }
 				carnx_remove_slave_district_effect = yes
+				carnx_remove_slave_trade_site_modifier_effect = yes
 				carnx_debug_log_effect = { MSG = carnx_debug_msg_slave_district_removed }
 			}
 			else = {

@@ -31,7 +31,7 @@
 		# Slave trade buildings and modifiers
 		has_building_or_higher = carnx_market_demand_1
 		has_building_or_higher = carnx_entrepot_relay_1
-		has_building_or_higher = carnx_captives_1
+		has_building_or_higher = carnx_captives_supply_1
 		has_province_modifier = carnx_raid_captives_modifier
 		has_province_modifier = carnx_siege_captives_modifier
 		has_province_modifier = carnx_yurt_slaves_modifier

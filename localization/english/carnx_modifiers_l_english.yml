@@ -25,8 +25,8 @@
  carnx_yurt_slaves_modifier: "Steppe Captives"
  carnx_yurt_slaves_modifier_desc: "Captives of the [nomadic|E] realms are sold at their [yurt|E]."
 
- carnx_slave_hub_modifier: "Slave Trade Hub"
- carnx_slave_hub_modifier_desc: "Captives from far and wide have been sold here for generations."
+ carnx_slave_trade_site_modifier: "Slave Trade Site"
+ carnx_slave_trade_site_modifier_desc: "Captives from far and wide have been sold here, or sent on, for generations."
 
  league_focused_category_carnx_slaves_modifier: "League Focus: [GetTradeGoodCategory('trade_category_carnx_slaves').GetNameNoTooltip]"
  league_focused_category_carnx_slaves_modifier_desc: "This [trade_league|E] has made [GetTradeGoodCategory('trade_category_carnx_slaves').GetName] its [league_focus|E]."

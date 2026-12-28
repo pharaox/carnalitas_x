@@ -62,6 +62,7 @@ carnx_pre_convert_holding_effect = {
 			value = carnx_slave_district_level_value
 		}
 		carnx_remove_slave_district_effect = yes
+		carnx_remove_slave_trade_site_modifier_effect = yes
 		carnx_recalculate_building_level_effect = { VARIABLE = tribal_to_feudal_building_level }
 		carnx_recalculate_building_level_effect = { VARIABLE = tribal_to_mandala_building_level }
 		carnx_recalculate_building_level_effect = { VARIABLE = generic_to_mandala_building_level }
@@ -99,6 +100,7 @@ carnx_post_convert_holding_effect = {
 # Matches the buildings of the slave district to the other districts of the holding,
 # but not while they are disabled, as building effects check their requirements
 carnx_sync_slave_district_buildings_effect = {
+	carnx_remove_slave_trade_site_modifier_effect = yes
 	if = {
 		limit = {
 			carnx_slave_district_level_value >= 1
@@ -112,61 +114,70 @@ carnx_sync_slave_district_buildings_effect = {
 		while = {
 			limit = {
 				OR = {
-					carnx_built_slave_buildings_value > carnx_slave_district_slots_value
-					carnx_min_built_slave_building_priority_value = 0
+					carnx_built_demand_buildings_value > carnx_slave_district_demand_slots_value
+					carnx_min_built_demand_building_priority_value = 0
 				}
 			}
-			carnx_remove_min_priority_slave_building_effect = yes
+			carnx_remove_min_priority_demand_building_effect = yes
 		}
+		carnx_remove_relay_or_supply_building_effect = yes
+		carnx_add_relay_or_supply_building_effect = yes
 		while = {
 			limit = {
-				carnx_built_slave_buildings_value < carnx_slave_district_slots_value
-				carnx_max_missing_slave_building_priority_value > 0
+				carnx_built_demand_buildings_value < carnx_slave_district_demand_slots_value
+				carnx_max_missing_demand_building_priority_value > 0
 			}
-			carnx_add_max_priority_slave_building_effect = yes
-		}
-		while = {
-			limit = {
-				OR = {
-					AND = {
-						carnx_max_missing_slave_building_priority_value > 2000
-						carnx_min_built_slave_building_priority_value < 2000
-					}
-					AND = {
-						carnx_max_missing_slave_building_priority_value > 1000
-						carnx_min_built_slave_building_priority_value < 1000
-					}
-				}
-			}
-			carnx_remove_min_priority_slave_building_effect = yes
-			carnx_add_max_priority_slave_building_effect = yes
+			carnx_add_max_priority_demand_building_effect = yes
 		}
 		carnx_level_slave_buildings_effect = yes
 		remove_variable = carnx_syncing_slave_district
 	}
+	carnx_add_slave_trade_site_modifier_effect = yes
 }
 
-# Adds the missing building with the highest priority
-carnx_add_max_priority_slave_building_effect = {
-	save_temporary_scope_value_as = {
-		name = priority
-		value = carnx_max_missing_slave_building_priority_value
+# Removes a relay or supply building
+carnx_remove_relay_or_supply_building_effect = {
+	if = {
+		limit = {
+			has_building_or_higher = carnx_entrepot_relay_1
+			carnx_needs_entrepot_relay_trigger = no
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_entrepot_relay }
 	}
 	if = {
 		limit = {
+			has_building_or_higher = carnx_captives_supply_1
+			carnx_needs_captives_supply_trigger = no
+		}
+		carnx_remove_slave_building_effect = { BUILDING = carnx_captives_supply }
+	}
+}
+
+# Adds a relay or supply building
+carnx_add_relay_or_supply_building_effect = {
+	if = {
+		limit = {
 			NOT = { has_building_or_higher = carnx_entrepot_relay_1 }
-			carnx_entrepot_relay_priority_value >= scope:priority
+			carnx_needs_entrepot_relay_trigger = yes
 		}
 		carnx_add_slave_building_effect = { BUILDING = carnx_entrepot_relay }
 	}
-	else_if = {
+	if = {
 		limit = {
-			NOT = { has_building_or_higher = carnx_captives_1 }
-			carnx_captives_priority_value >= scope:priority
+			NOT = { has_building_or_higher = carnx_captives_supply_1 }
+			carnx_needs_captives_supply_trigger = yes
 		}
-		carnx_add_slave_building_effect = { BUILDING = carnx_captives }
+		carnx_add_slave_building_effect = { BUILDING = carnx_captives_supply }
 	}
-	else_if = {
+}
+
+# Adds the missing demand building with the highest priority
+carnx_add_max_priority_demand_building_effect = {
+	save_temporary_scope_value_as = {
+		name = priority
+		value = carnx_max_missing_demand_building_priority_value
+	}
+	if = {
 		limit = {
 			NOT = { has_building_or_higher = carnx_household_demand_1 }
 			carnx_household_demand_priority_value >= scope:priority
@@ -231,11 +242,11 @@ carnx_add_max_priority_slave_building_effect = {
 	}
 }
 
-# Removes the building with the lowest priority, in reverse order to undo the last addition
-carnx_remove_min_priority_slave_building_effect = {
+# Removes the demand building with the lowest priority, in reverse order to undo the last addition
+carnx_remove_min_priority_demand_building_effect = {
 	save_temporary_scope_value_as = {
 		name = priority
-		value = carnx_min_built_slave_building_priority_value
+		value = carnx_min_built_demand_building_priority_value
 	}
 	if = {
 		limit = {
@@ -300,20 +311,6 @@ carnx_remove_min_priority_slave_building_effect = {
 		}
 		carnx_remove_slave_building_effect = { BUILDING = carnx_household_demand }
 	}
-	else_if = {
-		limit = {
-			has_building_or_higher = carnx_captives_1
-			carnx_captives_priority_value <= scope:priority
-		}
-		carnx_remove_slave_building_effect = { BUILDING = carnx_captives }
-	}
-	else_if = {
-		limit = {
-			has_building_or_higher = carnx_entrepot_relay_1
-			carnx_entrepot_relay_priority_value <= scope:priority
-		}
-		carnx_remove_slave_building_effect = { BUILDING = carnx_entrepot_relay }
-	}
 }
 
 # Adds BUILDING at level 1
@@ -334,21 +331,21 @@ carnx_remove_slave_building_effect = {
 
 # Levels all buildings of the slave district
 carnx_level_slave_buildings_effect = {
-	carnx_level_slave_building_effect = { BUILDING = carnx_entrepot_relay }
-	carnx_level_captives_effect = yes
-	carnx_level_slave_building_effect = { BUILDING = carnx_household_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_military_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_market_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_field_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_mine_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_craft_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_temple_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_entertainment_demand }
-	carnx_level_slave_building_effect = { BUILDING = carnx_labor_demand }
+	carnx_level_relay_or_supply_building_effect = { BUILDING = carnx_entrepot_relay }
+	carnx_level_relay_or_supply_building_effect = { BUILDING = carnx_captives_supply }
+	carnx_level_demand_building_effect = { BUILDING = carnx_household_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_military_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_market_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_field_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_mine_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_craft_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_temple_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_entertainment_demand }
+	carnx_level_demand_building_effect = { BUILDING = carnx_labor_demand }
 }
 
-# Upgrades or downgrades BUILDING to match the districts mapped to it
-carnx_level_slave_building_effect = {
+# Upgrades or downgrades the demand BUILDING to match the districts mapped to it
+carnx_level_demand_building_effect = {
 	if = {
 		limit = { has_building_or_higher = $BUILDING$_1 }
 		save_temporary_scope_value_as = {
@@ -357,7 +354,7 @@ carnx_level_slave_building_effect = {
 				value = $BUILDING$_combined_level_value
 				divide = carnx_combined_levels_per_building_level_value
 				ceiling = yes
-				max = 5
+				max = 4
 			}
 		}
 		scope:district = {
@@ -375,10 +372,6 @@ carnx_level_slave_building_effect = {
 						AND = {
 							scope:building_level > 3
 							has_building = $BUILDING$_3
-						}
-						AND = {
-							scope:building_level > 4
-							has_building = $BUILDING$_4
 						}
 					}
 				}
@@ -399,9 +392,56 @@ carnx_level_slave_building_effect = {
 							scope:building_level < 4
 							has_building = $BUILDING$_4
 						}
+					}
+				}
+				downgrade_building_effect = $BUILDING$_1
+			}
+		}
+	}
+}
+
+# Upgrades or downgrades the relay or supply BUILDING to its level
+carnx_level_relay_or_supply_building_effect = {
+	if = {
+		limit = { has_building_or_higher = $BUILDING$_1 }
+		save_temporary_scope_value_as = {
+			name = building_level
+			value = $BUILDING$_level_value
+		}
+		scope:district = {
+			while = {
+				limit = {
+					OR = {
 						AND = {
-							scope:building_level < 5
-							has_building = $BUILDING$_5
+							scope:building_level > 1
+							has_building = $BUILDING$_1
+						}
+						AND = {
+							scope:building_level > 2
+							has_building = $BUILDING$_2
+						}
+						AND = {
+							scope:building_level > 3
+							has_building = $BUILDING$_3
+						}
+					}
+				}
+				upgrade_building_effect = $BUILDING$_1
+			}
+			while = {
+				limit = {
+					OR = {
+						AND = {
+							scope:building_level < 2
+							has_building = $BUILDING$_2
+						}
+						AND = {
+							scope:building_level < 3
+							has_building = $BUILDING$_3
+						}
+						AND = {
+							scope:building_level < 4
+							has_building = $BUILDING$_4
 						}
 					}
 				}
@@ -411,54 +451,23 @@ carnx_level_slave_building_effect = {
 	}
 }
 
-# Upgrades or downgrades the captives to their level
-carnx_level_captives_effect = {
+# Removes the modifier of an entrepot or slave trade site
+carnx_remove_slave_trade_site_modifier_effect = {
 	if = {
-		limit = { has_building_or_higher = carnx_captives_1 }
-		save_temporary_scope_value_as = {
-			name = building_level
-			value = carnx_captives_level_value
+		limit = { has_province_modifier = carnx_slave_trade_site_modifier }
+		remove_province_modifier = carnx_slave_trade_site_modifier
+	}
+}
+
+# Adds the modifier of an entrepot or slave trade site
+carnx_add_slave_trade_site_modifier_effect = {
+	if = {
+		limit = {
+			carnx_needs_entrepot_relay_trigger = yes
+			carnx_slave_district_level_value >= 1
+			carnx_is_slave_trade_legal_trigger = yes
 		}
-		scope:district = {
-			while = {
-				limit = {
-					OR = {
-						AND = {
-							scope:building_level > 1
-							has_building = carnx_captives_1
-						}
-						AND = {
-							scope:building_level > 2
-							has_building = carnx_captives_2
-						}
-						AND = {
-							scope:building_level > 3
-							has_building = carnx_captives_3
-						}
-					}
-				}
-				upgrade_building_effect = carnx_captives_1
-			}
-			while = {
-				limit = {
-					OR = {
-						AND = {
-							scope:building_level < 2
-							has_building = carnx_captives_2
-						}
-						AND = {
-							scope:building_level < 3
-							has_building = carnx_captives_3
-						}
-						AND = {
-							scope:building_level < 4
-							has_building = carnx_captives_4
-						}
-					}
-				}
-				downgrade_building_effect = carnx_captives_1
-			}
-		}
+		add_province_modifier = carnx_slave_trade_site_modifier
 	}
 }
 
@@ -479,6 +488,7 @@ carnx_set_up_slave_trade_effect = {
 		add_culture_tradition = carnx_tradition_slave_traders
 		remove_variable = tradition_cooldown
 	}
+	carnx_add_slave_trade_sites_effect = yes
 	every_province = {
 		limit = { carnx_can_add_slave_district_trigger = yes }
 		save_temporary_scope_value_as = {
@@ -493,29 +503,36 @@ carnx_set_up_slave_trade_effect = {
 		}
 	}
 	carnx_sync_yurt_slaves_effect = yes
-	carnx_add_slave_hubs_effect = yes
 }
 
-# Adds the hub modifier to the historical slave trade hubs of the start
-carnx_add_slave_hubs_effect = {
-	# Irish Sea, Volga, West and Central Sahel, and Swahili coast
-	title:b_dublin.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	title:b_bolghar.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	title:b_kumbi.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	title:b_gao.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	title:b_manan.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	title:b_unguja_ukuu.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	# Norse, Rus, and Khazar markets, before 1000
-	if = {
-		limit = { current_date < 1000.1.1 }
-		title:b_hedeby.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-		title:b_kiev.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-		title:b_itil.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	}
-	# Takrur, from 1000
-	else = {
-		title:b_takrur.title_province = { add_province_modifier = carnx_slave_hub_modifier }
-	}
+# Marks the slave trade sites, which have relays to bring slaves from Sub-Saharan Africa and the Steppe to Europe and MENA
+carnx_add_slave_trade_sites_effect = {
+	# Sahel and Sahara
+	title:b_takrur.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_kumbi.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_gao.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_wargla.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_zawila.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_libtripoli.title_province = { set_variable = carnx_slave_trade_site }
+	# Nile and Red Sea
+	title:b_alexandria.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_old_dongola.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_jidda.title_province = { set_variable = carnx_slave_trade_site }
+	# Swahili and Somali coasts
+	title:b_mogadishu.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_unguja_ukuu.title_province = { set_variable = carnx_slave_trade_site }
+	# Western Europe
+	title:b_marseille.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_pisa.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_dublin.title_province = { set_variable = carnx_slave_trade_site }
+	# Levant, Black Sea, and Volga
+	title:b_syrtripolis.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_trebizond.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_bolghar.title_province = { set_variable = carnx_slave_trade_site }
+	# Persia and Central Asia
+	title:b_isfahan.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_gurganj.title_province = { set_variable = carnx_slave_trade_site }
+	title:b_kabul.title_province = { set_variable = carnx_slave_trade_site }
 }
 
 # Matches the slave supply of yurts to their current locations, levels, and owners

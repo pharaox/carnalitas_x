@@ -63,15 +63,14 @@
  carnx_entrepot_relay_2: "$carnx_entrepot_relay$ II"
  carnx_entrepot_relay_3: "$carnx_entrepot_relay$ III"
  carnx_entrepot_relay_4: "$carnx_entrepot_relay$ IV"
- carnx_entrepot_relay_5: "$carnx_entrepot_relay$ V"
 
- carnx_captives: "Captives"
- building_type_carnx_captives_1: "$carnx_captives$"
- building_type_carnx_captives_1_desc: "Warriors return from raids and wars with captives, and sell those that nobody ransoms."
- carnx_captives_1: "$carnx_captives$"
- carnx_captives_2: "$carnx_captives$ II"
- carnx_captives_3: "$carnx_captives$ III"
- carnx_captives_4: "$carnx_captives$ IV"
+ carnx_captives_supply: "Captives"
+ building_type_carnx_captives_supply_1: "$carnx_captives_supply$"
+ building_type_carnx_captives_supply_1_desc: "Warriors return from raids and wars with captives, and sell those that nobody ransoms."
+ carnx_captives_supply_1: "$carnx_captives_supply$"
+ carnx_captives_supply_2: "$carnx_captives_supply$ II"
+ carnx_captives_supply_3: "$carnx_captives_supply$ III"
+ carnx_captives_supply_4: "$carnx_captives_supply$ IV"
 
  carnx_household_demand: "Household Slaves"
  building_type_carnx_household_demand_1: "$carnx_household_demand$"
@@ -80,7 +79,6 @@
  carnx_household_demand_2: "$carnx_household_demand$ II"
  carnx_household_demand_3: "$carnx_household_demand$ III"
  carnx_household_demand_4: "$carnx_household_demand$ IV"
- carnx_household_demand_5: "$carnx_household_demand$ V"
 
  carnx_military_demand: "Slave Soldiers"
  building_type_carnx_military_demand_1: "$carnx_military_demand$"
@@ -89,7 +87,6 @@
  carnx_military_demand_2: "$carnx_military_demand$ II"
  carnx_military_demand_3: "$carnx_military_demand$ III"
  carnx_military_demand_4: "$carnx_military_demand$ IV"
- carnx_military_demand_5: "$carnx_military_demand$ V"
 
  carnx_market_demand: "Slave Market"
  building_type_carnx_market_demand_1: "$carnx_market_demand$"
@@ -98,7 +95,6 @@
  carnx_market_demand_2: "$carnx_market_demand$ II"
  carnx_market_demand_3: "$carnx_market_demand$ III"
  carnx_market_demand_4: "$carnx_market_demand$ IV"
- carnx_market_demand_5: "$carnx_market_demand$ V"
 
  carnx_field_demand: "Field Slaves"
  building_type_carnx_field_demand_1: "$carnx_field_demand$"
@@ -107,7 +103,6 @@
  carnx_field_demand_2: "$carnx_field_demand$ II"
  carnx_field_demand_3: "$carnx_field_demand$ III"
  carnx_field_demand_4: "$carnx_field_demand$ IV"
- carnx_field_demand_5: "$carnx_field_demand$ V"
 
  carnx_mine_demand: "Mine Slaves"
  building_type_carnx_mine_demand_1: "$carnx_mine_demand$"
@@ -116,7 +111,6 @@
  carnx_mine_demand_2: "$carnx_mine_demand$ II"
  carnx_mine_demand_3: "$carnx_mine_demand$ III"
  carnx_mine_demand_4: "$carnx_mine_demand$ IV"
- carnx_mine_demand_5: "$carnx_mine_demand$ V"
 
  carnx_craft_demand: "Workshop Slaves"
  building_type_carnx_craft_demand_1: "$carnx_craft_demand$"
@@ -125,7 +119,6 @@
  carnx_craft_demand_2: "$carnx_craft_demand$ II"
  carnx_craft_demand_3: "$carnx_craft_demand$ III"
  carnx_craft_demand_4: "$carnx_craft_demand$ IV"
- carnx_craft_demand_5: "$carnx_craft_demand$ V"
 
  carnx_temple_demand: "Temple Slaves"
  building_type_carnx_temple_demand_1: "$carnx_temple_demand$"
@@ -134,7 +127,6 @@
  carnx_temple_demand_2: "$carnx_temple_demand$ II"
  carnx_temple_demand_3: "$carnx_temple_demand$ III"
  carnx_temple_demand_4: "$carnx_temple_demand$ IV"
- carnx_temple_demand_5: "$carnx_temple_demand$ V"
 
  carnx_entertainment_demand: "Slave Entertainers"
  building_type_carnx_entertainment_demand_1: "$carnx_entertainment_demand$"
@@ -143,7 +135,6 @@
  carnx_entertainment_demand_2: "$carnx_entertainment_demand$ II"
  carnx_entertainment_demand_3: "$carnx_entertainment_demand$ III"
  carnx_entertainment_demand_4: "$carnx_entertainment_demand$ IV"
- carnx_entertainment_demand_5: "$carnx_entertainment_demand$ V"
 
  carnx_labor_demand: "Slave Laborers"
  building_type_carnx_labor_demand_1: "$carnx_labor_demand$"
@@ -152,7 +143,6 @@
  carnx_labor_demand_2: "$carnx_labor_demand$ II"
  carnx_labor_demand_3: "$carnx_labor_demand$ III"
  carnx_labor_demand_4: "$carnx_labor_demand$ IV"
- carnx_labor_demand_5: "$carnx_labor_demand$ V"
 
  # Merchant Company Buildings
  merchant_company_carnx_slave_traders_01_domicile_building: "Slave Traders"

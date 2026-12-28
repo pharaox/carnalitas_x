@@ -1089,7 +1089,9 @@ carnx_is_unavailable_slave_trigger = {
 	trigger_else = {
 		# Courtier slaves are unavailable to anyone but their owner and themselves
 		exists = root
+		# Only characters have both a location and a faith
 		exists = root.location
+		exists = root.faith
 		NOT = { this = root }
 		NOT = { carnx_is_slave_of_trigger = { OWNER = root } }
 	}

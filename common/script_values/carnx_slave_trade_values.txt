@@ -1,38 +1,40 @@
-﻿# Main building
-carnx_slave_district_slots_tier_1_value = 1
-carnx_slave_district_slots_tier_2_value = 2
-carnx_slave_district_slots_tier_3_value = 4
+﻿# Main building, with one slot reserved for the relay or Captives
+carnx_slave_district_slots_tier_1_value = 2
+carnx_slave_district_slots_tier_2_value = 3
+carnx_slave_district_slots_tier_3_value = 5
 carnx_slave_district_slots_tier_4_value = 7
 
+carnx_slave_district_demand_slots_tier_1_value = 1
+carnx_slave_district_demand_slots_tier_2_value = 2
+carnx_slave_district_demand_slots_tier_3_value = 4
+carnx_slave_district_demand_slots_tier_4_value = 6
+
 # Supply and demand
-carnx_slave_supply_tier_1_value = 10
-carnx_slave_supply_tier_2_value = 20
-carnx_slave_supply_tier_3_value = 30
-carnx_slave_supply_tier_4_value = 40
+carnx_slave_supply_tier_1_value = 5
+carnx_slave_supply_tier_2_value = 10
+carnx_slave_supply_tier_3_value = 15
+carnx_slave_supply_tier_4_value = 20
 
 carnx_slave_demand_tier_1_value = 5
 carnx_slave_demand_tier_2_value = 10
 carnx_slave_demand_tier_3_value = 15
 carnx_slave_demand_tier_4_value = 20
-carnx_slave_demand_tier_5_value = 25
 
 carnx_slave_control_tier_1_value = -0.5
 carnx_slave_control_tier_2_value = -1
 carnx_slave_control_tier_3_value = -1.5
 carnx_slave_control_tier_4_value = -2
-carnx_slave_control_tier_5_value = -2.5
 
 carnx_slave_popular_opinion_tier_1_value = -1
 carnx_slave_popular_opinion_tier_2_value = -2
 carnx_slave_popular_opinion_tier_3_value = -3
 carnx_slave_popular_opinion_tier_4_value = -4
-carnx_slave_popular_opinion_tier_5_value = -5
 
 # Supply bonuses
-carnx_slave_supply_bonus_tier_1_value = 0.05
-carnx_slave_supply_bonus_tier_2_value = 0.1
-carnx_slave_supply_bonus_tier_3_value = 0.15
-carnx_slave_supply_bonus_tier_4_value = 0.2
+carnx_slave_commerce_tax_tier_1_value = 0.05
+carnx_slave_commerce_tax_tier_2_value = 0.1
+carnx_slave_commerce_tax_tier_3_value = 0.15
+carnx_slave_commerce_tax_tier_4_value = 0.2
 
 # Demand bonuses
 @household_bonus = 0.01
@@ -49,74 +51,70 @@ carnx_household_demand_bonus_tier_1_value = @[household_bonus * 1]
 carnx_household_demand_bonus_tier_2_value = @[household_bonus * 2]
 carnx_household_demand_bonus_tier_3_value = @[household_bonus * 3]
 carnx_household_demand_bonus_tier_4_value = @[household_bonus * 4]
-carnx_household_demand_bonus_tier_5_value = @[household_bonus * 5]
 
 carnx_military_demand_bonus_tier_1_value = @[military_bonus * 1]
 carnx_military_demand_bonus_tier_2_value = @[military_bonus * 2]
 carnx_military_demand_bonus_tier_3_value = @[military_bonus * 3]
 carnx_military_demand_bonus_tier_4_value = @[military_bonus * 4]
-carnx_military_demand_bonus_tier_5_value = @[military_bonus * 5]
 
 carnx_market_demand_bonus_tier_1_value = @[market_bonus * 1]
 carnx_market_demand_bonus_tier_2_value = @[market_bonus * 2]
 carnx_market_demand_bonus_tier_3_value = @[market_bonus * 3]
 carnx_market_demand_bonus_tier_4_value = @[market_bonus * 4]
-carnx_market_demand_bonus_tier_5_value = @[market_bonus * 5]
 
 carnx_field_demand_bonus_tier_1_value = @[field_bonus * 1]
 carnx_field_demand_bonus_tier_2_value = @[field_bonus * 2]
 carnx_field_demand_bonus_tier_3_value = @[field_bonus * 3]
 carnx_field_demand_bonus_tier_4_value = @[field_bonus * 4]
-carnx_field_demand_bonus_tier_5_value = @[field_bonus * 5]
 
 carnx_mine_demand_bonus_tier_1_value = @[mine_bonus * 1]
 carnx_mine_demand_bonus_tier_2_value = @[mine_bonus * 2]
 carnx_mine_demand_bonus_tier_3_value = @[mine_bonus * 3]
 carnx_mine_demand_bonus_tier_4_value = @[mine_bonus * 4]
-carnx_mine_demand_bonus_tier_5_value = @[mine_bonus * 5]
 
 carnx_craft_demand_bonus_tier_1_value = @[craft_bonus * 1]
 carnx_craft_demand_bonus_tier_2_value = @[craft_bonus * 2]
 carnx_craft_demand_bonus_tier_3_value = @[craft_bonus * 3]
 carnx_craft_demand_bonus_tier_4_value = @[craft_bonus * 4]
-carnx_craft_demand_bonus_tier_5_value = @[craft_bonus * 5]
 
 carnx_temple_demand_bonus_tier_1_value = @[temple_bonus * 1]
 carnx_temple_demand_bonus_tier_2_value = @[temple_bonus * 2]
 carnx_temple_demand_bonus_tier_3_value = @[temple_bonus * 3]
 carnx_temple_demand_bonus_tier_4_value = @[temple_bonus * 4]
-carnx_temple_demand_bonus_tier_5_value = @[temple_bonus * 5]
 
 carnx_entertainment_demand_bonus_tier_1_value = @[entertainment_bonus * 1]
 carnx_entertainment_demand_bonus_tier_2_value = @[entertainment_bonus * 2]
 carnx_entertainment_demand_bonus_tier_3_value = @[entertainment_bonus * 3]
 carnx_entertainment_demand_bonus_tier_4_value = @[entertainment_bonus * 4]
-carnx_entertainment_demand_bonus_tier_5_value = @[entertainment_bonus * 5]
 
 carnx_labor_demand_bonus_tier_1_value = @[labor_bonus * 1]
 carnx_labor_demand_bonus_tier_2_value = @[labor_bonus * 2]
 carnx_labor_demand_bonus_tier_3_value = @[labor_bonus * 3]
 carnx_labor_demand_bonus_tier_4_value = @[labor_bonus * 4]
-carnx_labor_demand_bonus_tier_5_value = @[labor_bonus * 5]
 
 # Combined levels of the districts mapped to each building
-carnx_combined_levels_per_building_level_value = 5
+carnx_combined_levels_per_building_level_value = 7
 
-carnx_entrepot_relay_combined_level_value = {
+# Matches the level of the main building of a holding with an entrepot or at a slave trade site
+carnx_entrepot_relay_level_value = {
 	value = 0
 	if = {
-		limit = { has_entrepot_district = yes }
-		entrepot_district = {
-			add = combined_building_level
+		limit = {
+			OR = {
+				has_entrepot_district = yes
+				carnx_is_slave_trade_site_trigger = yes
+			}
 		}
+		add = carnx_holding_level_value
 	}
 }
 
-# Matches the level of the main building of a tribal holding, or of a castle or temple citadel of a slave exporter
-carnx_captives_level_value = {
+# Calculates the level of Captives
+carnx_captives_supply_level_value = {
 	value = carnx_tribal_holding_level_value
+	multiply = 2
 	if = {
-		limit = { carnx_is_slave_exporter_trigger = yes }
+		limit = { carnx_is_slavery_tolerant_trigger = yes }
 		add = carnx_castle_holding_level_value
 		add = carnx_temple_citadel_holding_level_value
 	}
@@ -284,29 +282,17 @@ carnx_labor_demand_combined_level_value = {
 	}
 }
 
-# Priorities of the buildings: relay, captives, demand, and then by level
-carnx_entrepot_relay_priority_value = {
-	value = carnx_entrepot_relay_combined_level_value
-	if = {
-		limit = { carnx_entrepot_relay_combined_level_value > 0 }
-		add = 2000
-	}
-}
-
-carnx_captives_priority_value = {
-	value = carnx_captives_level_value
-	if = {
-		limit = { carnx_captives_level_value > 0 }
-		add = 1000
-	}
-}
-
+# Priorities of the demand buildings, by level, 0 where they are not needed
 carnx_household_demand_priority_value = {
 	value = carnx_household_demand_combined_level_value
 }
 
 carnx_military_demand_priority_value = {
-	value = carnx_military_demand_combined_level_value
+	value = 0
+	if = {
+		limit = { carnx_needs_slave_soldiers_trigger = yes }
+		add = carnx_military_demand_combined_level_value
+	}
 }
 
 carnx_market_demand_priority_value = {
@@ -326,7 +312,11 @@ carnx_craft_demand_priority_value = {
 }
 
 carnx_temple_demand_priority_value = {
-	value = carnx_temple_demand_combined_level_value
+	value = 0
+	if = {
+		limit = { carnx_needs_temple_slaves_trigger = yes }
+		add = carnx_temple_demand_combined_level_value
+	}
 }
 
 carnx_entertainment_demand_priority_value = {
@@ -337,21 +327,9 @@ carnx_labor_demand_priority_value = {
 	value = carnx_labor_demand_combined_level_value
 }
 
-# Calculates the highest priority among the missing buildings
-carnx_max_missing_slave_building_priority_value = {
+# Calculates the highest priority among the missing demand buildings
+carnx_max_missing_demand_building_priority_value = {
 	value = 0
-	if = {
-		limit = {
-			NOT = { has_building_or_higher = carnx_entrepot_relay_1 }
-		}
-		min = carnx_entrepot_relay_priority_value
-	}
-	if = {
-		limit = {
-			NOT = { has_building_or_higher = carnx_captives_1 }
-		}
-		min = carnx_captives_priority_value
-	}
 	if = {
 		limit = {
 			NOT = { has_building_or_higher = carnx_household_demand_1 }
@@ -408,17 +386,9 @@ carnx_max_missing_slave_building_priority_value = {
 	}
 }
 
-# Calculates the lowest priority among the built buildings
-carnx_min_built_slave_building_priority_value = {
+# Calculates the lowest priority among the built demand buildings
+carnx_min_built_demand_building_priority_value = {
 	value = 10000
-	if = {
-		limit = { has_building_or_higher = carnx_entrepot_relay_1 }
-		max = carnx_entrepot_relay_priority_value
-	}
-	if = {
-		limit = { has_building_or_higher = carnx_captives_1 }
-		max = carnx_captives_priority_value
-	}
 	if = {
 		limit = { has_building_or_higher = carnx_household_demand_1 }
 		max = carnx_household_demand_priority_value
@@ -457,66 +427,50 @@ carnx_min_built_slave_building_priority_value = {
 	}
 }
 
-# Counts the buildings that the holding needs
-carnx_needed_slave_buildings_value = {
+# Counts the demand buildings that the holding needs
+carnx_needed_demand_buildings_value = {
 	value = 0
 	if = {
-		limit = { carnx_entrepot_relay_combined_level_value > 0 }
+		limit = { carnx_household_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_captives_level_value > 0 }
+		limit = { carnx_military_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_household_demand_combined_level_value > 0 }
+		limit = { carnx_market_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_military_demand_combined_level_value > 0 }
+		limit = { carnx_field_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_market_demand_combined_level_value > 0 }
+		limit = { carnx_mine_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_field_demand_combined_level_value > 0 }
+		limit = { carnx_craft_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_mine_demand_combined_level_value > 0 }
+		limit = { carnx_temple_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_craft_demand_combined_level_value > 0 }
+		limit = { carnx_entertainment_demand_priority_value > 0 }
 		add = 1
 	}
 	if = {
-		limit = { carnx_temple_demand_combined_level_value > 0 }
-		add = 1
-	}
-	if = {
-		limit = { carnx_entertainment_demand_combined_level_value > 0 }
-		add = 1
-	}
-	if = {
-		limit = { carnx_labor_demand_combined_level_value > 0 }
+		limit = { carnx_labor_demand_priority_value > 0 }
 		add = 1
 	}
 }
 
-# Counts the buildings that the slave district has
-carnx_built_slave_buildings_value = {
+# Counts the demand buildings that the slave district has
+carnx_built_demand_buildings_value = {
 	value = 0
-	if = {
-		limit = { has_building_or_higher = carnx_entrepot_relay_1 }
-		add = 1
-	}
-	if = {
-		limit = { has_building_or_higher = carnx_captives_1 }
-		add = 1
-	}
 	if = {
 		limit = { has_building_or_higher = carnx_household_demand_1 }
 		add = 1
@@ -588,44 +542,50 @@ carnx_slave_district_level_value = {
 	}
 }
 
-# Calculates the building slots at the current level
-carnx_slave_district_slots_value = {
+# Calculates the demand slots at the current level
+carnx_slave_district_demand_slots_value = {
 	value = 0
 	if = {
 		limit = { carnx_slave_district_level_value = 1 }
-		add = carnx_slave_district_slots_tier_1_value
+		add = carnx_slave_district_demand_slots_tier_1_value
 	}
 	else_if = {
 		limit = { carnx_slave_district_level_value = 2 }
-		add = carnx_slave_district_slots_tier_2_value
+		add = carnx_slave_district_demand_slots_tier_2_value
 	}
 	else_if = {
 		limit = { carnx_slave_district_level_value = 3 }
-		add = carnx_slave_district_slots_tier_3_value
+		add = carnx_slave_district_demand_slots_tier_3_value
 	}
 	else_if = {
 		limit = { carnx_slave_district_level_value = 4 }
-		add = carnx_slave_district_slots_tier_4_value
+		add = carnx_slave_district_demand_slots_tier_4_value
 	}
 }
 
-# Calculates the lowest level with enough slots for all needed buildings
+# Calculates the lowest level with enough demand slots for all needed demand buildings, at least 1 for the relay or Captives
 carnx_slave_district_needed_level_value = {
 	value = 0
 	if = {
-		limit = { carnx_needed_slave_buildings_value > carnx_slave_district_slots_tier_3_value }
+		limit = { carnx_needed_demand_buildings_value > carnx_slave_district_demand_slots_tier_3_value }
 		add = 4
 	}
 	else_if = {
-		limit = { carnx_needed_slave_buildings_value > carnx_slave_district_slots_tier_2_value }
+		limit = { carnx_needed_demand_buildings_value > carnx_slave_district_demand_slots_tier_2_value }
 		add = 3
 	}
 	else_if = {
-		limit = { carnx_needed_slave_buildings_value > carnx_slave_district_slots_tier_1_value }
+		limit = { carnx_needed_demand_buildings_value > carnx_slave_district_demand_slots_tier_1_value }
 		add = 2
 	}
 	else_if = {
-		limit = { carnx_needed_slave_buildings_value > 0 }
+		limit = {
+			OR = {
+				carnx_needed_demand_buildings_value > 0
+				carnx_needs_entrepot_relay_trigger = yes
+				carnx_needs_captives_supply_trigger = yes
+			}
+		}
 		add = 1
 	}
 }
@@ -642,17 +602,34 @@ carnx_slave_district_max_level_value = {
 
 # Calculates the points for the level of the slave district
 carnx_slave_district_points_value = {
-	value = -3
+	value = 0
 	# Culture
 	if = {
-		limit = {
-			culture = { has_cultural_parameter = carnx_slavery_tolerant }
-		}
-		add = 2
+		limit = { carnx_is_slavery_tolerant_trigger = no }
+		subtract = 2
 	}
 	if = {
 		limit = { carnx_is_slave_exporter_trigger = yes }
 		add = 1
+	}
+	# Era
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_early_medieval }
+		}
+		subtract = 1
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_high_medieval }
+		}
+		subtract = 1
+	}
+	if = {
+		limit = {
+			culture = { has_cultural_era_or_later = culture_era_late_medieval }
+		}
+		subtract = 1
 	}
 	# Faith
 	if = {
@@ -693,6 +670,11 @@ carnx_slave_district_points_value = {
 			county = { prosperity_level >= 10 }
 		}
 		add = 1
+	}
+	# Slave trade site
+	if = {
+		limit = { carnx_is_slave_trade_site_trigger = yes }
+		min = 1
 	}
 }
 
@@ -764,6 +746,15 @@ carnx_siege_captives_value = {
 	max = 10
 }
 
+# Calculates the level of the main building of the holding
+carnx_holding_level_value = {
+	value = carnx_tribal_holding_level_value
+	add = carnx_castle_holding_level_value
+	add = carnx_city_holding_level_value
+	add = carnx_temple_holding_level_value
+	add = carnx_temple_citadel_holding_level_value
+}
+
 # Calculates the level of the main building of a tribal holding
 carnx_tribal_holding_level_value = {
 	value = 0
@@ -794,6 +785,48 @@ carnx_castle_holding_level_value = {
 	}
 	else_if = {
 		limit = { has_building_or_higher = castle_01 }
+		add = 1
+	}
+}
+
+# Calculates the level of the main building of a city holding
+carnx_city_holding_level_value = {
+	value = 0
+	if = {
+		limit = { has_building_or_higher = city_04 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_03 }
+		add = 3
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_02 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_01 }
+		add = 1
+	}
+}
+
+# Calculates the level of the main building of a temple holding
+carnx_temple_holding_level_value = {
+	value = 0
+	if = {
+		limit = { has_building_or_higher = temple_04 }
+		add = 4
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_03 }
+		add = 3
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_02 }
+		add = 2
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_01 }
 		add = 1
 	}
 }
