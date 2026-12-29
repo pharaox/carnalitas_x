@@ -605,10 +605,6 @@ Further links between the trade good and slave characters, each self-contained l
 
 Working notes for continuing the work. They are not part of the design.
 
-### Next Steps
-
-- **Docs**: README, CHANGELOG, and `misc/files.md`, including the [overrides](#vanilla-overrides), and the texts in the other languages.
-
 ### Testing
 
 - **Console**: levels II and higher of the main building and all slave buildings can only be built while `carnx_syncing_slave_district` is set on the province, so console tests that change them must set it first. To simulate razing in a province, first downgrade the main building to level I, as other levels leave the district without one, and then fire the on_action:

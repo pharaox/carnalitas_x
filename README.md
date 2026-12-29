@@ -8,6 +8,8 @@ The latest version is compatible with CK3 1.21.x and Carnalitas 1.21.1.1. If you
 
 The latest version of the CSR AGOT compatibility mod is compatible with CK3 1.19.x, Carnalitas 2.16, CSR 0.30.x, and AGOT 0.5.2+. Use it with [Carnalitas AGOT Compatibility](https://www.loverslab.com/files/file/32307-carnalitas-agot-compatibility/). It should be compatible with most (but not all) AGOT submods. Load Carnalitas and mods based on it after AGOT and other AGOT submods.
 
+**New feature: Slaves are now a trade good!** Slaves have their own supply and demand in markets, just like grain, silk, or spices. A new *Slave Economy* district puts slaves to work as soldiers, servants, field workers, miners, and more, depending on the holding's other districts, culture, and faith. Nomads, raids, and sieges bring in fresh captives, and merchants carry slaves along their trade routes to where they are needed. The slave trade also determines where and at what price you can buy and sell slaves.
+
 ## Overview
 
 [Carnalitas](https://www.loverslab.com/files/file/14207-carnalitas-unified-sex-mod-framework-for-ck3/) added a much-needed slavery system to CK3. While this is great in itself and the basics of the original system are solid, there are certain things that could be improved, perhaps due to Carnalitas ambition to be a "unified sex mod framework" rather than a well-balanced mod in its own right.

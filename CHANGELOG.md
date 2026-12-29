@@ -1,5 +1,39 @@
 # Changelog
 
+## Version 0.34.0
+
+### Slaves as a Trade Good
+
+* Added slaves as a new trade good, with their own supply and demand in markets. Slaves are supplied and needed by the buildings of the new *Slave Economy* district, depending on the holding's other districts, culture, and faith. Slaves are also supplied by nomads, raids, and sieges, and are traded by merchants like other trade goods.
+* Added the *Encourage Slavery* and *Discourage Slavery* decisions to add, upgrade, downgrade, or remove the *Slave Economy* district, as well as the *Slave Labor* innovation and the *Slave Traders* tradition for historical cultures that tolerated or traded slaves.
+* Slave prices now depend on the slave surplus or unmet need in local markets, and merchants whose trade routes carry slaves get better prices.
+
+### Decisions
+
+* Slave markets while visiting holdings are now available in holdings with slave trade buildings or modifiers, instead of holdings with trade-related districts, trade-related domicile buildings, or special districts.
+* Tribal holdings now need the same prosperity as other holdings to have a slave market.
+
+### Game Rules
+
+* Added the *Slave Trade Only* setting to the *Slave Market Availability* game rule, to allow slave markets only in holdings that supply or trade slaves, and in kingdom or empire capitals.
+
+### Balance
+
+* The player now gets slightly better prices when selling slaves (the bid price factor for the player is now 0.75 instead of 0.67).
+* Traveling merchants and landless adventurers now have the *Small* trading range, like other traveling characters.
+
+### UI
+
+* Messages for buildings that are added or upgraded by effects are now combined into one message. This also applies to vanilla buildings.
+
+### Localization
+
+* Added French, Russian, Korean, and Chinese translations for the new texts.
+
+### Bug Fixes
+
+* Fixed rare errors in `error.log` with armies in `carnx_is_unavailable_slave_trigger`, and with rulers without a capital province in `carnx_get_template_character_effect`.
+
 ## Version 0.33.0
 
 ### Decisions
