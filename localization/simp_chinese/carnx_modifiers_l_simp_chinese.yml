@@ -12,3 +12,28 @@
  
  carnx_slavery_attitude_employer_modifier:0 "奴隶雇主"
  carnx_slavery_attitude_employer_modifier_desc:0 "此角色认为奴隶更忠诚，乐于雇用他们。\n$EFFECT_LIST_BULLET$ 可将奴隶安置于更多职位并支付更低薪资"
+
+ carnx_slave_district_modifier:0 "$carnx_slave_district$"
+ carnx_slave_district_modifier_desc:0 "该[holding|E]鼓励奴隶的买卖与蓄养。"
+
+ carnx_raid_captives_modifier:0 "劫掠俘虏"
+ carnx_raid_captives_modifier_desc:0 "近期一次[raid|E]中掳获的俘虏在此出售。"
+
+ carnx_siege_captives_modifier:0 "围城俘虏"
+ carnx_siege_captives_modifier_desc:0 "近期一次[siege|E]中掳获的俘虏在此出售。"
+
+ carnx_yurt_slaves_modifier:0 "草原俘虏"
+ carnx_yurt_slaves_modifier_desc:0 "[nomadic|E]领地的俘虏在其[yurt|E]出售。"
+
+ carnx_slave_trade_site_modifier:0 "奴隶集散地"
+ carnx_slave_trade_site_modifier_desc:0 "世世代代以来，来自四面八方的俘虏都在此地出售或转运。"
+
+ league_focused_category_carnx_slaves_modifier:0 "联盟重心：[GetTradeGoodCategory('trade_category_carnx_slaves').GetNameNoTooltip]"
+ league_focused_category_carnx_slaves_modifier_desc:0 "该[trade_league|E]将[GetTradeGoodCategory('trade_category_carnx_slaves').GetName]设置为[league_focus|E]。"
+
+ gdp_tgf_outside_partners_carnx_slaves_modifier:0 "$gdp_tgf_outside_partners_modifier$"
+ gdp_tgf_outside_partners_carnx_slaves_modifier_desc:0 "$gdp_tgf_outside_partners_modifier_desc$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier:0 "$gdp_tgf_kept_in_family_modifier$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier_desc:0 "$gdp_tgf_kept_in_family_modifier_desc$"
+ gdp_tgf_old_habits_carnx_slaves_modifier:0 "$gdp_tgf_old_habits_modifier$"
+ gdp_tgf_old_habits_carnx_slaves_modifier_desc:0 "$gdp_tgf_old_habits_modifier_desc$"

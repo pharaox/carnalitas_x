@@ -12,3 +12,28 @@
 
  carnx_slavery_attitude_employer_modifier: "노예 고용주"
  carnx_slavery_attitude_employer_modifier_desc: "해당 인물은 노예들이 더 충성스럽다고 여겨 그들을 고용하는 것을 좋아합니다.\n$EFFECT_LIST_BULLET$ 노예들을 추가적인 직위에 고용할 수 있고 더 낮은 급여로 고용할 수 있음"
+
+ carnx_slave_district_modifier: "$carnx_slave_district$"
+ carnx_slave_district_modifier_desc: "이 [holding|E]에서는 노예의 거래와 소유가 장려됩니다."
+
+ carnx_raid_captives_modifier: "약탈 포로"
+ carnx_raid_captives_modifier_desc: "최근 [raid|E]에서 잡혀 온 포로들이 이곳에서 팔립니다."
+
+ carnx_siege_captives_modifier: "공성 포로"
+ carnx_siege_captives_modifier_desc: "최근 [siege|E]에서 잡혀 온 포로들이 이곳에서 팔립니다."
+
+ carnx_yurt_slaves_modifier: "초원 포로"
+ carnx_yurt_slaves_modifier_desc: "[nomadic|E] 봉역이 잡아 온 포로들이 그 [yurt|E]에서 팔립니다."
+
+ carnx_slave_trade_site_modifier: "노예 무역지"
+ carnx_slave_trade_site_modifier_desc: "여러 세대에 걸쳐 사방에서 끌려온 포로들이 이곳에서 팔리거나 다른 곳으로 보내졌습니다."
+
+ league_focused_category_carnx_slaves_modifier: "연맹 주력: [GetTradeGoodCategory('trade_category_carnx_slaves').GetNameNoTooltip]"
+ league_focused_category_carnx_slaves_modifier_desc: "이 [trade_league|E]은 [GetTradeGoodCategory('trade_category_carnx_slaves').GetName](을)를 [league_focus|E]으로 지정했습니다."
+
+ gdp_tgf_outside_partners_carnx_slaves_modifier: "$gdp_tgf_outside_partners_modifier$"
+ gdp_tgf_outside_partners_carnx_slaves_modifier_desc: "$gdp_tgf_outside_partners_modifier_desc$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier: "$gdp_tgf_kept_in_family_modifier$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier_desc: "$gdp_tgf_kept_in_family_modifier_desc$"
+ gdp_tgf_old_habits_carnx_slaves_modifier: "$gdp_tgf_old_habits_modifier$"
+ gdp_tgf_old_habits_carnx_slaves_modifier_desc: "$gdp_tgf_old_habits_modifier_desc$"

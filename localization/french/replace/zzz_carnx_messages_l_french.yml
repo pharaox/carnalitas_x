@@ -1,0 +1,7 @@
+﻿l_french:
+
+ # Building Messages
+ msg_building_done_1: "Bâtiment achevé : #high [BUILDING_TYPE.GetNameNoTooltip|l]#!"
+ msg_building_done: "#high Bâtiments#! achevés"
+ msg_building_done_desc_1: "Le [building|El] [BUILDING_TYPE.GetName|l] a été construit à [PROVINCE.GetBaronyNameExplicitly]"
+ msg_building_done_desc: "Le [building|El] [BUILDING_TYPE.GetName|l] à [PROVINCE.GetBaronyNameExplicitly] et [Subtract_int32( PlayerMessageItem.GetConsolidationCount, '(int32)1' )|V] [Select_CString( GreaterThan_int32( PlayerMessageItem.GetConsolidationCount, '(int32)2' ), 'autres', 'autre' )] ont été construits"

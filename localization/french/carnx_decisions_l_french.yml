@@ -10,3 +10,15 @@
  carnx_buy_foreign_slaves_decision_tooltip:0 "Des marchands d'esclaves de terres étrangères arriveront avec des esclaves à vendre."
  carnx_buy_foreign_slaves_decision.tt:0 "$carnx_buy_foreign_slaves_decision_tooltip$"
  carnx_buy_foreign_slaves_decision_confirm:0 "Acheter des esclaves étrangers"
+
+ carnx_encourage_slavery_decision:0 "Encourager l'esclavage"
+ carnx_encourage_slavery_decision_desc:0 "Des esclaves pourraient accomplir une grande partie du travail dans mes [holdings|El]. Grâce à des incitations financières et à des lois favorables, je peux encourager le commerce et la possession d'esclaves dans l'une d'entre elles."
+ carnx_encourage_slavery_decision_tooltip:0 "Ajoute une $carnx_slave_district|l$ à une [holding|El] de votre [domain|El], ou l'améliore. Ses [buildings|El] ont besoin d'[GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon|l] ou en fournissent, selon les autres [districts|El] de la [holding|El]."
+ carnx_encourage_slavery_decision_confirm:0 "Encourager l'esclavage"
+ carnx_encourage_slavery_decision_select_barony_tt:0 "Vous devez sélectionner une [holding|El] de votre [domain|El] où vous pouvez ajouter ou améliorer une $carnx_slave_district|l$"
+
+ carnx_discourage_slavery_decision:0 "Décourager l'esclavage"
+ carnx_discourage_slavery_decision_desc:0 "L'esclavage engendre le mécontentement et les troubles. Grâce à des impôts plus lourds et à des lois plus strictes, je peux décourager le commerce et la possession d'esclaves dans l'une de mes [holdings|El]."
+ carnx_discourage_slavery_decision_tooltip:0 "Rétrograde l'$carnx_slave_district|l$ d'une [holding|El] de votre [domain|El], ou la supprime si elle ne peut pas être rétrogradée."
+ carnx_discourage_slavery_decision_confirm:0 "Décourager l'esclavage"
+ carnx_discourage_slavery_decision_select_barony_tt:0 "Vous devez sélectionner une [holding|El] de votre [domain|El] où vous pouvez rétrograder ou supprimer une $carnx_slave_district|l$"

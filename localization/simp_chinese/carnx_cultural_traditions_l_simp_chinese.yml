@@ -1,3 +1,12 @@
 ﻿l_simp_chinese:
  carnx_tradition_placeholder_name:0 "占位符传统"
  carnx_tradition_placeholder_desc:0 "这是一个占位符传统，以避免 error.log 中出现错误。"
+
+ carnx_tradition_slave_traders_name:0 "奴隶贩子"
+ carnx_tradition_slave_traders_desc:0 "该文化世代将俘虏卖往远方。其战士、商人和水手都从中分得一杯羹。"
+ carnx_tradition_slave_traders_rite_tt:0 "[culture_head|E]的[faith|E]不得将$carn_doctrine_other_slavery_name$视为[criminal|E]"
+ culture_parameter_carnx_slave_exporter:0 "[tribal|E][holdings|E]和[yurts|E]每级供应的[GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon]翻倍，[castle|E]和[temple_citadel|E][holdings|E]也会供应"
+ culture_parameter_carnx_slavery_tolerant:0 "[slavery|E]受到容忍，[holdings|E]更可能在开局时拥有$carnx_slave_district$"
+
+ carnx_innovation_slave_labor:0 "奴隶劳动"
+ carnx_innovation_slave_labor_desc:0 "在我们的土地上，奴隶与自由人一同在田间、作坊和家中劳作。向来如此，很少有人想过要质疑。"

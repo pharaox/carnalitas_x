@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+
+ # Building Messages
+ msg_building_done_1: "#high [BUILDING_TYPE.GetNameNoTooltip]#!修建完成"
+ msg_building_done: "#high 建筑#!修建完成"
+ msg_building_done_desc_1: "[PROVINCE.GetBaronyNameExplicitly]的[BUILDING_TYPE.GetName][building|E]修建完成"
+ msg_building_done_desc: "[PROVINCE.GetBaronyNameExplicitly]的[BUILDING_TYPE.GetName][building|E]和其他[Subtract_int32( PlayerMessageItem.GetConsolidationCount, '(int32)1' )|V]座建筑修建完成"

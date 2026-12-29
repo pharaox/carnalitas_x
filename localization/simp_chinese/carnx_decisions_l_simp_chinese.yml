@@ -10,3 +10,15 @@
  carnx_buy_foreign_slaves_decision_tooltip:0 "来自异国的奴隶贩子将带着一批奴隶前来出售。"
  carnx_buy_foreign_slaves_decision.tt:0 "$carnx_buy_foreign_slaves_decision_tooltip$"
  carnx_buy_foreign_slaves_decision_confirm:0 "购买外国奴隶"
+
+ carnx_encourage_slavery_decision:0 "鼓励奴隶制"
+ carnx_encourage_slavery_decision_desc:0 "奴隶可以承担我[holdings|E]中的大部分劳作。借助财政激励和有利的法律，我可以在其中一处鼓励奴隶的买卖与蓄养。"
+ carnx_encourage_slavery_decision_tooltip:0 "为你[domain|E]内的一处[holding|E]添加$carnx_slave_district$，或将其升级。其[buildings|E]会根据该[holding|E]的其他[districts|E]需要或供应[GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon]。"
+ carnx_encourage_slavery_decision_confirm:0 "鼓励奴隶制"
+ carnx_encourage_slavery_decision_select_barony_tt:0 "你必须选择你[domain|E]内一处可以添加或升级$carnx_slave_district$的[holding|E]"
+
+ carnx_discourage_slavery_decision:0 "抑制奴隶制"
+ carnx_discourage_slavery_decision_desc:0 "奴隶制滋生不满与动荡。借助更高的税收和更严格的法律，我可以在我的一处[holdings|E]中抑制奴隶的买卖与蓄养。"
+ carnx_discourage_slavery_decision_tooltip:0 "降级你[domain|E]内一处[holding|E]的$carnx_slave_district$，若无法降级则将其移除。"
+ carnx_discourage_slavery_decision_confirm:0 "抑制奴隶制"
+ carnx_discourage_slavery_decision_select_barony_tt:0 "你必须选择你[domain|E]内一处可以降级或移除$carnx_slave_district$的[holding|E]"

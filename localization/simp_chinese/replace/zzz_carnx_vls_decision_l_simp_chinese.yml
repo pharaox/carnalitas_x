@@ -8,4 +8,4 @@
  visit_local_settlement_effect_buy_slaves: "\n$EFFECT_LIST_BULLET$从[THIS.Char.GetCurrentLocation.GetBaronyNameExplicitlyNoTooltip]的奴隶市场购买[slaves|E]"
  visit_local_settlement_effect_sell_slaves: "\n$EFFECT_LIST_BULLET$向奴隶贩子出售[slaves|E]"
  
- carnx_no_slave_market: "此领地没有奴隶市场"
+ carnx_no_slave_market: "此领地没有奴隶市场。若持有者的信仰不视奴隶制为非法，则奴隶市场位于大型或繁荣的领地、王国和帝国首都，以及供应或交易奴隶的地方。"
