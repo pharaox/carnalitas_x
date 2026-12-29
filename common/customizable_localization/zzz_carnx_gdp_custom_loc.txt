@@ -500,7 +500,7 @@ GetTradeGoodUnit = {
 	# CSR: Add slaves
 	text = {
 		trigger = { this = trade_good_type:trade_good_carnx_slaves }
-		localization_key = carnx_trade_good_unit_group
+		localization_key = carnx_trade_good_unit_head
 	}
 }
 

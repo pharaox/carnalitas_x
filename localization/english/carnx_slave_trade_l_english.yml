@@ -8,9 +8,9 @@
  trade_category_carnx_slaves_name: "slaves"
 
  # Trade Good Names
- carnx_trade_good_unit_group: "group"
- carnx_trade_good_unit_group_plural: "groups"
- carnx_trade_good_unit_group_collective: "$carnx_trade_good_unit_group_plural$"
+ carnx_trade_good_unit_head: "$trade_good_unit_head$"
+ carnx_trade_good_unit_head_plural: "$trade_good_unit_head_plural$"
+ carnx_trade_good_unit_head_collective: "groups"
  carnx_tgf_good_slaves: "skilled slaves"
  carnx_tgf_good_slaves_made: "brought from distant lands"
  carnx_tgf_good_slaves_sold: "sold to buyers from near and far"
@@ -64,9 +64,9 @@
  carnx_entrepot_relay_3: "$carnx_entrepot_relay$ III"
  carnx_entrepot_relay_4: "$carnx_entrepot_relay$ IV"
 
- carnx_captives_supply: "Captives"
+ carnx_captives_supply: "Captives and Debtors"
  building_type_carnx_captives_supply_1: "$carnx_captives_supply$"
- building_type_carnx_captives_supply_1_desc: "Warriors return from raids and wars with captives, and sell those that nobody ransoms."
+ building_type_carnx_captives_supply_1_desc: "Warriors sell the captives that nobody ransoms, and creditors the debtors who cannot pay. Some are kept to work, but most go to passing traders."
  carnx_captives_supply_1: "$carnx_captives_supply$"
  carnx_captives_supply_2: "$carnx_captives_supply$ II"
  carnx_captives_supply_3: "$carnx_captives_supply$ III"

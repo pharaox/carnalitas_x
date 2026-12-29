@@ -134,6 +134,9 @@ carnx_is_slave_exporter_historical_trigger = {
 				this = culture:czech
 				this = culture:slovien
 				this = culture:russian
+				this = culture:ilmenian
+				this = culture:severian
+				this = culture:volhynian
 			}
 		}
 		# Volga and the steppe
@@ -163,6 +166,24 @@ carnx_is_slave_exporter_historical_trigger = {
 		this = culture:malay
 		this = culture:javanese
 		this = culture:bisayan
+		# RICE cultures
+		AND = {
+			has_global_variable = is_RICE_loaded_global_variable
+			OR = {
+				# Trans-Saharan trade
+				this = culture:toubou
+				this = culture:tuareg
+				# Slavic lands in 867
+				AND = {
+					current_date < 1066.1.1
+					this = culture:krivich
+				}
+				# Nile, Red Sea, and Indian Ocean
+				this = culture:harla
+				# Malay Archipelago and the Philippines
+				this = culture:danao
+			}
+		}
 	}
 }
 

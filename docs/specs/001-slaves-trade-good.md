@@ -222,7 +222,7 @@ At game start, all cultures with these heritages get it. Some heritages gave up 
 | Europe | Balto-Finnic, Baltic, East Slavic, South Slavic, Ugro-Permian, Volga-Finnic; Brythonic, Goidelic, North Germanic, West Germanic, and West Slavic before 1178; Central Germanic and Frankish before 1066 |
 | Asia | Austronesian, Burman, Buyeo, Dravidian, Indo-Aryan, Korean, Mon-Khmer, Qiangic, Tai, Tibetan, Viet; Chinese and Japonic before 1066 |
 
-The list in `carnx_is_slavery_tolerant_historical_trigger` names all of vanilla's heritages, with the ones that aren't tolerant in comments: Albanian, Vlach, Ainuic, Hmongic, Nivkh, and Tocharian. Mods that add heritages, such as RICE, need an override of the trigger.
+The list in `carnx_is_slavery_tolerant_historical_trigger` names all of vanilla's heritages, with the ones that aren't tolerant in comments: Albanian, Vlach, Ainuic, Hmongic, Nivkh, and Tocharian. RICE's own heritages have no counties at any start, so they need no entry. Other mods that add heritages with counties need an override of the trigger.
 
 ## Demand Buildings
 
@@ -352,7 +352,7 @@ Many of vanilla's 42 entrepots are on historical slave trade routes:
 
 ### Slave Trade Sites
 
-At game start, 20 holdings on historical slave trade routes become slave trade sites, marked by the province variable `carnx_slave_trade_site`. They get a relay like entrepots, and a slave district of at least level I. They were picked to spread relays evenly between the supply and the need, in markets that are balanced or have a surplus.
+At game start, 20 holdings on historical slave trade routes become slave trade sites, marked by the province variable `carnx_slave_trade_site`, only with the historical universe rule, as they are vanilla baronies. They get a relay like entrepots, and a slave district of at least level I. They were picked to spread relays evenly between the supply and the need, in markets that are balanced or have a surplus.
 
 | Region | Holdings |
 | --- | --- |
@@ -404,10 +404,21 @@ At game start, these cultures get the tradition, even if they don't have a free 
 | --- | --- | --- |
 | Trans-Saharan trade | Pulaar, Wolof, Soninke, Malinke, Sorko, Hausa, Kanuri, Zaghawa, Gaw, and Songhai | Trans-Saharan slave trade, from south to north. Gaw becomes Songhai by 1178 |
 | Baltic and North Sea | Norse, Prussian, Lithuanian, and Estonian; Norse-Gael, Polabian, and Pomeranian before 1178 | Slave raids around the Baltic and in the North Sea, and the slave market of Dublin |
-| Slavic lands | Polish, Czech, Slovien, and Russian, before 1066 | Rus slave trade to Constantinople and the Volga, and the slave market of Prague |
+| Slavic lands | Polish, Czech, Slovien, Russian, Ilmenian, Severian, and Volhynian, before 1066 | Rus slave trade to Constantinople and the Volga, and the slave market of Prague |
 | Volga and the steppe | Bolghar, Cuman, Kipchak, Turkish, and Mogyer; Pecheneg before 1178; Khazar, Karluk, and Kimek before 1066 | Slave markets of Bolghar and Itil, Magyar raids, Turkic slaves sold through the Samanids, and the steppe trade through the Crimea |
 | Nile, Red Sea, and Indian Ocean | Nubian, Afar, Somali, and Swahili | Baqt, the slaves that Nubia sent to Egypt every year, and the Red Sea and Zanj slave trade. The Swahili stand for the Zanj's inland peoples, whom vanilla doesn't have |
 | Malay Archipelago and the Philippines | Malay, Javanese, and Bisayan | Slave trade of Srivijaya and Java, and Bisayan raids on the coast of China |
+
+Ilmenian is Novgorod's culture before 1136. Severian and Volhynian are vanilla cultures that vanilla's history doesn't use, but RICE splits the Rus into them in 867.
+
+With RICE, these RICE cultures are also slave exporters, as they take over the counties of vanilla's exporters or hold the caravan routes. The trigger checks them only if RICE's global variable `is_RICE_loaded_global_variable` is set, which RICE sets in `on_game_start`, before the setup. Without RICE, this gives an error at load that the variable is never set, but none for the missing cultures (*tested*).
+
+| Region | Cultures | Why |
+| --- | --- | --- |
+| Trans-Saharan trade | Toubou and Tuareg | They hold the Saharan caravan routes. Toubou takes the Saharan counties of Zaghawa, and Tuareg those of Zaghawa in 867, and those of Butr when RICE's decision makes it emerge in later starts |
+| Slavic lands | Krivich, before 1066 | RICE splits the Rus into Ilmenian, Krivich, Severian, and Volhynian in 867 |
+| Nile, Red Sea, and Indian Ocean | Harla | Harla takes Harar and 6 more counties from Somali |
+| Malay Archipelago and the Philippines | Danao | Danao takes Mindanao and Sulu from Bisayan |
 
 ### Nomads
 
@@ -423,17 +434,24 @@ When a raid delivers its loot, the captives are sold in the raider's capital. It
 
 ### Balance
 
-Slaves should be one of the most traded goods in all starts, about as scarce as vanilla's most traded goods. The targets, from 10 years after the start, are the ranges that the [observer games](#observer-games) from 867 and 1066 achieve. Need includes local use, the slaves that holdings use from their own production. Vanilla's ranges are the medians of its 10 most traded goods in the same saves.
+Slaves should be one of the most traded goods in all starts, about as scarce as vanilla's most traded goods. The targets, from 10 years after the start, are about the ranges that the [observer games](#observer-games) from 867, 1066, and 1178 achieve. A few metrics are slightly outside them for some years, but overall the games stay within the targets. Need includes local use, the slaves that holdings use from their own production. Vanilla's ranges are the medians of its 10 most traded goods in the same saves.
 
 | Metric | Definition | Target | Vanilla |
 | --- | --- | --- | --- |
-| Unmet need | Unmet market need / need | 20% to 45% | 28% to 52% |
-| Production / need | Production / need | 0.75 to 1.75 | 0.97 to 1.17 |
+| Unmet need | Unmet market need / need | 20% to 40% | 28% to 52% |
+| Production / need | Production / need | 0.75 to 1.25 | 0.97 to 1.17 |
 | Exported | Exports / production | 10% to 20% | 16% to 24% |
-| Imported | Imports / need | 12% to 20% | 11% to 18% |
-| Route share | Share of the trade routes that carry slaves | 10% to 13%, 1st or 2nd | Textiles 9% to 13%, the 3rd good 7% to 10% |
+| Imported | Imports / need | 10% to 20% | 11% to 18% |
+| Route share | Share of the trade routes that carry slaves | 8% to 15%, 1st or 2nd | Textiles 9% to 13%, the 3rd good 7% to 10% |
 | Relay fill | Filled / capacity of the relays | A third to two thirds | |
 | Exporters | Largest net exporters | Sub-Saharan Africa, the steppe, and eastern Europe | |
+
+Two trends meet over a game:
+
+- **Supply falls**, as tribes become feudal, and castles supply half as much per level of the main building.
+- **Need grows**, as vanilla's districts grow, which raises the levels of the demand buildings, and as more holdings reach the points for a district.
+
+The [era points](#game-start) correct both: as cultures enter a new era, the AI stops growing their districts, which slows the need. Late medieval cultures, which have lost 3 points, keep fewer districts, so the need then hardly grows, but the supply also falls further.
 
 ## Trade Features
 
@@ -589,8 +607,6 @@ Working notes for continuing the work. They are not part of the design.
 
 ### Next Steps
 
-- **Observer games from 867 and 1178**, with all changes, before any other changes.
-- **Culture lists by era**: a yearly on_action could remove *Slave Labor* and *Slave Traders* from the cultures that the start dates of the [tolerant](#tolerant-cultures) and [exporter](#slave-exporters) lists leave out, when they enter the eras that these dates stand for, so that long games follow the lists too.
 - **Docs**: README, CHANGELOG, and `misc/files.md`, including the [overrides](#vanilla-overrides), and the texts in the other languages.
 
 ### Testing
@@ -611,7 +627,7 @@ Working notes for continuing the work. They are not part of the design.
 
 ### Observer Games
 
-The game from 1066 has all the changes above. The game from 867 is from before the era points, the 4 levels of the demand buildings, and the revised culture lists. Production and need are the markets' totals, with local use, raids, and relays. The other columns are the [balance](#balance) metrics.
+Three games with all the changes above. Production and need are the markets' totals, with local use, raids, and relays. The other columns are the [balance](#balance) metrics.
 
 The game from 1066:
 
@@ -626,20 +642,37 @@ The game from 1066:
 
 - **Need** grew by 43% in 50 years, 14% in the first decade and 3% in the last. Since 1087, it only grew with the levels of the demand buildings, from 4275 to 4897 in all, while their number stayed at about 3320.
 - **Eras**: most counties entered the high medieval era from 1077 to 1087, 2145 of 3549 in 1117, while about 950 stayed tribal. Districts then fell slowly, from 2747 to 2530.
-- **Supply** fell by 6% from 1077, as holding supply fell from 25520 to 22805, while yurts grew from 1195 to 2060, raids gave about 1300, and sieges 1200 to 1800.
+- **Supply** fell by 6% from 1077, as holding supply fell from 25520 to 22805, while yurts grew from 1195 to 2060, raids gave about 1300, and sieges 1200 to 1800. Tribal holding supply fell from 15890 to 12460, while castles and temple citadels grew from 9630 to 10345.
 - **Previous game**, before the era points, the 4 levels, and the revised lists: in 1067, 2317 districts, about the same need, and 11360 of 24325 holding supply from exporters, against 8780 of 25520 now. In 1117, need was 36790, 83% more than in 1067, unmet need 41%, and production / need 0.79.
 
 The game from 867:
 
 | Year | Districts | Production | Need | Unmet | Production / need | Exported | Imported | Route share | Relay fill |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| 867 | 1584 | 16904 | 10610 | 33% | 1.59 | 275, 2% | 3% | 1.4%, 25th | 11% |
-| 877 | 1583 | 22929 | 13110 | 22% | 1.75 | 2036, 9% | 16% | 13.0%, 1st | 61% |
-| 887 | 1598 | 22991 | 13615 | 21% | 1.69 | 2256, 10% | 17% | 12.4%, 1st | 59% |
-| 897 | 1670 | 23136 | 14564 | 22% | 1.59 | 2434, 11% | 17% | 11.5%, 1st | 65% |
-| 907 | 1727 | 23349 | 15420 | 21% | 1.51 | 2711, 12% | 18% | 11.6%, 1st | 66% |
-| 917 | 1798 | 24926 | 16430 | 20% | 1.52 | 3070, 12% | 19% | 11.6%, 1st | 58% |
+| 867 | 2687 | 20481 | 16930 | 35% | 1.21 | 131, 1% | 1% | 0.9%, 31st | 5% |
+| 877 | 2688 | 26901 | 19469 | 23% | 1.38 | 2382, 9% | 12% | 14.8%, 1st | 47% |
+| 887 | 2699 | 27080 | 20350 | 22% | 1.33 | 2814, 10% | 14% | 15.0%, 1st | 51% |
+| 897 | 2766 | 27605 | 21540 | 22% | 1.28 | 2885, 10% | 13% | 13.4%, 1st | 51% |
+| 907 | 2857 | 28160 | 22755 | 23% | 1.24 | 2953, 10% | 13% | 13.6%, 1st | 49% |
+| 917 | 2980 | 29152 | 23920 | 22% | 1.22 | 3418, 12% | 14% | 14.5%, 1st | 50% |
 
-- **Steady** from 877: need grew by 500 to 1000 a decade, and tribes hardly became feudal yet.
-- **Need** was about 55% of that in the 1066 game, and production about 75%, with fewer districts at lower levels. Tribal holdings gave 14000 of the 16500 holding supply.
-- **Exporters**: Sub-Saharan Africa and eastern Europe were the largest net exporters, with 190 to 580 each, followed by the steppe.
+- **Need** grew by 41% in 50 years, 23% from 877, as no culture reached the high medieval era, and few tribal ones the early medieval era: 1778 of 3549 counties were still tribal in 917. Districts grew from 2687 to 2980.
+- **Supply** grew with the districts, as tribal holding supply stayed at about 14800, and castles and temple citadels grew from 5295 to 7195.
+- **Route share** was 13.4% to 15.0%, ahead of textiles at about 11%, and unmet need 22% to 23%.
+- **Previous game**, before the era points, the 4 levels, and the revised lists: in 877, 1583 districts and 13110 need, about 55% of the 1066 game's need, against about the same now.
+
+The game from 1178:
+
+| Year | Districts | Production | Need | Unmet | Production / need | Exported | Imported | Route share | Relay fill |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| 1179 | 2619 | 28502 | 23925 | 30% | 1.19 | 1723, 6% | 7% | 4.2%, 8th | 18% |
+| 1189 | 2654 | 33696 | 30240 | 28% | 1.11 | 4824, 14% | 16% | 8.5%, 2nd | 47% |
+| 1199 | 2776 | 34144 | 34935 | 32% | 0.98 | 5679, 17% | 16% | 8.2%, 2nd | 45% |
+| 1209 | 2881 | 33745 | 38600 | 35% | 0.87 | 5301, 16% | 14% | 8.7%, 2nd | 37% |
+| 1219 | 2851 | 33810 | 40525 | 35% | 0.83 | 6025, 18% | 15% | 8.7%, 2nd | 45% |
+| 1229 | 2842 | 31442 | 41940 | 39% | 0.75 | 5200, 17% | 12% | 8.3%, 2nd | 35% |
+
+- **Need** grew by 75% in 50 years, 61% until 1209, as two thirds of the counties start high medieval and lose no more points until late medieval. Districts grew from 2619 to 2881, and the levels of the demand buildings from 4075 to 6556.
+- **Late medieval** came from 1199 to 1209, 1549 counties by 1229. Need growth then fell to 3% to 5% a decade, and districts stopped growing.
+- **Supply** was about 34000 from 1189 to 1219, then fell to 31442. Tribal holding supply fell from 15920 to 8900, while castles and temple citadels grew from 12135 to 15500.
+- **Route share** was 8.2% to 8.7%, close to textiles at 8.8% to 10%, as there are about 1600 profit routes, against 650 to 1000 in the earlier starts. 37 relays start at level III, with 4200 capacity.

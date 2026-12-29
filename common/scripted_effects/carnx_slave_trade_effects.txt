@@ -507,32 +507,35 @@ carnx_set_up_slave_trade_effect = {
 
 # Marks the slave trade sites, which have relays to bring slaves from Sub-Saharan Africa and the Steppe to Europe and MENA
 carnx_add_slave_trade_sites_effect = {
-	# Sahel and Sahara
-	title:b_takrur.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_kumbi.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_gao.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_wargla.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_zawila.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_libtripoli.title_province = { set_variable = carnx_slave_trade_site }
-	# Nile and Red Sea
-	title:b_alexandria.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_old_dongola.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_jidda.title_province = { set_variable = carnx_slave_trade_site }
-	# Swahili and Somali coasts
-	title:b_mogadishu.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_unguja_ukuu.title_province = { set_variable = carnx_slave_trade_site }
-	# Western Europe
-	title:b_marseille.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_pisa.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_dublin.title_province = { set_variable = carnx_slave_trade_site }
-	# Levant, Black Sea, and Volga
-	title:b_syrtripolis.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_trebizond.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_bolghar.title_province = { set_variable = carnx_slave_trade_site }
-	# Persia and Central Asia
-	title:b_isfahan.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_gurganj.title_province = { set_variable = carnx_slave_trade_site }
-	title:b_kabul.title_province = { set_variable = carnx_slave_trade_site }
+	if = {
+		limit = { has_game_rule = carnx_universe_historical }
+		# Sahel and Sahara
+		title:b_takrur.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_kumbi.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_gao.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_wargla.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_zawila.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_libtripoli.title_province = { set_variable = carnx_slave_trade_site }
+		# Nile and Red Sea
+		title:b_alexandria.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_old_dongola.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_jidda.title_province = { set_variable = carnx_slave_trade_site }
+		# Swahili and Somali coasts
+		title:b_mogadishu.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_unguja_ukuu.title_province = { set_variable = carnx_slave_trade_site }
+		# Western Europe
+		title:b_marseille.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_pisa.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_dublin.title_province = { set_variable = carnx_slave_trade_site }
+		# Levant, Black Sea, and Volga
+		title:b_syrtripolis.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_trebizond.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_bolghar.title_province = { set_variable = carnx_slave_trade_site }
+		# Persia and Central Asia
+		title:b_isfahan.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_gurganj.title_province = { set_variable = carnx_slave_trade_site }
+		title:b_kabul.title_province = { set_variable = carnx_slave_trade_site }
+	}
 }
 
 # Matches the slave supply of yurts to their current locations, levels, and owners
