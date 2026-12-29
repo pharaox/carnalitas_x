@@ -148,7 +148,12 @@ The AI uses a slightly different version of the above due to engine limitations.
 
 Starting with version 0.23.0, this mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers, and since version 0.33.0 also for merchants, to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
 
-Slave markets are available in all non-temple holdings above certain prosperity level or settlement size, configurable via the *Slave Market Availability* game rule. Tribal holdings need only half the prosperity. Slave markets are also available in holdings having trade-related districts (market, port, entrepot, or trade post), special districts, or slave trade buildings or modifiers (see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves)), as well as in kingdom or empire capitals.
+Slave markets are available in non-temple holdings with slave trade buildings or modifiers (see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves)), and in kingdom or empire capitals. Depending on the *Slave Market Availability* game rule, slave markets are also available in other non-temple holdings. It has the following settings:
+
+* *All Non-Temple*: All non-temple holdings.
+* *All Non-Temple, Min 10 Prosperity*: Non-temple holdings with at least 10 prosperity or the size of a Town. This is the default.
+* *All Non-Temple, Min 20 Prosperity*: Non-temple holdings with at least 20 prosperity or the size of a City.
+* *Slave Trade Only*: No other holdings.
 
 In addition to buying and selling slaves, the adventurer or merchant may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). Their partner may also object to trading slaves if they are compassionate or pious enough.
 

@@ -11,9 +11,11 @@
  setting_carnx_slave_market_holdings_all: "#high All Non-Temple#!"
  setting_carnx_slave_market_holdings_all_desc: "Slave markets are available in all non-temple holdings."
  setting_carnx_slave_market_holdings_all_10: "All Non-Temple, Min 10 Prosperity"
- setting_carnx_slave_market_holdings_all_10_desc: "Slave markets are available in non-temple holdings with at least 10 prosperity, the size of a Town, or certain districts."
+ setting_carnx_slave_market_holdings_all_10_desc: "Slave markets are available in non-temple holdings with at least 10 prosperity or the size of a Town, holdings that supply or trade slaves, and kingdom and empire capitals."
  setting_carnx_slave_market_holdings_all_20: "#high All Non-Temple, Min 20 Prosperity#!"
- setting_carnx_slave_market_holdings_all_20_desc: "Slave markets are available in non-temple holdings with at least 20 prosperity, the size of a City, or certain districts."
+ setting_carnx_slave_market_holdings_all_20_desc: "Slave markets are available in non-temple holdings with at least 20 prosperity or the size of a City, holdings that supply or trade slaves, and kingdom and empire capitals."
+ setting_carnx_slave_market_holdings_slave_trade: "#high Slave Trade Only#!"
+ setting_carnx_slave_market_holdings_slave_trade_desc: "Slave markets are available only in non-temple holdings that supply or trade slaves, and in kingdom and empire capitals."
 
  rule_carnx_market_event_frequency_player: "#X CSR:#! Buy Foreign Slaves Event Frequency for Players"
  setting_carnx_market_event_frequency_player_never: "Never"

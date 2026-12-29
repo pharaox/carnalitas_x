@@ -10,11 +10,6 @@
 	else = {
 		value = 0
 	}
-	# Tribal holdings have much lower prosperity than others
-	if = {
-		limit = { vls_has_tribal_like_holding_trigger = yes }
-		divide = 2
-	}
 }
 
 carnx_slave_markets_min_province_size_level_value = {

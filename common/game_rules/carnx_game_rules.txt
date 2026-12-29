@@ -32,6 +32,10 @@ carnx_slave_market_holdings = {
 	carnx_slave_market_holdings_all_20 = {
 		flag = GG_can_change_rule
 	}
+
+	carnx_slave_market_holdings_slave_trade = {
+		flag = GG_can_change_rule
+	}
 }
 
 carnx_market_event_frequency_player = {
