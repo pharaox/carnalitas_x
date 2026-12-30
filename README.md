@@ -104,9 +104,15 @@ As in Carnalitas, slaves can be bought or sold via the *Buy Slave* and *Sell Sla
 
 In this mod, slaves are bought and sold at prices that better correspond to the cost of recruiting guests. Most of the factors influencing the base price of a slave are the same as those influencing the cost of recruiting a guest, with similar impact, such as base, claims, dynasty prestige level, genetic, commander, and other traits, and skills. There are also some unique factors, such as attraction, visibly fertile female, and age.
 
-Actual buy and sell transactions are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by a factor depending on AI greed, and an additional factor of 0.75 for the bid price if the initiating party is the player. As a result, the player almost always sells at lower prices compared to the AI. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+Actual buy and sell transactions are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by several factors:
 
-Characters with the [*Slave Trader* attitude](#slavery-attitudes) get more favorable prices when buying and selling slaves. Currently, these prices are 10% lower when buying and 10% higher when selling.
+* The other party's greed: greedy characters ask for more and offer less, and generous characters ask for less and offer more. Prices are multiplied or divided by up to 1.1.
+* Tribal, wanua, nomadic, or herder governments: prices are divided by 1.2 for each party of the deal that has such a government.
+* The player's "profit margin": if the initiating party is the player, prices are multiplied by 1.2 when buying, and divided by 1.2 when selling.
+
+All factors work in the same way in both directions, by multiplying or dividing the price by the same number. As a result, the player buys at higher prices and sells at lower prices compared to the AI. The player can only make a profit from buying and selling slaves by finding good deals, for example by buying from generous or tribal characters and selling to others. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+
+Characters with the [*Slave Trader* attitude](#slavery-attitudes) get more favorable prices when buying and selling slaves. Currently, these prices are divided by 1.1 when buying and multiplied by 1.1 when selling.
 
 Starting with version 0.34.0, slave prices also depend on the supply and demand of slaves in local markets, and merchants who trade slaves get more favorable prices as well, see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves).
 
@@ -123,6 +129,8 @@ When buying slaves, the AI acceptance is influenced by a comprehensive estimatio
 * The buyer's wealth.
 
 When selling, the AI acceptance is influenced by similar factors, but working in the opposite direction. Factors such as the AI's opinion of the other party play a minor role, and dread plays no role at all. In addition, the AI will never offer to pay more than their "short term gold" (the portion of the AI's budget that can be used for short term purchases), and will only sell if the other party offers enough gold to pay the full price.
+
+Slaves can only be bought from rulers and slave merchants, and only sold to rulers and slave traders. Slave merchants are much more willing to sell, and slave traders are much more willing to buy, for consistency with their roles in the [*Buy & Sell Slaves* event chain](#buying-and-selling-slaves-while-visiting-holdings). Other characters are very unwilling to sell a slave that they bought in the last 2 years, or to buy back a slave that they sold in the last 2 years.
 
 When deciding to initiate buying or selling of slaves, the AI is driven by much the same considerations. Unlike Carnalitas, AI rulers will attempt to both buy and sell slaves from / to other AI rulers (never the player).
 
@@ -440,8 +448,8 @@ Slaves take part in vanilla trade features in the same way as other trade goods:
 The slaves trade good also affects where and at what price slave characters can be bought and sold:
 
 * Holdings in provinces with a *Slave Market*, *Slave Entrepôt*, or *Captives and Debtors* building, with the *Raid Captives*, *Siege Captives*, or *Steppe Captives* modifier, or with a domicile that has the *Slave Traders* building also have a slave market when [visiting holdings](#buying-and-selling-slaves-while-visiting-holdings).
-* Slave prices depend on the slaves in the market of the other party of the deal, which is the party that doesn't initiate it. Prices are 0.2% lower for each slave of surplus, and 0.2% higher for each slave of unmet need, up to 20%. This is shown as *Local Market* in the price breakdown. If the other party is not in any market, for example at sea, prices don't change.
-* Merchants whose trade routes carry slaves get more favorable prices, the same as with the [*Slave Trader* attitude](#slavery-attitudes): 10% lower when buying and 10% higher when selling. Commission routes don't count for this. This is shown as *Buyer Trade Routes* or *Seller Trade Routes* in the price breakdown, and stacks with the *Slave Trader* attitude.
+* Slave prices depend on the slaves in the market of the other party of the deal, which is the party that doesn't initiate it. Prices are multiplied by up to 1.1 if the market has an unmet need for slaves, and divided by up to 1.1 if it has a surplus of slaves. Each slave of unmet need or surplus adds 0.001 to this number, up to 100 slaves. This is shown as *Local Market* in the price breakdown. If the other party is not in any market, for example at sea, prices don't change.
+* Merchants whose trade routes carry slaves get more favorable prices, the same as with the [*Slave Trader* attitude](#slavery-attitudes): divided by 1.1 when buying and multiplied by 1.1 when selling. Commission routes don't count for this. This is shown as *Buyer Trade Routes* or *Seller Trade Routes* in the price breakdown, and stacks with the *Slave Trader* attitude.
 
 ### Slavery Attitudes
 

@@ -113,6 +113,7 @@
  carnx_lacking_commanders_reason: "[recipient.GetShortUIName|U] pourrait bénéficier d’un bon commandant : $VALUE|=+0$"
  carnx_not_enough_gold_reason: "[actor.GetShortUIName|U] ne peut pas se permettre le prix : $VALUE|=+0$"
  carnx_slave_recently_bought_reason: "[recipient.GetShortUIName|U] a récemment acheté [secondary_recipient.GetShortUIName|U] et veut [secondary_recipient.GetHerHim] garder : $VALUE|=+0$"
+ carnx_slave_recently_sold_reason: "[recipient.GetShortUIName|U] a récemment vendu [secondary_recipient.GetShortUIName|U] et ne veut pas [secondary_recipient.GetHerHim] racheter : $VALUE|=+0$"
  carnx_reluctant_to_spend_gold_reason: "[recipient.GetSheHe|U] est réticent à dépenser de l’[gold|El] : $VALUE|=+0$"
  carnx_recipient_poor_reason: "[recipient.GetShortUIName|U] considère [recipient.GetHerselfHimself] pauvre : $VALUE|=+0$"
  carnx_recipient_rich_reason: "[recipient.GetShortUIName|U] considère [recipient.GetHerselfHimself] riche : $VALUE|=+0$"

@@ -257,6 +257,16 @@ carn_sell_slave_interaction = {
 			desc = IS_AT_WAR_REASON
 		}
 
+		# Slave recently sold
+		modifier = {
+			scope:secondary_recipient = {
+				var:carnx_slave_recently_bought ?= scope:recipient
+			}
+			NOT = { has_variable = at_merchant_type }
+			add = -100
+			desc = carnx_slave_recently_sold_reason
+		}
+
 		# Slavery crime or shunned by faith
 		modifier = {
 			carnx_is_slavery_crime_trigger = { CHARACTER = scope:secondary_recipient }
@@ -447,7 +457,7 @@ carn_sell_slave_interaction = {
 		# Slave recently bought
 		modifier = {
 			scope:secondary_recipient = {
-				has_character_flag = carnx_slave_recently_bought
+				has_variable = carnx_slave_recently_bought
 			}
 			NOT = { has_variable = at_merchant_type }
 			add = -100

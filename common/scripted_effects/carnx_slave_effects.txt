@@ -672,8 +672,8 @@ carn_free_slave_effect = {
 			remove_character_modifier = carnx_marked_for_enslavement_modifier
 		}
 		if = {
-			limit = { has_character_flag = carnx_slave_recently_bought }
-			remove_character_flag = carnx_slave_recently_bought
+			limit = { has_variable = carnx_slave_recently_bought }
+			remove_variable = carnx_slave_recently_bought
 		}
 
 		# Trigger event
@@ -749,15 +749,16 @@ carnx_transfer_slave_effect = {
 			remove_character_modifier = carnx_marked_for_enslavement_modifier
 		}
 		if = {
-			limit = { has_character_flag = carnx_slave_recently_bought }
-			remove_character_flag = carnx_slave_recently_bought
+			limit = { has_variable = carnx_slave_recently_bought }
+			remove_variable = carnx_slave_recently_bought
 		}
 
 		# Trigger event
 		if = {
 			limit = { exists = scope:buyer }
-			add_character_flag = {
-				flag = carnx_slave_recently_bought
+			set_variable = {
+				name = carnx_slave_recently_bought
+				value = scope:former_owner
 				years = 2
 			}
 			trigger_event = {

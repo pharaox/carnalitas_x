@@ -17,9 +17,18 @@
 
 * Added the *Slave Trade Only* setting to the *Slave Market Availability* game rule, to allow slave markets only in holdings that supply or trade slaves, and in kingdom or empire capitals.
 
+### Interactions
+
+* Slaves can now only be bought from rulers and slave merchants, in the same way as they can only be sold to rulers and slave traders.
+* AI characters are now unwilling to buy back a slave that they sold in the last 2 years.
+
 ### Balance
 
-* The player now gets slightly better prices when selling slaves (the bid price factor for the player is now 0.75 instead of 0.67).
+* All slave price factors now work in the same way in both directions, by multiplying or dividing the price by the same number.
+* Slave prices for the player are now multiplied by 1.2 when buying and divided by 1.2 when selling.
+* Slave prices are now divided by 1.2 for each party that has a tribal or nomadic government.
+* Slave prices are now multiplied or divided by up to 1.1 for the recipient's greed.
+* Slave prices are now multiplied or divided by 1.1 for a party that has a *Slave Trader* attitude.
 * Traveling merchants and landless adventurers now have the *Small* trading range, like other traveling characters.
 
 ### UI

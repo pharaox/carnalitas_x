@@ -135,13 +135,11 @@ carnx_slave_ask_price_value = {
 		desc = carnx_slave_price_market_desc
 	}
 
-	# Seller personality multiplier (0.8 to 1.2 based on ai_greed)
+	# Seller personality multiplier (1 / 1.1 to 1.1 based on ai_greed)
 	if = {
 		limit = { exists = scope:seller }
 		multiply = {
-			value = scope:seller.ai_greed
-			multiply = 0.002
-			add = 1
+			value = scope:seller.carnx_slave_price_greed_multiplier
 			desc = carnx_slave_price_seller_greed_desc
 		}
 	}
@@ -291,13 +289,12 @@ carnx_slave_bid_price_value = {
 		desc = carnx_slave_price_market_desc
 	}
 
-	# Buyer personality multiplier (0.8 to 1.2 based on ai_greed)
+	# Buyer personality multiplier (1 / 1.1 to 1.1 based on ai_greed)
 	if = {
 		limit = { exists = scope:buyer }
 		multiply = {
-			value = scope:buyer.ai_greed
-			multiply = -0.002
-			add = 1
+			value = 1
+			divide = scope:buyer.carnx_slave_price_greed_multiplier
 			desc = carnx_slave_price_buyer_greed_desc
 		}
 	}
@@ -634,6 +631,7 @@ carnx_send_gift_influence_value = {
 }
 
 carnx_slave_price_government_multiplier = {
+	value = 1
 	# Determine party (buyer, seller, or recipient)
 	if = {
 		limit = { carnx_save_slave_price_party_trigger = yes }
@@ -661,32 +659,22 @@ carnx_slave_price_government_multiplier = {
 		}
 	}
 
+	# Cheaper for each of the actor and the party with a lower prices government
 	if = {
 		limit = {
 			scope:actor = {
 				carnx_is_lower_prices_government_trigger = yes
 			}
+		}
+		divide = 1.2
+	}
+	if = {
+		limit = {
 			scope:party ?= {
 				carnx_is_lower_prices_government_trigger = yes
 			}
 		}
-		value = 0.6
-	}
-	else_if = {
-		limit = {
-			OR = {
-				scope:actor = {
-					carnx_is_lower_prices_government_trigger = yes
-				}
-				scope:party ?= {
-					carnx_is_lower_prices_government_trigger = yes
-				}
-			}
-		}
-		value = 0.8
-	}
-	else = {
-		value = 1
+		divide = 1.2
 	}
 }
 
@@ -704,20 +692,41 @@ carnx_slave_price_market_multiplier = {
 				}
 				location.barony.trade_market = {
 					# Dearer with unmet need
-					add = {
+					multiply = {
 						value = "trade_good_unfulfilled_need(trade_good_type:trade_good_carnx_slaves)"
 						max = carnx_slave_price_market_max_units
 						multiply = carnx_slave_price_market_change_per_unit
+						add = 1
 					}
 					# Cheaper with surplus
-					subtract = {
+					divide = {
 						value = "trade_good_surplus(trade_good_type:trade_good_carnx_slaves)"
 						max = carnx_slave_price_market_max_units
 						multiply = carnx_slave_price_market_change_per_unit
+						add = 1
 					}
 				}
 			}
 		}
+	}
+}
+
+# Calculates the slave price multiplier from the character's greed, from 1 / 1.1 to 1.1
+carnx_slave_price_greed_multiplier = {
+	value = 1
+	# Dearer with greed
+	multiply = {
+		value = ai_greed
+		min = 0
+		multiply = 0.001
+		add = 1
+	}
+	# Cheaper with generosity
+	divide = {
+		value = ai_greed
+		max = 0
+		multiply = -0.001
+		add = 1
 	}
 }
 

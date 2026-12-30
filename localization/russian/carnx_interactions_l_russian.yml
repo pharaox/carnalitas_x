@@ -113,6 +113,7 @@
  carnx_lacking_commanders_reason: "[recipient.GetShortUIName|U] не помешал бы хороший commander: $VALUE|=+0$"
  carnx_not_enough_gold_reason: "[actor.GetShortUIName|U] не могу позволить себе такую цену: $VALUE|=+0$"
  carnx_slave_recently_bought_reason: "[recipient.GetShortUIName|U] недавно купил [secondary_recipient.GetShortUIName|U] и хочу сохранить [secondary_recipient.GetHerHim]: $VALUE|=+0$"
+ carnx_slave_recently_sold_reason: "[recipient.GetShortUIName|U] недавно продал [secondary_recipient.GetShortUIName|U] и не хочет покупать [secondary_recipient.GetHerHim] обратно: $VALUE|=+0$"
  carnx_reluctant_to_spend_gold_reason: "[recipient.GetSheHe|U] неохотно тратит [gold|E]: $VALUE|=+0$"
  carnx_recipient_poor_reason: "[recipient.GetShortUIName|U] рассматривает [recipient.GetHerselfHimself] бедных: $VALUE|=+0$"
  carnx_recipient_rich_reason: "[recipient.GetShortUIName|U] рассматривает [recipient.GetHerselfHimself] богатых: $VALUE|=+0$"
