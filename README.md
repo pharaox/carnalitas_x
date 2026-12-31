@@ -76,7 +76,7 @@ If you still want to try using CSR with a different conversion mod, be prepared 
 
 ## Localization
 
-This mod is currently available in English, Russian (translated by [@Undertalk](https://www.loverslab.com/profile/9955238-undertalk/)), Chinese (translated by [@Dark_Crow](https://www.loverslab.com/profile/10396935-dark_crow/), **@jengus**, and [@AloneTraveler](https://www.loverslab.com/profile/4963610-alonetraveler/)), French (translated by [@don-vip](https://github.com/don-vip)), and Korean (translated by [@ipni20](https://www.loverslab.com/profile/4890252-ipni20/) and [@Xelren](https://www.loverslab.com/profile/4890252-xelren/)).
+This mod is currently available in English, Russian (translated by [@Undertalk](https://www.loverslab.com/profile/9955238-undertalk/)), Chinese (translated by [@Dark_Crow](https://www.loverslab.com/profile/10396935-dark_crow/), **@jengus**, and [@AloneTraveler](https://www.loverslab.com/profile/4963610-alonetraveler/)), French (translated by [@don-vip](https://github.com/don-vip) and [@m4conazao](https://github.com/m4conazao)), and Korean (translated by [@ipni20](https://www.loverslab.com/profile/4890252-ipni20/) and [@Xelren](https://www.loverslab.com/profile/4890252-xelren/)).
 
 ## Links
 
@@ -636,6 +636,7 @@ The sections below list the changes made to existing vanilla objects in somewhat
 * `is_capable_adult`: Prevented pool slaves and slave owners from being selected by pool character selectors.
 * `ep1_is_valid_character_for_inspiration_trigger`: Prevented pool slaves and slave owners from becoming inspired.
 * `guest_allowed_to_arrive_trigger`: Prevented pool slaves and slave owners from arriving as guests.
+* `is_valid_for_laampdom`: Prevented slaves from becoming landless adventurers.
 * `secret_lover_is_valid_trigger`: Prevented lover secrets with slave concubines.
 
 ### Effects (`scripted_effects`)

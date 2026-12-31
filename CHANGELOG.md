@@ -40,6 +40,7 @@
 ### Localization
 
 * Added French, Russian, Korean, and Chinese translations for the new texts.
+* Updated French translation by **@m4conazao**.
 
 ### Bug Fixes
 

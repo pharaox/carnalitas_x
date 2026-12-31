@@ -13,7 +13,7 @@ GitHub: [pharaox/carnalitas_x](https://github.com/pharaox/carnalitas_x)
 - **Bases**: CSR requires Carnalitas, `../carnalitas`. Its slavery decisions come from `../vls`, which `make update-deps` copies in.
 - **Specs**: `docs/specs` has the designs of larger features. Read the relevant spec before changing its feature:
   - `001-slaves-trade-good.md`: slaves as a trade good, with their own districts, buildings, and trade
-- **Overrides**: `misc/files.md` lists the vanilla files and objects that CSR overrides.
+- **Overrides**: the *Changes to Vanilla* section of `README.md` lists the vanilla objects that CSR overrides. `misc/files.md` lists the ones that CSR depends on without overriding them.
 - **Tiger**: run with `make tiger` in the CSR root.
 
 ## Guidelines
