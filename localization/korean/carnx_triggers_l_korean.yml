@@ -12,6 +12,7 @@
 
  carnx_valid_buyer_or_seller: "[CHARACTER.GetShortUIName|U](은)는 노예를 사거나 팔기에는 너무 멀리 있음"
  carnx_valid_payer_or_owner: "[CHARACTER.GetShortUIName|U](은)는 노예의 몸값을 제안하거나 요구하기에는 너무 멀리 있음"
+ carnx_buyer_has_spare_gold: "[CHARACTER.GetShortUIName|U](은)는 노예를 사는 데 쓸 여유 [gold|E]가 없음"
 
  carnx_slavery_is_always_crime: "$carn_doctrine_same_slavery_name$와 $carn_doctrine_other_slavery_name$ 모두 당신의 신앙에서 [criminal|E]임"
  carnx_buying_slaves_is_always_forbidden: "[slaves|E] 구매는 당신의 영지 법률에 의해 항상 금지됨"

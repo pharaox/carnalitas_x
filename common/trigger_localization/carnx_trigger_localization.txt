@@ -33,6 +33,11 @@ carnx_valid_buyer_or_seller = {
 	third_not = carnx_valid_buyer_or_seller
 }
 
+carnx_buyer_has_spare_gold = {
+	first_not = carnx_buyer_has_spare_gold
+	third_not = carnx_buyer_has_spare_gold
+}
+
 carnx_valid_payer_or_owner = {
 	first_not = carnx_valid_payer_or_owner
 	third_not = carnx_valid_payer_or_owner

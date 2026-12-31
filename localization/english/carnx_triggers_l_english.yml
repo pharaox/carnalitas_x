@@ -12,6 +12,7 @@
 
  carnx_valid_buyer_or_seller: "[CHARACTER.GetShortUIName|U] is too far away to buy or sell slaves"
  carnx_valid_payer_or_owner: "[CHARACTER.GetShortUIName|U] is too far away to offer or demand ransom for slaves"
+ carnx_buyer_has_spare_gold: "[CHARACTER.GetShortUIName|U] has no [gold|E] to spare for buying slaves"
 
  carnx_slavery_is_always_crime: "Both $carn_doctrine_same_slavery_name$ and $carn_doctrine_other_slavery_name$ are [criminal|E] in your faith"
  carnx_buying_slaves_is_always_forbidden: "Buying [slaves|E] is always forbidden by your realm laws"

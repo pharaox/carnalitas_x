@@ -12,6 +12,7 @@
  
  carnx_valid_buyer_or_seller: "[CHARACTER.GetShortUIName|U]距离太远，无法买卖奴隶"
  carnx_valid_payer_or_owner: "[CHARACTER.GetShortUIName|U]距离太远，无法索要或支付奴隶赎金"
+ carnx_buyer_has_spare_gold: "[CHARACTER.GetShortUIName|U]没有多余的[gold|E]来购买奴隶"
  
  carnx_slavery_is_always_crime: "你的信仰视$carn_doctrine_same_slavery_name$与$carn_doctrine_other_slavery_name$均为[criminal|E]。"
  carnx_buying_slaves_is_always_forbidden: "购买[slaves|E]始终被你的国家的法律所禁止。"
