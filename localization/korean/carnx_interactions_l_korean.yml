@@ -122,6 +122,8 @@
  carnx_slavery_attitude_reason: "[recipient.GetShortUIName|U]의 노예제에 대한 태도: $VALUE|=+0$"
  carnx_declining_to_free_illegal_slaves_is_crime_reason: "불법 노예 해방을 거부하는 것은 범죄임: $VALUE|=+0$"
  carnx_recipient_merchant_reason: "[recipient.GetShortUIName|U](이)가 상인임: $VALUE|=+0$"
+ carnx_actor_expertise_reason: "[actor.GetShortUINamePossessiveNoTooltip] [trade_expertise|E]: $VALUE|=+0$"
+ carnx_recipient_expertise_reason: "[recipient.GetShortUINamePossessiveNoTooltip] [trade_expertise|E]: $VALUE|=+0$"
 
  carnx_selling_crime_in_recipient_faith: "[secondary_recipient.GetFaith.GetAdherentNamePluralNoTooltip|U](을)를 노예로 판매하는 것은 [recipient.GetShortUIName|U]의 [faith|E]에서 [criminal|E]임: $VALUE|=+0$"
  carnx_selling_shunned_in_recipient_faith: "[secondary_recipient.GetFaith.GetAdherentNamePluralNoTooltip|U](을)를 노예로 판매하는 것은 [recipient.GetShortUIName|U]의 [faith|E]에서 [shunned|E]받음: $VALUE|=+0$"

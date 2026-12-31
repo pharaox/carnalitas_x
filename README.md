@@ -130,7 +130,7 @@ When buying slaves, the AI acceptance is influenced by a comprehensive estimatio
 
 When selling, the AI acceptance is influenced by similar factors, but working in the opposite direction. Factors such as the AI's opinion of the other party play a minor role, and dread plays no role at all. In addition, the AI will never offer to pay more than their "short term gold" (the portion of the AI's budget that can be used for short term purchases), and will only sell if the other party offers enough gold to pay the full price.
 
-Slaves can only be bought from rulers and slave merchants, and only sold to rulers and slave traders. Slave merchants are much more willing to sell, and slave traders are much more willing to buy, for consistency with their roles in the [*Buy & Sell Slaves* event chain](#buying-and-selling-slaves-while-visiting-holdings). Other characters are very unwilling to sell a slave that they bought in the last 2 years, or to buy back a slave that they sold in the last 2 years.
+Slaves can only be bought from rulers and slave merchants, and only sold to rulers and slave traders. Slave merchants are much more willing to sell, and slave traders are much more willing to buy, for consistency with their roles in the [*Buy & Sell Slaves* event chain](#buying-and-selling-slaves-while-visiting-holdings). Other characters are very unwilling to sell a slave that they bought in the last 2 years, or to buy back a slave that they sold in the last 2 years. Trade expertise in slaves also affects the AI willingness, see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves).
 
 When deciding to initiate buying or selling of slaves, the AI is driven by much the same considerations. Unlike Carnalitas, AI rulers will attempt to both buy and sell slaves from / to other AI rulers (never the player).
 
@@ -445,11 +445,13 @@ Slaves take part in vanilla trade features in the same way as other trade goods:
 
 #### Impact on Buying and Selling Slaves
 
-The slaves trade good also affects where and at what price slave characters can be bought and sold:
+The slaves trade good also affects buying and selling slave characters:
 
 * Holdings in provinces with a *Slave Market*, *Slave Entrepôt*, or *Captives and Debtors* building, with the *Raid Captives*, *Siege Captives*, or *Steppe Captives* modifier, or with a domicile that has the *Slave Traders* building also have a slave market when [visiting holdings](#buying-and-selling-slaves-while-visiting-holdings).
 * Slave prices depend on the slaves in the market of the other party of the deal, which is the party that doesn't initiate it. Prices are multiplied by up to 1.1 if the market has an unmet need for slaves, and divided by up to 1.1 if it has a surplus of slaves. Each slave of unmet need or surplus adds 0.001 to this number, up to 100 slaves. This is shown as *Local Market* in the price breakdown. If the other party is not in any market, for example at sea, prices don't change.
-* Merchants whose trade routes carry slaves get more favorable prices, the same as with the [*Slave Trader* attitude](#slavery-attitudes): divided by 1.1 when buying and multiplied by 1.1 when selling. Commission routes don't count for this. This is shown as *Buyer Trade Routes* or *Seller Trade Routes* in the price breakdown, and stacks with the *Slave Trader* attitude.
+* Merchants and republic rulers with trade expertise in slaves get more favorable prices: divided by up to 1.1 when buying and multiplied by up to 1.1 when selling. Each level of trade expertise in slaves adds 0.001 to this number, up to level 100. This is shown as *Buyer Trade Expertise* or *Seller Trade Expertise* in the price breakdown, and stacks with the [*Slave Trader* attitude](#slavery-attitudes).
+* AI characters are more willing to trade with merchants and republic rulers who have trade expertise in slaves, and less willing if they have it themselves: by 1 for each 10 levels of trade expertise in slaves, up to 10.
+* Merchants and republic rulers gain trade expertise in slaves when buying or selling slave characters: 1 experience point for each 5 gold of the price, up to 30 per deal, where a level takes 150. When selling slaves, merchants with the caravaneer company purpose also gain acumen equal to 10% of the price.
 
 ### Slavery Attitudes
 

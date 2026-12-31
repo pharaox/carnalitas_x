@@ -166,24 +166,25 @@ carnx_slave_ask_price_value = {
 		}
 	}
 
-	# Merchants trading slaves get better prices
+	# Merchants with slaves trade expertise get better prices
 	if = {
 		limit = {
 			exists = scope:actor
-			scope:actor = { carnx_is_slave_trading_merchant_trigger = yes }
+			scope:actor = { carnx_slave_price_expertise_multiplier > 1 }
 		}
 		multiply = {
-			value = carnx_slave_price_trader_buyer_multiplier
+			value = 1
+			divide = scope:actor.carnx_slave_price_expertise_multiplier
 			desc = carnx_slave_price_buyer_merchant_desc
 		}
 	}
 	if = {
 		limit = {
 			exists = scope:seller
-			scope:seller = { carnx_is_slave_trading_merchant_trigger = yes }
+			scope:seller = { carnx_slave_price_expertise_multiplier > 1 }
 		}
 		multiply = {
-			value = carnx_slave_price_trader_seller_multiplier
+			value = scope:seller.carnx_slave_price_expertise_multiplier
 			desc = carnx_slave_price_seller_merchant_desc
 		}
 	}
@@ -329,24 +330,25 @@ carnx_slave_bid_price_value = {
 		}
 	}
 
-	# Merchants trading slaves get better prices
+	# Merchants with slaves trade expertise get better prices
 	if = {
 		limit = {
 			exists = scope:actor
-			scope:actor = { carnx_is_slave_trading_merchant_trigger = yes }
+			scope:actor = { carnx_slave_price_expertise_multiplier > 1 }
 		}
 		multiply = {
-			value = carnx_slave_price_trader_seller_multiplier
+			value = scope:actor.carnx_slave_price_expertise_multiplier
 			desc = carnx_slave_price_seller_merchant_desc
 		}
 	}
 	if = {
 		limit = {
 			exists = scope:buyer
-			scope:buyer = { carnx_is_slave_trading_merchant_trigger = yes }
+			scope:buyer = { carnx_slave_price_expertise_multiplier > 1 }
 		}
 		multiply = {
-			value = carnx_slave_price_trader_buyer_multiplier
+			value = 1
+			divide = scope:buyer.carnx_slave_price_expertise_multiplier
 			desc = carnx_slave_price_buyer_merchant_desc
 		}
 	}
@@ -728,6 +730,45 @@ carnx_slave_price_greed_multiplier = {
 		multiply = -0.001
 		add = 1
 	}
+}
+
+# Calculates the slave price multiplier from the character's slaves trade expertise, from 1 to 1.1
+carnx_slave_price_expertise_multiplier = {
+	value = carnx_slaves_expertise_level_value
+	multiply = carnx_slave_price_expertise_change_per_level
+	add = 1
+}
+
+# Calculates the character's slaves trade expertise level, from 0 to 100
+carnx_slaves_expertise_level_value = {
+	value = 0
+	# Expertise is kept on the company title, which is the family title for republics
+	if = {
+		limit = { government_allows = profit_trade_routes }
+		every_held_title = {
+			limit = { gdp_merchant_company_title_trigger = yes }
+			add = "trade_good_category_level(trade_good_category:trade_category_carnx_slaves)"
+		}
+	}
+}
+
+# Calculates the price actually paid for scope:slave
+carnx_slave_paid_price_value = {
+	value = scope:slave_price
+	max = scope:buyer_short_term_gold
+}
+
+# Calculates the slaves trade expertise gained for trading scope:slave
+carnx_slave_trade_expertise_xp_value = {
+	value = carnx_slave_paid_price_value
+	multiply = carnx_slave_trade_expertise_xp_per_gold
+	max = carnx_slave_trade_expertise_xp_max
+}
+
+# Calculates the acumen gained for selling scope:slave
+carnx_slave_trade_acumen_value = {
+	value = carnx_slave_paid_price_value
+	multiply = carnx_slave_trade_acumen_per_gold
 }
 
 carnx_demand_free_illegal_slaves_ai_accept_value = {

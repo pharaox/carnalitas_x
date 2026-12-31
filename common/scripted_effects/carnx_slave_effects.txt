@@ -1298,6 +1298,12 @@ carnx_apply_buy_slave_consequences_effect = {
 			CHARACTER = scope:slave
 			ACTION = flag:buy
 		}
+
+		# Merchants gain slaves trade expertise
+		gdp_increase_trade_expertise_xp_effect = {
+			CATEGORY = trade_good_category:trade_category_carnx_slaves
+			VALUE = carnx_slave_trade_expertise_xp_value
+		}
 	}
 
 	scope:seller = {
@@ -1317,6 +1323,19 @@ carnx_apply_buy_slave_consequences_effect = {
 		carnx_apply_slavery_consequences_effect = {
 			CHARACTER = scope:slave
 			ACTION = flag:sell
+		}
+
+		# Merchants gain slaves trade expertise, and caravaneer companies gain acumen
+		gdp_increase_trade_expertise_xp_effect = {
+			CATEGORY = trade_good_category:trade_category_carnx_slaves
+			VALUE = carnx_slave_trade_expertise_xp_value
+		}
+		if = {
+			limit = {
+				is_landless_merchant = yes
+				has_realm_law = company_purpose_caravaneer
+			}
+			domicile ?= { add_acumen = carnx_slave_trade_acumen_value }
 		}
 	}
 }

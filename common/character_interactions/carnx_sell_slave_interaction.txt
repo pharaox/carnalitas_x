@@ -400,6 +400,24 @@ carn_sell_slave_interaction = {
 			add = carnx_ai_positive_laamp_impact_value
 		}
 
+		# More willing with the actor's slaves trade expertise, less willing with own slaves trade expertise
+		modifier = {
+			scope:actor.carnx_slaves_expertise_level_value > 0
+			add = {
+				value = scope:actor.carnx_slaves_expertise_level_value
+				multiply = carnx_ai_positive_expertise_impact_value
+			}
+			desc = carnx_actor_expertise_reason
+		}
+		modifier = {
+			carnx_slaves_expertise_level_value > 0
+			add = {
+				value = carnx_slaves_expertise_level_value
+				multiply = carnx_ai_negative_expertise_impact_value
+			}
+			desc = carnx_recipient_expertise_reason
+		}
+
 		# Opinion of seller
 		opinion_modifier = {
 			trigger = {
@@ -589,6 +607,22 @@ carn_sell_slave_interaction = {
 			add = {
 				value = carnx_ai_positive_laamp_impact_value
 				multiply = carnx_attempted_slave_haggle_multiplier
+			}
+		}
+
+		# More willing with the recipient's slaves trade expertise, less willing with own slaves trade expertise
+		modifier = {
+			scope:recipient.carnx_slaves_expertise_level_value > 0
+			add = {
+				value = scope:recipient.carnx_slaves_expertise_level_value
+				multiply = carnx_ai_positive_expertise_impact_value
+			}
+		}
+		modifier = {
+			carnx_slaves_expertise_level_value > 0
+			add = {
+				value = carnx_slaves_expertise_level_value
+				multiply = carnx_ai_negative_expertise_impact_value
 			}
 		}
 

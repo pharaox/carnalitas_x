@@ -6,7 +6,9 @@
 
 * Added slaves as a new trade good, with their own supply and demand in markets. Slaves are supplied and needed by the buildings of the new *Slave Economy* district, depending on the holding's other districts, culture, and faith. Slaves are also supplied by nomads, raids, and sieges, and are traded by merchants like other trade goods.
 * Added the *Encourage Slavery* and *Discourage Slavery* decisions to add, upgrade, downgrade, or remove the *Slave Economy* district, as well as the *Slave Labor* innovation and the *Slave Traders* tradition for historical cultures that tolerated or traded slaves.
-* Slave prices now depend on the slave surplus or unmet need in local markets, and merchants whose trade routes carry slaves get better prices.
+* Slave prices now depend on the slave surplus or unmet need in local markets, and merchants with trade expertise in slaves get better prices.
+* AI characters are now more willing to trade slaves with merchants who have trade expertise in slaves, and less willing if they have it themselves.
+* Merchants now gain trade expertise in slaves when buying or selling slaves, and merchants with the caravaneer company purpose gain acumen when selling them.
 
 ### Decisions
 

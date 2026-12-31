@@ -122,6 +122,8 @@
  carnx_slavery_attitude_reason: "[recipient.GetShortUIName|U]的奴隶制态度：$VALUE|=+0$"
  carnx_declining_to_free_illegal_slaves_is_crime_reason: "拒绝释放非法奴隶属[criminal|E]：$VALUE|=+0$"
  carnx_recipient_merchant_reason: "[recipient.GetShortUIName|U]是商人：$VALUE|=+0$"
+ carnx_actor_expertise_reason: "[actor.GetShortUINamePossessiveNoTooltip]的[trade_expertise|E]：$VALUE|=+0$"
+ carnx_recipient_expertise_reason: "[recipient.GetShortUINamePossessiveNoTooltip]的[trade_expertise|E]：$VALUE|=+0$"
  
  carnx_selling_crime_in_recipient_faith: "在[recipient.GetShortUIName|U]的[faith|E]中，出售[secondary_recipient.GetFaith.GetAdherentNamePluralNoTooltip|U]为奴属[criminal|E]：$VALUE|=+0$"
  carnx_selling_shunned_in_recipient_faith: "在[recipient.GetShortUIName|U]的[faith|E]中，出售[secondary_recipient.GetFaith.GetAdherentNamePluralNoTooltip|U]为奴遭[shunned|E]：$VALUE|=+0$"

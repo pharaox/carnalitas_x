@@ -30,6 +30,8 @@ carnx_ai_positive_wealth_impact_value = 10
 carnx_ai_negative_wealth_impact_value = -10
 carnx_ai_positive_attitude_impact_value = 15
 carnx_ai_negative_attitude_impact_value = -15
+carnx_ai_positive_expertise_impact_value = 0.1
+carnx_ai_negative_expertise_impact_value = -0.1
 
 carnx_ai_positive_laamp_impact_value = 25
 carnx_ai_positive_merchant_impact_value = 25
@@ -102,6 +104,16 @@ carnx_slave_price_trader_buyer_multiplier = {
 # Slave price change per unit of slave surplus or unmet need in the local market, up to the max units
 carnx_slave_price_market_change_per_unit = 0.001
 carnx_slave_price_market_max_units = 100
+
+# Slave price change per level of slaves trade expertise
+carnx_slave_price_expertise_change_per_level = 0.001
+
+# Slaves trade expertise gained per gold of the slave price, and its maximum per trade
+carnx_slave_trade_expertise_xp_per_gold = 0.2
+carnx_slave_trade_expertise_xp_max = 30
+
+# Acumen gained per gold of the slave price when selling
+carnx_slave_trade_acumen_per_gold = 0.1
 
 # Multiplier for the court position salary if held by a slave
 carnx_court_position_salary_slave_regular_multiplier = 0.5
