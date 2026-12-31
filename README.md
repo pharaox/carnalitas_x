@@ -562,6 +562,7 @@ The following bugs present in Carnalitas have been fixed in this mod:
 
 * The *Invite to Court*, *Take Vows*, *Dismiss*, and *Offer Eunuch* vanilla interactions, as well as the *Banish*, *Take Vows*, and *Recruit* options of the *Negotiate Release* interaction are not available on slaves since they are returned automatically to their owners court. To dismiss or banish a slave, they should be freed first.
 * The *Demand Payment* vanilla interaction is no longer available on slaves since using it on slaves can be considered an exploit.
+* The *Abandon Hook* vanilla interaction is no longer available on your own slaves, since the hook on them comes with owning them.
 * Slaves can be imprisoned without incurring tyranny, and can also be released from prison without losing dread.
 * Slaves are less likely to be converted to their owner's faith compared to other courtiers. This is mostly to prevent them to be freed too quickly as a result of the rebalanced impact of slavery doctrines.
 * Messages for buildings that are added or upgraded by effects, rather than constructed, are combined into one message. This also applies to vanilla buildings.
@@ -610,6 +611,7 @@ The sections below list the changes made to existing vanilla objects in somewhat
 * `release_from_prison_interaction`: Disabled the *Banish* option, as well as dread and stress impact for slaves.
 * `demand_payment_interaction`: Disabled the *Demand Payment* interaction for slaves.
 * `offer_eunuch_interaction`: Disabled the *Offer Eunuch* interaction for slaves.
+* `abandon_hook_interaction`: Disabled the *Abandon Hook* interaction for slaves.
 
 ### Council Positions (`council_positions`)
 

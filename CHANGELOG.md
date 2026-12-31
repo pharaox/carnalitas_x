@@ -48,6 +48,7 @@
 * Fixed incest with slaves in sex interactions to be judged by the character's own rite instead of the main rite of their faith.
 * Fixed slaves becoming landless adventurers and being freed, e.g. when their landed parent dies.
 * Fixed the misleading tooltip of the *Sell Slave* interaction for AI buyers who have gold, but none to spare for buying slaves.
+* Disabled the *Abandon Hook* interaction for slaves, as it allowed losing stress repeatedly without giving up the hook.
 
 ## Version 0.33.0
 
