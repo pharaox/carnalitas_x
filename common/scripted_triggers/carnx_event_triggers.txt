@@ -8,28 +8,31 @@
 		has_holding_type = temple_citadel_holding
 	}
 
-	# Has the minimum development level, or a relevant building,
-	# or a relevant domicile building, or is a capital of a kingdom or an empire
+	# Has the minimum prosperity level or settlement size, or a slave trade building
+	# or modifier, or is a capital of a kingdom or an empire
 	OR = {
-		county ?= { development_level >= carnx_slave_markets_min_development_level_value }
+		# Prosperity
+		AND = {
+			NOT = { has_game_rule = carnx_slave_market_holdings_slave_trade }
+			exists = county
+			county.prosperity_level >= carnx_slave_markets_min_development_level_value
+		}
 
-		# Buildings
-		# Economy
-		has_building_or_higher = common_tradeport_01
-		has_building_or_higher = caravanserai_01
-		# Tribal
-		has_building_or_higher = market_villages_01
-		# Special
-		has_special_building = yes
+		# Settlement size
+		AND = {
+			NOT = { has_game_rule = carnx_slave_market_holdings_slave_trade }
+			province_size_level >= carnx_slave_markets_min_province_size_level_value
+		}
 
-		# Domicile buildings
+		# Slave trade buildings and modifiers
+		has_building_or_higher = carnx_market_demand_1
+		has_building_or_higher = carnx_entrepot_relay_1
+		has_building_or_higher = carnx_captives_supply_1
+		has_province_modifier = carnx_raid_captives_modifier
+		has_province_modifier = carnx_siege_captives_modifier
+		has_province_modifier = carnx_yurt_slaves_modifier
 		any_province_domicile = {
-			OR = {
-				# Estate
-				has_domicile_building_or_higher = market_01
-				# Yurt
-				has_domicile_building_or_higher = trade_yurt_01
-			}
+			has_domicile_building_or_higher = merchant_company_carnx_slave_traders_01
 		}
 
 		# Capital of a kingdom or empire
@@ -49,7 +52,7 @@
 		}
 	}
 	any_ruler = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		carnx_is_valid_template_character_trigger = { CHARACTER = scope:county_holder }
 	}
 }

@@ -3,9 +3,7 @@
 		save_scope_as = the_adventurer
 		# If we weren't an adventurer before, make us one.
 		if = {
-			limit = {
-				NOT = { has_trait = adventurer }
-			}
+			limit = { NOT = { has_trait = adventurer } }
 			add_trait = adventurer
 		}
 		hidden_effect = {
@@ -17,9 +15,10 @@
 				add_trait = adventurer_follower
 			}
 		}
+		# Liquidate camp
 		custom_tooltip = {
 			text = destroy_laamp_effect.tt.domicile_liquidated
-			laamp_clear_domicile_buildings_effect = yes
+			laamp_clear_domicile_buildings_liquidator_effect = yes
 		}
 		# Contacts have opinions™ about you.
 		## Be they good.
@@ -78,15 +77,10 @@
 		# Ironically, we only want to use this effect if you're _not_ admin — it'll reset you nicely to the best government for you, but if you're admin, you should stay admin.
 		if = {
 			limit = {
-				NOR = {
-					government_has_flag = government_is_administrative
-					government_has_flag = government_is_nomadic
-					government_has_flag = government_is_steppe_admin
-					government_has_flag = government_is_wanua
-					government_has_flag = government_is_mandala
-					government_has_flag = government_is_celestial
-					government_has_flag = government_is_meritocratic
-					government_has_flag = government_is_japan_feudal
+				OR = {
+					government_has_flag = government_is_clan
+					government_has_flag = government_is_tribal_excluding_wanua
+					government_has_flag = government_is_feudal
 				}
 			}
 			admin_government_reset_effect = yes #this only contains Clan, Tribal, Nomadic and Feudal

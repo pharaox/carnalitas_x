@@ -129,14 +129,17 @@ carnx_slave_ask_price_value = {
 		desc = carnx_slave_price_government_desc
 	}
 
-	# Seller personality multiplier (0.8 to 1.2 based on ai_greed)
-	# Chosen so that 0.67 * 1.2 = 0.8
+	# Adjust price for the slave surplus or unmet need in the party's local market
+	multiply = {
+		value = carnx_slave_price_market_multiplier
+		desc = carnx_slave_price_market_desc
+	}
+
+	# Seller personality multiplier (1 / 1.1 to 1.1 based on ai_greed)
 	if = {
 		limit = { exists = scope:seller }
 		multiply = {
-			value = scope:seller.ai_greed
-			multiply = 0.002
-			add = 1
+			value = scope:seller.carnx_slave_price_greed_multiplier
 			desc = carnx_slave_price_seller_greed_desc
 		}
 	}
@@ -160,6 +163,28 @@ carnx_slave_ask_price_value = {
 		multiply = {
 			value = carnx_slave_price_trader_seller_multiplier
 			desc = carnx_slave_price_seller_attitude_desc
+		}
+	}
+
+	# Merchants trading slaves get better prices
+	if = {
+		limit = {
+			exists = scope:actor
+			scope:actor = { carnx_is_slave_trading_merchant_trigger = yes }
+		}
+		multiply = {
+			value = carnx_slave_price_trader_buyer_multiplier
+			desc = carnx_slave_price_buyer_merchant_desc
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:seller
+			scope:seller = { carnx_is_slave_trading_merchant_trigger = yes }
+		}
+		multiply = {
+			value = carnx_slave_price_trader_seller_multiplier
+			desc = carnx_slave_price_seller_merchant_desc
 		}
 	}
 
@@ -258,14 +283,18 @@ carnx_slave_bid_price_value = {
 		desc = carnx_slave_price_government_desc
 	}
 
-	# Buyer personality multiplier (0.8 to 1.2 based on ai_greed)
-	# Chosen so that 0.67 * 1.2 = 0.8
+	# Adjust price for the slave surplus or unmet need in the party's local market
+	multiply = {
+		value = carnx_slave_price_market_multiplier
+		desc = carnx_slave_price_market_desc
+	}
+
+	# Buyer personality multiplier (1 / 1.1 to 1.1 based on ai_greed)
 	if = {
 		limit = { exists = scope:buyer }
 		multiply = {
-			value = scope:buyer.ai_greed
-			multiply = -0.002
-			add = 1
+			value = 1
+			divide = scope:buyer.carnx_slave_price_greed_multiplier
 			desc = carnx_slave_price_buyer_greed_desc
 		}
 	}
@@ -297,6 +326,28 @@ carnx_slave_bid_price_value = {
 		multiply = {
 			value = carnx_slave_price_trader_buyer_multiplier
 			desc = carnx_slave_price_buyer_attitude_desc
+		}
+	}
+
+	# Merchants trading slaves get better prices
+	if = {
+		limit = {
+			exists = scope:actor
+			scope:actor = { carnx_is_slave_trading_merchant_trigger = yes }
+		}
+		multiply = {
+			value = carnx_slave_price_trader_seller_multiplier
+			desc = carnx_slave_price_seller_merchant_desc
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:buyer
+			scope:buyer = { carnx_is_slave_trading_merchant_trigger = yes }
+		}
+		multiply = {
+			value = carnx_slave_price_trader_buyer_multiplier
+			desc = carnx_slave_price_buyer_merchant_desc
 		}
 	}
 
@@ -480,11 +531,11 @@ carnx_send_gift_influence_value = {
 		limit = {
 			scope:actor = {
 				is_ruler = yes
-				government_allows = administrative
+				government_has_mechanic = administrative
 			}
 			scope:recipient = {
 				is_ruler = yes
-				government_allows = administrative
+				government_has_mechanic = administrative
 				any_held_title = {
 					is_noble_family_title = yes
 				}
@@ -580,74 +631,102 @@ carnx_send_gift_influence_value = {
 }
 
 carnx_slave_price_government_multiplier = {
+	value = 1
 	# Determine party (buyer, seller, or recipient)
 	if = {
-		limit = {
-			exists = scope:buyer
-			scope:buyer != scope:actor
-		}
-		scope:buyer = { save_temporary_scope_as = party }
-	}
-	else_if = {
-		limit = {
-			exists = scope:seller
-			scope:seller != scope:actor
-		}
-		scope:seller = { save_temporary_scope_as = party }
-	}
-	else = {
-		scope:recipient ?= { save_temporary_scope_as = party }
-	}
-
-	# Change party to liege, host, or county holder if not ruler
-	scope:party ?= {
-		if = {
-			limit = { is_ruler = yes }
-			# Do nothing
-		}
-		else_if = {
-			limit = { exists = liege }
-			liege = { save_temporary_scope_as = party }
-		}
-		else_if = {
-			limit = { exists = host }
-			host = { save_temporary_scope_as = party }
-		}
-		else_if = {
-			limit = {
-				exists = location
-				exists = location.county
+		limit = { carnx_save_slave_price_party_trigger = yes }
+		# Change party to liege, host, or county holder if not ruler
+		scope:party = {
+			if = {
+				limit = { is_ruler = yes }
+				# Do nothing
 			}
-			location.county.holder ?= { save_temporary_scope_as = party }
+			else_if = {
+				limit = { exists = liege }
+				liege = { save_temporary_scope_as = party }
+			}
+			else_if = {
+				limit = { exists = host }
+				host = { save_temporary_scope_as = party }
+			}
+			else_if = {
+				limit = {
+					exists = location
+					exists = location.county
+				}
+				location.county.holder ?= { save_temporary_scope_as = party }
+			}
 		}
 	}
 
+	# Cheaper for each of the actor and the party with a lower prices government
 	if = {
 		limit = {
 			scope:actor = {
 				carnx_is_lower_prices_government_trigger = yes
 			}
+		}
+		divide = 1.2
+	}
+	if = {
+		limit = {
 			scope:party ?= {
 				carnx_is_lower_prices_government_trigger = yes
 			}
 		}
-		value = 0.6
+		divide = 1.2
 	}
-	else_if = {
-		limit = {
-			OR = {
-				scope:actor = {
-					carnx_is_lower_prices_government_trigger = yes
+}
+
+# Calculates the slave price multiplier from the slave surplus or unmet need in the party's local market
+carnx_slave_price_market_multiplier = {
+	value = 1
+	# Determine party (buyer, seller, or recipient)
+	if = {
+		limit = { carnx_save_slave_price_party_trigger = yes }
+		scope:party = {
+			if = {
+				limit = {
+					exists = location
+					exists = location.barony
 				}
-				scope:party ?= {
-					carnx_is_lower_prices_government_trigger = yes
+				location.barony.trade_market = {
+					# Dearer with unmet need
+					multiply = {
+						value = "trade_good_unfulfilled_need(trade_good_type:trade_good_carnx_slaves)"
+						max = carnx_slave_price_market_max_units
+						multiply = carnx_slave_price_market_change_per_unit
+						add = 1
+					}
+					# Cheaper with surplus
+					divide = {
+						value = "trade_good_surplus(trade_good_type:trade_good_carnx_slaves)"
+						max = carnx_slave_price_market_max_units
+						multiply = carnx_slave_price_market_change_per_unit
+						add = 1
+					}
 				}
 			}
 		}
-		value = 0.8
 	}
-	else = {
-		value = 1
+}
+
+# Calculates the slave price multiplier from the character's greed, from 1 / 1.1 to 1.1
+carnx_slave_price_greed_multiplier = {
+	value = 1
+	# Dearer with greed
+	multiply = {
+		value = ai_greed
+		min = 0
+		multiply = 0.001
+		add = 1
+	}
+	# Cheaper with generosity
+	divide = {
+		value = ai_greed
+		max = 0
+		multiply = -0.001
+		add = 1
 	}
 }
 
@@ -1094,10 +1173,6 @@ carnx_slavery_attitude_employer_chance = {
 
 carnx_slave_trading_range_value = {
 	if = {
-		limit = { is_landless_adventurer = yes }
-		value = define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
-	}
-	else_if = {
 		limit = {
 			OR = {
 				exists = current_travel_plan
@@ -1105,6 +1180,14 @@ carnx_slave_trading_range_value = {
 			}
 		}
 		value = carnx_squared_distance_small
+	}
+	else_if = {
+		limit = { is_landless_adventurer = yes }
+		value = define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION
+	}
+	else_if = {
+		limit = { is_landless_merchant = yes }
+		value = carnx_squared_distance_massive
 	}
 	else = {
 		if = {

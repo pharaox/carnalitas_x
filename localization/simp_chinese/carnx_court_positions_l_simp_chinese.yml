@@ -19,8 +19,6 @@
  carnx_slave_eunuch_court_position:0 "奴隶宦官"
  carnx_slave_eunuch_court_position_desc:0 "$carnx_slave_eunuch_court_position$是在宫廷中颇具影响力的官员，同时也是奴隶或前奴隶。"
  
- hunt_can_hunt_parameter_tt:0 "[culture|E]允许狩猎"
- 
  faith_or_culture_allows_polygamy_or_concubines_tt: "你的[faith|E]或[culture|E]允许一夫多妻或纳[concubines|E]"
  faith_allows_slave_soldiers_tt: "你的[faith|E]允许招募[slave|E]士兵"
  
@@ -52,5 +50,5 @@
   # Slave Eunuch Tasks
  carnx_slave_eunuch_court_position_task_manage_palace_affairs:0 "掌管宫廷事务"
  carnx_slave_eunuch_court_position_task_manage_palace_affairs_desc:0 "$carnx_slave_eunuch_court_position$ 将全面负责宫廷日常运转，确保一切高效有序、无可挑剔。"
- carnx_slave_eunuch_manage_palace_affairs.tt:0 "$carnx_slave_eunuch_court_position$ 将显著提升首都 [county|E] 的 [development_growth|E]."
+ carnx_slave_eunuch_manage_palace_affairs.tt:0 "$carnx_slave_eunuch_court_position$ 将显著提升首都 [county|E] 的 [prosperity_growth|E]."
  

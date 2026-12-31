@@ -1,3 +1,12 @@
 ﻿l_korean:
  carnx_tradition_placeholder_name: "임시 전통"
  carnx_tradition_placeholder_desc: "이것은 error.log에서 오류를 방지하기 위한 임시 전통입니다."
+
+ carnx_tradition_slave_traders_name: "노예 무역상"
+ carnx_tradition_slave_traders_desc: "이 문화는 여러 세대에 걸쳐 포로들을 먼 나라에 팔아 왔습니다. 전사와 상인, 선원 모두가 그 몫을 챙깁니다."
+ carnx_tradition_slave_traders_rite_tt: "$carn_doctrine_other_slavery_name$(은)는 [culture_head|E]의 [faith|E]에서 [criminal|E]가 아니어야 함"
+ culture_parameter_carnx_slave_exporter: "[tribal|E] [holdings|E]와 [yurts|E]가 단계당 두 배의 [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon](을)를 공급하며, [castle|E] 및 [temple_citadel|E] [holdings|E]도 이를 공급함"
+ culture_parameter_carnx_slavery_tolerant: "[slavery|E]가 용인되며, [holdings|E]가 $carnx_slave_district$(을)를 갖춘 채로 시작할 가능성이 더 높음"
+
+ carnx_innovation_slave_labor: "노예 노동"
+ carnx_innovation_slave_labor_desc: "우리 땅에서는 노예들이 들판과 작업장, 가정에서 자유민과 나란히 일합니다. 언제나 그래 왔기에, 이를 의문시하는 이는 거의 없습니다."

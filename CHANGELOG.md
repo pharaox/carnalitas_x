@@ -1,5 +1,118 @@
 # Changelog
 
+## Version 0.34.0
+
+### Slaves as a Trade Good
+
+* Added slaves as a new trade good, with their own supply and demand in markets. Slaves are supplied and needed by the buildings of the new *Slave Economy* district, depending on the holding's other districts, culture, and faith. Slaves are also supplied by nomads, raids, and sieges, and are traded by merchants like other trade goods.
+* Added the *Encourage Slavery* and *Discourage Slavery* decisions to add, upgrade, downgrade, or remove the *Slave Economy* district, as well as the *Slave Labor* innovation and the *Slave Traders* tradition for historical cultures that tolerated or traded slaves.
+* Slave prices now depend on the slave surplus or unmet need in local markets, and merchants whose trade routes carry slaves get better prices.
+
+### Decisions
+
+* Slave markets while visiting holdings are now available in holdings with slave trade buildings or modifiers, instead of holdings with trade-related districts, trade-related domicile buildings, or special districts.
+* Tribal holdings now need the same prosperity as other holdings to have a slave market.
+
+### Game Rules
+
+* Added the *Slave Trade Only* setting to the *Slave Market Availability* game rule, to allow slave markets only in holdings that supply or trade slaves, and in kingdom or empire capitals.
+
+### Interactions
+
+* Slaves can now only be bought from rulers and slave merchants, in the same way as they can only be sold to rulers and slave traders.
+* AI characters are now unwilling to buy back a slave that they sold in the last 2 years.
+
+### Balance
+
+* All slave price factors now work in the same way in both directions, by multiplying or dividing the price by the same number.
+* Slave prices for the player are now multiplied by 1.2 when buying and divided by 1.2 when selling.
+* Slave prices are now divided by 1.2 for each party that has a tribal or nomadic government.
+* Slave prices are now multiplied or divided by up to 1.1 for the recipient's greed.
+* Slave prices are now multiplied or divided by 1.1 for a party that has a *Slave Trader* attitude.
+* Traveling merchants and landless adventurers now have the *Small* trading range, like other traveling characters.
+
+### UI
+
+* Messages for buildings that are added or upgraded by effects are now combined into one message. This also applies to vanilla buildings.
+
+### Localization
+
+* Added French, Russian, Korean, and Chinese translations for the new texts.
+
+### Bug Fixes
+
+* Fixed rare errors in `error.log` with armies in `carnx_is_unavailable_slave_trigger`, and with rulers without a capital province in `carnx_get_template_character_effect`.
+* Fixed incest with slaves in sex interactions to be judged by the character's own rite instead of the main rite of their faith.
+
+## Version 0.33.0
+
+### Decisions
+
+* Added the *Buy & Sell Slaves* event chain to the *Visit Holding* decision for merchants.
+* Slave markets are now also available in large enough settlements, and in holdings with an entrepot, trade post, Feast Halls, or Wantilans district.
+* Tribal holdings now need only half the prosperity of other holdings to have a slave market.
+
+### Balance
+
+* Merchants now always have the *Massive* trading range.
+* AI merchants and landless adventurers are now more willing to buy and sell slaves while visiting holdings.
+
+### Compatibility
+
+* Adapted to CK3 1.21.2 and latest Unofficial Patch changes.
+
+### Bug Fixes
+
+* Fixed slave children not gaining personality traits, and slaves being excluded from other events about themselves.
+* Fixed the AI not keeping recently bought slaves for at least 2 years.
+* Fixed AI visitors sometimes going back to the same slave merchants until the game stops the visit.
+
+## Version 0.32.1
+
+### Compatibility
+
+* Adapted to CK3 1.21.1 and latest Unofficial Patch changes.
+
+## Version 0.32.0
+
+### Compatibility
+
+* Adapted to CK3 1.21.0 and Carnalitas 2.19.
+
+## Version 0.31.1
+
+### Compatibility
+
+* Adapted to CK3 1.20.1 and latest Unofficial Patch changes.
+
+## Version 0.31.0
+
+### Compatibility
+
+* Adapted to CK3 1.20.0.3 and Carnalitas 2.17.
+
+## Version 0.30.3
+
+### Events
+
+* Generated slaves are now much less likely to come from far away in slave trading events.
+
+### Bug Fixes
+
+* Fixed pool slaves being inappropriately selected by events in some cases.
+* Fixed courtier slaves being inappropriately selected by some events such as "A Courtier Between Friends".
+
+## Version 0.30.2
+
+### Compatibility
+
+* Adapted to latest Unofficial Patch changes.
+
+### Bug Fixes
+
+* Fixed the slave price breakdown tooltip.
+* Relaxed the conditions for selling slaves.
+
 ## Version 0.30.1
 
 ### Compatibility

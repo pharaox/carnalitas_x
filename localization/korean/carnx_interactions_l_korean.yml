@@ -113,6 +113,7 @@
  carnx_lacking_commanders_reason: "[recipient.GetShortUIName|U]에게 좋은 지휘관이 필요할 수 있음: $VALUE|=+0$"
  carnx_not_enough_gold_reason: "[actor.GetShortUIName|U](이)가 가격을 감당할 수 없음: $VALUE|=+0$"
  carnx_slave_recently_bought_reason: "[recipient.GetShortUIName|U](이)가 최근 [secondary_recipient.GetShortUIName|U](을)를 구매했고 [secondary_recipient.GetHerHim]를 유지하고 싶어 함: $VALUE|=+0$"
+ carnx_slave_recently_sold_reason: "[recipient.GetShortUIName|U](이)가 최근 [secondary_recipient.GetShortUIName|U](을)를 판매했고 [secondary_recipient.GetHerHim]를 다시 사고 싶어 하지 않음: $VALUE|=+0$"
  carnx_reluctant_to_spend_gold_reason: "[recipient.GetSheHe|U]가 [gold|E]를 쓰기를 꺼림: $VALUE|=+0$"
  carnx_recipient_poor_reason: "[recipient.GetShortUIName|U](이)가 [recipient.GetHerselfHimself](을)를 가난하다고 여김: $VALUE|=+0$"
  carnx_recipient_rich_reason: "[recipient.GetShortUIName|U](이)가 [recipient.GetHerselfHimself](을)를 부유하다고 여김: $VALUE|=+0$"

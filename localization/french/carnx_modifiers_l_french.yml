@@ -12,3 +12,28 @@
 
  carnx_slavery_attitude_employer_modifier:0 "Employeur d’esclaves"
  carnx_slavery_attitude_employer_modifier_desc:0 "Ce personnage aime employer des esclaves car il les considère comme plus loyaux.\n$EFFECT_LIST_BULLET$ Peut employer les esclaves à d’autres tâches et à des salaires moins élevés"
+
+ carnx_slave_district_modifier:0 "$carnx_slave_district$"
+ carnx_slave_district_modifier_desc:0 "Le commerce et la possession d’esclaves sont encouragés dans cette [holding|El]."
+
+ carnx_raid_captives_modifier:0 "Captifs de pillage"
+ carnx_raid_captives_modifier_desc:0 "Des captifs d’un [raid|El] récent sont vendus ici."
+
+ carnx_siege_captives_modifier:0 "Captifs de siège"
+ carnx_siege_captives_modifier_desc:0 "Des captifs d’un [siege|El] récent sont vendus ici."
+
+ carnx_yurt_slaves_modifier:0 "Captifs des steppes"
+ carnx_yurt_slaves_modifier_desc:0 "Les captifs des royaumes [Concept('nomadic','nomades')|E] sont vendus dans leur [yurt|El]."
+
+ carnx_slave_trade_site_modifier:0 "Lieu de traite des esclaves"
+ carnx_slave_trade_site_modifier_desc:0 "Depuis des générations, des captifs venus de partout sont vendus ici, ou envoyés plus loin."
+
+ league_focused_category_carnx_slaves_modifier:0 "Spécialité de la ligue : les [GetTradeGoodCategory('trade_category_carnx_slaves').GetNameNoTooltip|l]"
+ league_focused_category_carnx_slaves_modifier_desc:0 "Cette [trade_league|El] a choisi la catégorie [GetTradeGoodCategory('trade_category_carnx_slaves').GetName] comme [league_focus|El]."
+
+ gdp_tgf_outside_partners_carnx_slaves_modifier:0 "$gdp_tgf_outside_partners_modifier$"
+ gdp_tgf_outside_partners_carnx_slaves_modifier_desc:0 "$gdp_tgf_outside_partners_modifier_desc$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier:0 "$gdp_tgf_kept_in_family_modifier$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier_desc:0 "$gdp_tgf_kept_in_family_modifier_desc$"
+ gdp_tgf_old_habits_carnx_slaves_modifier:0 "$gdp_tgf_old_habits_modifier$"
+ gdp_tgf_old_habits_carnx_slaves_modifier_desc:0 "$gdp_tgf_old_habits_modifier_desc$"

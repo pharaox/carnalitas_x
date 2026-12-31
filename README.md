@@ -4,9 +4,11 @@
 
 A comprehensive rework of the Carnalitas slavery system aiming at improved balance and better integration with other aspects of the game.
 
-The latest version is compatible with CK3 1.19.x and Carnalitas 2.16. If you are still on CK3 1.18.x, use [version 0.29.3](https://github.com/pharaox/carnalitas_x/releases/download/0.29.3/carnalitas_slavery_reimagined-0.29.3.zip) instead with Carnalitas 2.15.
+The latest version is compatible with CK3 1.21.x and Carnalitas 1.21.1.1. If you are still on CK3 1.20.x, use [version 0.31.1](https://github.com/pharaox/carnalitas_x/releases/download/0.31.1/carnalitas_slavery_reimagined-0.31.1.zip) instead with Carnalitas 2.18.
 
-The latest version of the CSR AGOT compatibility mod is compatible with CK3 1.18.x, Carnalitas 2.15, CSR 0.29.x, and AGOT 0.4.26+. Use it with [Carnalitas AGOT Compatibility](https://www.loverslab.com/files/file/32307-carnalitas-agot-compatibility/).
+The latest version of the CSR AGOT compatibility mod is compatible with CK3 1.19.x, Carnalitas 2.16, CSR 0.30.x, and AGOT 0.5.2+. Use it with [Carnalitas AGOT Compatibility](https://www.loverslab.com/files/file/32307-carnalitas-agot-compatibility/). It should be compatible with most (but not all) AGOT submods. Load Carnalitas and mods based on it after AGOT and other AGOT submods.
+
+**New feature: Slaves are now a trade good!** Slaves have their own supply and demand in markets, just like grain, silk, or spices. A new *Slave Economy* district puts slaves to work as soldiers, servants, field workers, miners, and more, depending on the holding's other districts, culture, and faith. Nomads, raids, and sieges bring in fresh captives, and merchants carry slaves along their trade routes to where they are needed. The slave trade also determines where and at what price you can buy and sell slaves.
 
 ## Overview
 
@@ -14,7 +16,7 @@ The latest version of the CSR AGOT compatibility mod is compatible with CK3 1.18
 
 In particular:
 
-* Slave prices don't correspond well to other aspects of the game, they are way to high with claims and way to low otherwise.
+* Slave prices don't correspond well to other aspects of the game. They are way too high with claims and way too low otherwise.
 * The reasons behind the AI accepting or initiating slavery interactions are not convincing, and the AI never initiates some of them.
 * It's not exactly easy for the player to find rulers willing to buy or sell slaves, and there are rather few slaves owned by the AI to begin with.
 * *Enslave* is possible on free courtiers, which doesn't make much sense.
@@ -37,8 +39,9 @@ With this mod:
 * **Additional slaves** fit for specific occupations are spawned into the world via events. Useful characters are more likely to be captured (and then enslaved) instead of killed during raids and sieges.
 * There are **slavery-related flavor events**, such as a slave running away, demands for a slave's freedom, etc. There are also hidden events for AI rulers to interact with their slaves in ways that were previously only available to the player, e.g. have sex with them.
 * There are **fame traits** that add roleplaying flavor, such as the negative *Infamous Slaver* trait and the positive *Famous Liberator* trait.
+* **Slaves are a trade good** with their own supply and demand in markets. Slaves are supplied and needed by the buildings of a new *Slave Economy* district, depending on the holding's other districts, culture, and faith. Slaves are also supplied by nomads, raids, and sieges, and are traded by merchants like other trade goods. This also affects where and at what price slaves can be bought and sold.
 
-This mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC.
+This mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers and merchants to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC.
 
 All taken together, slaves are now genuinely useful to their owners, there is an actual demand for them conditioned by religion and culture, and this demand is satisfied by warfare, raiding, slave trade, and slave-related events. As a player, you can choose between many different ways to interact with the system to either roleplay or use it to your advantage, and it's more challenging and hopefully more interesting to do this.
 
@@ -87,6 +90,7 @@ If you like this mod, you may also consider my other mods:
 * [Search & Trade Artifacts](https://steamcommunity.com/sharedfiles/filedetails/?id=2962238514), search for artifacts, buy them from other characters, and sell them to other characters.
 * [Travelers](https://steamcommunity.com/sharedfiles/filedetails/?id=3082182371), characters always travel to their home when it changes instead of teleporting.
 * [Active Courtiers](https://steamcommunity.com/sharedfiles/filedetails/?id=3157170996), courtiers search for spouses themselves for less micromanagement, stronger AI, and immersion.
+* [Pyrates](https://steamcommunity.com/sharedfiles/filedetails/?id=3797518189), take landless adventure to the seas with new buildings, contracts, and events.
 
 Thumbnail Source: [*The Slave Market* by José Navarro y Llorens](https://artvee.com/dl/the-slave-market-2/)
 
@@ -100,9 +104,17 @@ As in Carnalitas, slaves can be bought or sold via the *Buy Slave* and *Sell Sla
 
 In this mod, slaves are bought and sold at prices that better correspond to the cost of recruiting guests. Most of the factors influencing the base price of a slave are the same as those influencing the cost of recruiting a guest, with similar impact, such as base, claims, dynasty prestige level, genetic, commander, and other traits, and skills. There are also some unique factors, such as attraction, visibly fertile female, and age.
 
-Actual buy and sell transactions are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by a factor depending on AI greed, and an additional factor of 0.67 for the bid price if the initiating party is the player. As a result, the player always sells at lower prices compared to the AI. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+Actual buy and sell transactions are settled at the *bid price* (buyer's price) if the initiating party is the seller, and the *ask price* (seller's price), if the initiating party is the buyer. These prices are calculated by multiplying the base price by several factors:
 
-Characters with the [*Slave Trader* attitude](#slavery-attitudes) get more favorable prices when buying and selling slaves. Currently, these prices are 10% lower when buying and 10% higher when selling.
+* The other party's greed: greedy characters ask for more and offer less, and generous characters ask for less and offer more. Prices are multiplied or divided by up to 1.1.
+* Tribal, wanua, nomadic, or herder governments: prices are divided by 1.2 for each party of the deal that has such a government.
+* The player's "profit margin": if the initiating party is the player, prices are multiplied by 1.2 when buying, and divided by 1.2 when selling.
+
+All factors work in the same way in both directions, by multiplying or dividing the price by the same number. As a result, the player buys at higher prices and sells at lower prices compared to the AI. The player can only make a profit from buying and selling slaves by finding good deals, for example by buying from generous or tribal characters and selling to others. This is done to prevent exploits, and to make it a bit more challenging for the player to use the trading system to their advantage.
+
+Characters with the [*Slave Trader* attitude](#slavery-attitudes) get more favorable prices when buying and selling slaves. Currently, these prices are divided by 1.1 when buying and multiplied by 1.1 when selling.
+
+Starting with version 0.34.0, slave prices also depend on the supply and demand of slaves in local markets, and merchants who trade slaves get more favorable prices as well, see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves).
 
 #### AI Willingness to Buy or Sell
 
@@ -117,6 +129,8 @@ When buying slaves, the AI acceptance is influenced by a comprehensive estimatio
 * The buyer's wealth.
 
 When selling, the AI acceptance is influenced by similar factors, but working in the opposite direction. Factors such as the AI's opinion of the other party play a minor role, and dread plays no role at all. In addition, the AI will never offer to pay more than their "short term gold" (the portion of the AI's budget that can be used for short term purchases), and will only sell if the other party offers enough gold to pay the full price.
+
+Slaves can only be bought from rulers and slave merchants, and only sold to rulers and slave traders. Slave merchants are much more willing to sell, and slave traders are much more willing to buy, for consistency with their roles in the [*Buy & Sell Slaves* event chain](#buying-and-selling-slaves-while-visiting-holdings). Other characters are very unwilling to sell a slave that they bought in the last 2 years, or to buy back a slave that they sold in the last 2 years.
 
 When deciding to initiate buying or selling of slaves, the AI is driven by much the same considerations. Unlike Carnalitas, AI rulers will attempt to both buy and sell slaves from / to other AI rulers (never the player).
 
@@ -136,21 +150,26 @@ For added realism and also to improve performance on lower-end machines, whether
 * *Within Trading Range*: Rulers and wandering characters within a dynamic trading range depending on rank (smallest for counts, largest for emperors), measured as the distance between capitals. This is the default setting.
 * *All Rulers*: All rulers and wandering characters within diplomatic range (more buyers or sellers, worse performance and realism).
 
-Since version 0.24.2, the dynamic trading ranges have been significantly reduced compared to previous versions to account for the larger number of available slaves and slave traders in latest CSR versions. If a character is traveling, their trading range is reduced even further, and centered on their location, rather than their capital. Landless adventurers always have the *Small* trading range for consistency with other vanilla interactions, and because they can also trade slaves while visiting holdings.
+Since version 0.24.2, the dynamic trading ranges have been significantly reduced compared to previous versions to account for the larger number of available slaves and slave traders in latest CSR versions. If a character is traveling, their trading range is reduced even further, and centered on their location, rather than their capital. Landless adventurers always have the *Small* trading range for consistency with other vanilla interactions, and because they can also trade slaves while visiting holdings. Merchants have the *Massive* trading range unless they are traveling, since vanilla also gives them a much larger range than landless adventurers.
 
 The AI uses a slightly different version of the above due to engine limitations.
 
 #### Buying and Selling Slaves While Visiting Holdings
 
-Starting with version 0.23.0, this mod also a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
+Starting with version 0.23.0, this mod also adds a new *Buy & Sell Slaves* event chain to the *Visit Holding* decision for landless adventurers, and since version 0.33.0 also for merchants, to allow them to buy and sell slaves while visiting holdings, similarly to buying and selling artifacts introduced in the "Roads to Power" DLC. This is enabled by default but can be disabled via the *Visit Holding Improvements* game rule.
 
-Slave markets are available in all non-temple holdings above certain development level, configurable via the *Slave Market Availability* game rule. They are also available in holdings having trade-related economy buildings, trade-related domicile buildings, or special buildings, as well as in kingdom or empire capitals.
+Slave markets are available in non-temple holdings with slave trade buildings or modifiers (see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves)), and in kingdom or empire capitals. Depending on the *Slave Market Availability* game rule, slave markets are also available in other non-temple holdings. It has the following settings:
 
-In addition to buying and selling slaves, the adventurer may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). The adventurer's partner may also object to trading slaves if they are compassionate or pious enough.
+* *All Non-Temple*: All non-temple holdings.
+* *All Non-Temple, Min 10 Prosperity*: Non-temple holdings with at least 10 prosperity or the size of a Town. This is the default.
+* *All Non-Temple, Min 20 Prosperity*: Non-temple holdings with at least 20 prosperity or the size of a City.
+* *Slave Trade Only*: No other holdings.
 
-The slave prices are consistent and based on the criteria used by the mod, although the adventurer may haggle for a better price when selling. Slaves that are not bought will be sold off (disappear) or freed after some time.
+In addition to buying and selling slaves, the adventurer or merchant may also refuse to participate in the slave trade outright. This disables the corresponding options for a certain cooldown period (currently 1 year). Their partner may also object to trading slaves if they are compassionate or pious enough.
 
-AI landless adventurers will regularly buy and sell slaves as well.
+The slave prices are consistent and based on the criteria used by the mod, although the adventurer or merchant may haggle for a better price when selling. Slaves that are not bought will be sold off (disappear) or freed after some time.
+
+AI landless adventurers and merchants will regularly buy and sell slaves as well.
 
 ### Enslaving and Seizing Prisoners
 
@@ -273,6 +292,165 @@ In addition, if Carnalitas lactation is enabled, the milk production amount is t
 
 With this mod, characters who can be enslaved and have a base price higher than a threshold are now captured instead of killed during raids and sieges. This threshold is lower for characters with the [*Slaver* attitude](#slavery-attitudes). In addition, characters captured during a raid have 50% chance of getting the "marked for enslavement" modifier, which makes enslavement by the AI more likely. This increases the number of characters enslaved as a result of warfare or raiding.
 
+### Slaves as a Trade Good
+
+Starting with version 0.34.0, this mod adds slaves as a new trade good, with their own supply and demand in markets. Slaves are supplied mainly by tribal holdings, nomads, raids, and sieges. They are needed mainly by holdings where slaves were used historically, for example as soldiers, servants, field workers, or miners. Slaves are traded by merchants on their trade routes, in the same way as other trade goods.
+
+Slave characters are still bought, sold, and captured as before. Buying, selling, or capturing a slave character doesn't change the number of slaves in markets. However, the slaves in markets affect where and at what price slave characters can be bought and sold, see [Impact on Buying and Selling Slaves](#impact-on-buying-and-selling-slaves).
+
+#### Slave Economy District
+
+Most of the slave supply and demand comes from the new *Slave Economy* district. This district is added to a holding in an extra district slot, so it never takes the place of another district.
+
+At game start, many holdings get the *Slave Economy* district, at a level that depends on their culture, faith, and size, see [Slave Economy District at Game Start](#slave-economy-district-at-game-start). After that, you can add or upgrade the district in one of your holdings via the new *Encourage Slavery* decision, and downgrade or remove it via the new *Discourage Slavery* decision. Both decisions cost 25 prestige, as well as half the gold cost of the level that is added or removed, which is 25, 50, 100, or 150 gold for levels I to IV. The *Encourage Slavery* decision is not available if the slave trade is illegal in your faith, see [Cultures and Faiths](#cultures-and-faiths).
+
+The district can't be added to a holding that already has the maximum of 7 district slots, or that has an inactive district. Nomad and herder holdings can't have the district, since they can't have any buildings.
+
+The district's main building has 4 levels. Its level determines how many demand buildings the district can have:
+
+* Level I: 1 demand building
+* Level II: 2 demand buildings
+* Level III: 4 demand buildings
+* Level IV: 6 demand buildings
+
+In addition, the district has one more building slot for the *Captives and Debtors* or the *Slave Entrepôt* building, if the holding has one of them. This slot is never taken by demand buildings.
+
+The main building can be upgraded at most one level above the level needed for all demand buildings of the holding. This prevents paying for building slots that would stay empty.
+
+The other buildings of the district can't be built directly. They are added, upgraded, downgraded, or removed automatically, depending on the holding and its other districts. Upgrades of the district's buildings, including its main building, can be queued, but they will never start. Their levels are only changed by the decisions and automatically.
+
+When a tribal holding is converted to a castle or another holding type, its *Slave Economy* district is kept. In a few rare cases, such as when a temple is converted to a city, the district is lost. Random building damage, for example from raids, never affects the *Slave Economy* district, since its buildings already follow the damage to the holding's other districts.
+
+The AI uses the *Encourage Slavery* and *Discourage Slavery* decisions as well. AI rulers try to keep the district in each of their holdings close to the level that it would get at game start under the current conditions. They only use the decisions if they can afford them. Greedy or callous rulers are more likely to encourage slavery, while generous or compassionate rulers are more likely to discourage it. Rulers with the *Slaver*, *Slave Trader*, or *Slave Employer* [attitude](#slavery-attitudes) are also more likely to encourage slavery, and rulers with the *Liberator* attitude are more likely to discourage it. AI rulers also discourage slavery in holdings where the slave trade is illegal.
+
+#### Slave Economy District at Game Start
+
+At game start, each holding gets a starting level for its *Slave Economy* district. This level is the sum of the following points:
+
+* -2 if the holding's culture doesn't [tolerate slavery](#cultures-and-faiths).
+* +1 if the holding's culture is a [slave exporter](#cultures-and-faiths).
+* -1 for each era that the holding's culture has reached: early medieval, high medieval, and late medieval.
+* +1 if the holding's faith accepts slavery of hostile faiths (*Hostile Faith Slavery* is *Accepted*).
+* +1 if the holding's faith accepts slavery of righteous faiths (*Righteous Faith Slavery* is *Accepted*).
+* +1 if the holding is the capital of a trade market.
+* +1 if the holding's settlement size is 4 or more, or +2 if it is 7 or more.
+* +1 if the holding's prosperity is 10 or more, or +2 if it is 20 or more.
+
+If the starting level is 0 or less, the holding doesn't get the district, unless it is a [slave trade site](#entrepots-and-slave-trade-sites), which always gets at least level I. The starting level is also limited to level IV, and to one level above the level needed for all demand buildings of the holding. In faiths where the slave trade is illegal, no holdings get the district.
+
+For example, in 867 Constantinople and Kumbi get level IV, Venice gets level III, Aden gets level II, a market capital in Germany gets level I, and a minor holding in Arabia gets no district.
+
+Since cultures lose a point for each new era, holdings get fewer and smaller *Slave Economy* districts in later start dates. For the same reason, AI rulers add and upgrade fewer districts as their cultures reach new eras during the game.
+
+#### Demand Buildings
+
+Demand buildings need slaves. Each demand building is related to certain other districts, and is only added if the holding has at least one of them. There are 9 demand buildings:
+
+* *Slave Soldiers*: military, border forts, tribal military, and wanua districts, restricted to Muslim provinces, gives levy size
+* *Slave Market*: market districts, gives commerce taxes
+* *Household Slaves*: household, bureaucratic, and patrician districts, gives prestige
+* *Field Slaves*: manor houses, villages, and tribal economy districts, as well as all resource districts not listed below (crops, livestock, textiles, and plantations), gives food supply
+* *Mine Slaves*: mine, salt, and stone resource districts, gives mining taxes
+* *Workshop Slaves*: guild districts and ceramics resource districts, gives prosperity growth
+* *Temple Slaves*: temple, religious community, and mandala districts, restricted to Hindu, Buddhist, Taoist, and Zoroastrian provinces, gives religious taxes
+* *Slave Entertainers*: entertainment districts, gives urban taxes
+* *Slave Laborers*: urban housing, walls, and port districts, as well as forestry, fish, furs, ivory, and amber resource districts, gives settlement size baseline
+
+With the *Fantasy* universe game rule, *Slave Soldiers* and *Temple Slaves* are not available.
+
+The level of a demand building, from I to IV, depends on the total level of all buildings in its related districts, including their main buildings. It is level I for a total level of 1 to 7, level II for 8 to 14, level III for 15 to 21, and level IV for 22 or more. Each level needs 5 slaves, so a level IV demand building needs 20 slaves.
+
+If the holding has more demand buildings than slots, the demand buildings with the highest total levels are added first. A new demand building is only added when a slot is free, and never replaces an existing one.
+
+While its need for slaves is met, a demand building gives its bonus. The bonus at each level is about half of what vanilla gives for meeting a similar need, since slaves were only part of the workforce. However, a demand building with slaves also lowers the county control baseline by 0.5 and popular opinion by 1 per level. In cultures that don't tolerate slavery, it lowers popular opinion by 2 per level instead. A demand building without slaves gives no bonus and has no costs.
+
+#### Supply Buildings and Modifiers
+
+Slaves are supplied by the following buildings and modifiers:
+
+* *Captives and Debtors*: A building of the *Slave Economy* district in tribal holdings, as well as in castles and temple citadels of cultures that tolerate slavery. Its level follows the level of the holding's main building (tribe, castle, or temple citadel). It supplies 5 slaves per level, or 10 in cultures that are slave exporters. Tribal holdings get 2 levels of this building for each level of the tribe, so they supply twice as many slaves as castles.
+* *Steppe Captives*: A modifier in the province of a nomad's yurt. It supplies 5 slaves per level of the yurt, or 10 if the nomad's culture is a slave exporter. It is updated once a year.
+* *Raid Captives*: A modifier in the raider's capital, added when the raiders deliver their loot. It supplies 4 slaves for every 10 loot, from 4 to 40, for 5 years.
+* *Siege Captives*: A modifier in the besieger's capital, added when a siege loots a holding. It supplies 4 slaves for each level of the holding's settlement size, from 4 to 40, for 5 years.
+* *Slave Trade Site*: A modifier at slave trade sites and entrepots, see [Entrepots and Slave Trade Sites](#entrepots-and-slave-trade-sites).
+
+Each raid or siege adds its own modifier, so several of them can be active at the same time. Like the production of other trade goods, the production of these modifiers is reduced while their province is besieged. Nomads have no demand for slaves, so all slaves supplied by them can be traded.
+
+The *Captives and Debtors* building also raises commerce taxes and lowers the county control baseline by 0.5 per level. In cultures that are slave exporters, both effects are twice as large. In cultures that don't tolerate slavery, it also lowers popular opinion by 1 per level. Unlike demand buildings, these effects don't depend on any need being met.
+
+#### Entrepots and Slave Trade Sites
+
+Vanilla entrepots pass goods on to other markets over long distances. In holdings with an entrepot district, the *Slave Economy* district has a *Slave Entrepôt* building, which does the same for slaves. Its need can only be met by slaves imported from other markets, and these slaves are sold again: 25, 50, 100, or 150 slaves at levels I to IV. Its need is only met after all other needs for slaves in its market, so a *Slave Entrepôt* in a market with unmet need for slaves stays empty. Its level follows the level of the district's main building. It has no costs, since the slaves only pass through.
+
+In addition, 20 holdings on historical slave trade routes are slave trade sites. They also get a *Slave Entrepôt*, and at game start they get at least a level I *Slave Economy* district. These holdings are:
+
+* Sahel and Sahara: Takrur, Kumbi, Gao, Wargla, Zawila, and Tripoli in Libya
+* Nile and Red Sea: Alexandria, Old Dongola, and Jidda
+* Swahili and Somali coasts: Mogadishu and Unguja Ukuu
+* Western Europe: Marseille, Pisa, and Dublin
+* Levant, Black Sea, and Volga: Tripoli in Syria, Trebizond, and Bolghar
+* Persia and Central Asia: Isfahan, Gurganj, and Kabul
+
+While a slave trade site or a holding with an entrepot has a *Slave Entrepôt* and the slave trade is legal there, it also has the *Slave Trade Site* modifier, which supplies 20 slaves. This makes up for the *Captives and Debtors* building, whose slot is taken by the *Slave Entrepôt*.
+
+#### Cultures and Faiths
+
+Cultures that tolerate slavery have the new *Slave Labor* innovation. Holdings of these cultures are more likely to get a *Slave Economy* district, their castles and temple citadels also supply slaves, and their demand buildings lower popular opinion less. This innovation can't be researched and doesn't spread to other cultures, but divergent and hybrid cultures inherit it from their parent cultures.
+
+At game start, cultures of the following heritages get the *Slave Labor* innovation:
+
+* Middle East and North Africa: Arabic, Berber, Egyptian, Iranian, Israelite, and Syriac
+* Mediterranean and Black Sea: Byzantine, Caucasian, Iberian, and Latin
+* Sub-Saharan Africa: Akan, Bantu, Central African, East African, Sahelian, Senegambian, Somalian, West African, and Yoruba
+* Steppe: Hunnic, Magyar, Mongolic, Tungusic, and Turkic
+* Europe: Balto-Finnic, Baltic, East Slavic, South Slavic, Ugro-Permian, and Volga-Finnic
+* Europe, only in the 867 and 1066 starts: Brythonic, Goidelic, North Germanic, West Germanic, and West Slavic
+* Europe, only in the 867 start: Central Germanic and Frankish
+* Asia: Austronesian, Burman, Buyeo, Dravidian, Indo-Aryan, Korean, Mon-Khmer, Qiangic, Tai, Tibetan, and Viet
+* Asia, only in the 867 start: Chinese and Japonic
+
+Cultures that sold slaves to others have the new *Slave Traders* tradition. Their *Captives and Debtors* buildings and yurts supply twice as many slaves, and their holdings are more likely to get a *Slave Economy* district. The tradition also gives more loot from raids, but slower cultural acceptance. Cultures that adopt it also start to tolerate slavery. It can only be adopted if *Hostile Faith Slavery* is not *Criminal* in the faith of the culture head.
+
+At game start, the following cultures get the *Slave Traders* tradition:
+
+* Trans-Saharan trade: Pulaar, Wolof, Soninke, Malinke, Sorko, Hausa, Kanuri, Zaghawa, Gaw, and Songhai
+* Baltic and North Sea: Norse, Prussian, Lithuanian, and Estonian, as well as Norse-Gael, Polabian, and Pomeranian only in the 867 and 1066 starts
+* Slavic lands, only in the 867 start: Polish, Czech, Slovien, Russian, Ilmenian, Severian, and Volhynian
+* Volga and the steppe: Bolghar, Cuman, Kipchak, Turkish, and Mogyer, as well as Pecheneg only in the 867 and 1066 starts, and Khazar, Karluk, and Kimek only in the 867 start
+* Nile, Red Sea, and Indian Ocean: Nubian, Afar, Somali, and Swahili
+* Malay Archipelago and the Philippines: Malay, Javanese, and Bisayan
+
+With [RICE](https://steamcommunity.com/sharedfiles/filedetails/?id=2273832430), the following RICE cultures also get the *Slave Traders* tradition:
+
+* Trans-Saharan trade: Toubou and Tuareg
+* Slavic lands, only in the 867 start: Krivich
+* Nile, Red Sea, and Indian Ocean: Harla
+* Malay Archipelago and the Philippines: Danao
+
+With the *Fantasy* universe game rule, no cultures get the *Slave Labor* innovation or the *Slave Traders* tradition at game start, and there are no slave trade sites.
+
+The slave trade is illegal in faiths where both *Righteous Faith Slavery* and *Hostile Faith Slavery* are *Criminal*. In provinces of such faiths, the buildings of the *Slave Economy* district are disabled, so they don't need or supply slaves, and have no bonuses or costs. Rulers of such faiths can't use the *Encourage Slavery* decision, their raids and sieges bring no captives, and their yurts supply no slaves. Faiths where slavery is only *Shunned* trade slaves as usual.
+
+#### Trading Slaves
+
+Slaves take part in vanilla trade features in the same way as other trade goods:
+
+* Merchants trade slaves on their trade routes, and AI rulers commission merchants to trade slaves.
+* Merchants gain trade expertise in slaves. Higher expertise gives better sell prices for slaves, lower buy prices for all goods, shorter abduction scheme phases, and longer trade routes.
+* Merchant companies can build *Slave Traders*, a trader building for slaves, in their *Marketplace*. It can only be built if the slave trade is legal in the merchant's faith.
+* The caravaneer purpose of merchant companies also speeds up gaining expertise in slaves.
+* Trade leagues can focus on slaves.
+* Merchant events can involve slaves, except for events whose texts or effects don't fit slaves.
+* Bonuses and maluses for all trade goods, such as those of merchant buildings or sieges, also apply to slaves.
+
+#### Impact on Buying and Selling Slaves
+
+The slaves trade good also affects where and at what price slave characters can be bought and sold:
+
+* Holdings in provinces with a *Slave Market*, *Slave Entrepôt*, or *Captives and Debtors* building, with the *Raid Captives*, *Siege Captives*, or *Steppe Captives* modifier, or with a domicile that has the *Slave Traders* building also have a slave market when [visiting holdings](#buying-and-selling-slaves-while-visiting-holdings).
+* Slave prices depend on the slaves in the market of the other party of the deal, which is the party that doesn't initiate it. Prices are multiplied by up to 1.1 if the market has an unmet need for slaves, and divided by up to 1.1 if it has a surplus of slaves. Each slave of unmet need or surplus adds 0.001 to this number, up to 100 slaves. This is shown as *Local Market* in the price breakdown. If the other party is not in any market, for example at sea, prices don't change.
+* Merchants whose trade routes carry slaves get more favorable prices, the same as with the [*Slave Trader* attitude](#slavery-attitudes): divided by 1.1 when buying and multiplied by 1.1 when selling. Commission routes don't count for this. This is shown as *Buyer Trade Routes* or *Seller Trade Routes* in the price breakdown, and stacks with the *Slave Trader* attitude.
+
 ### Slavery Attitudes
 
 Starting with version 0.13.0, this mod introduces *slavery attitudes*. You can choose a slavery attitude via the *Choose Slavery Attitude* decision to get a minor modifier and a unique slavery-related perk. There are 4 slavery attitudes:
@@ -297,7 +475,7 @@ Starting with version 0.13.0, this mod introduces *slavery attitudes*. You can c
 
 Slavery attitudes are mainly intended to enable additional roleplaying options for the player, but can also be chosen by the AI. Only about 10% to 20% of AI rulers will ever choose an attitude, the rest will remain "neutral". The likelihood of AI choosing a certain attitude is heavily influenced by their religion and government form, as well as their personality. Tribal and pagan rulers tend to choose *Slaver*, feudal and Christian rulers prefer *Liberator* or *Slave Trader*, clan and Muslim rulers tend to choose *Slave Employer*, and republics usually opt for *Slave Trader*.
 
-One intended and historically accurate outcome of this is that it results in actual "human trafficking" of slaves from realms where they are more easily created (tribal realms with a pagan religion) to realms where they are more in demand (clan and feudal realms with an abrahamic religion).
+One intended and historically accurate outcome of this is that it results in actual "human trafficking" of slaves from realms where they are more easily created (tribal realms with a pagan religion) to realms where they are more in demand (clan and feudal realms with an Abrahamic religion).
 
 ### Traits
 
@@ -320,7 +498,7 @@ Starting with version 0.18.0, this mod adds a leveled *Slaver* fame trait. The 2
 
 #### Buy Foreign Slaves
 
-Starting with version 0.29.0, this event can be triggered via the *Buy Foreign Slaves* decision. It has a fixed cooldown of 3 years and is only available to landed or landed administrative rulers. Landless adventurers can use the [*Visit Holding* decision](#buying-and-selling-slaves-while-visiting-holdings) instead.
+Starting with version 0.29.0, this event can be triggered via the *Buy Foreign Slaves* decision. It has a fixed cooldown of 3 years and is only available to landed rulers and to landless heads of administrative noble families or patrician families. Landless adventurers and merchants can use the [*Visit Holding* decision](#buying-and-selling-slaves-while-visiting-holdings) instead.
 
 In the event, slave traders bring two slaves for sale and you can buy one of them. The slaves are of faith and culture that is different from yours, and never of faith that falls under the *Slavery Crime* doctrine.
 
@@ -384,6 +562,7 @@ The following bugs present in Carnalitas have been fixed in this mod:
 * The *Demand Payment* vanilla interaction is no longer available on slaves since using it on slaves can be considered an exploit.
 * Slaves can be imprisoned without incurring tyranny, and can also be released from prison without losing dread.
 * Slaves are less likely to be converted to their owner's faith compared to other courtiers. This is mostly to prevent them to be freed too quickly as a result of the rebalanced impact of slavery doctrines.
+* Messages for buildings that are added or upgraded by effects, rather than constructed, are combined into one message. This also applies to vanilla buildings.
 
 ## Changes to Carnalitas
 
@@ -440,6 +619,7 @@ The sections below list the changes made to existing vanilla objects in somewhat
 
 ### Decisions (`decisions`)
 
+* `gdp_visit_holding_decision`: Enabling buying and selling slaves while visiting holdings for merchants as described in [Buying And Selling Slaves While Visiting Holdings](#buying-and-selling-slaves-while-visiting-holdings).
 * `visit_local_settlement_decision`: Enabling buying and selling slaves while visiting holdings as described in [Buying And Selling Slaves While Visiting Holdings](#buying-and-selling-slaves-while-visiting-holdings).
 
 ### Triggers (`scripted_triggers`)
@@ -449,6 +629,7 @@ The sections below list the changes made to existing vanilla objects in somewhat
 * `can_recruit_character_to_court_trigger`: Disabled the *Invite to Court* interaction for slaves.
 * `kick_from_court_validity_trigger`: Disabled the *Dismiss* interaction for slaves.
 * `can_take_religious_vows_disregard_marriage_trigger`: Disabled the *Take Vows* interaction for slaves.
+* `gdp_tgf_not_livestock_good_trigger`, `gdp_tgf_good_fits_imitator_trigger`, `gdp_tgf_good_fits_sample_trigger`, `gdp_tgf_good_fits_display_trigger`, `gdp_tgf_good_fits_packing_trigger`, `gdp_tgf_fledgling_buy_market_trigger`, `gdp_tgf_renowned_in_category_trigger`, `gdp_tgf_stranger_holder_market_trigger`: Excluded slaves from merchant events whose texts or effects don't fit them.
 * `is_available`: Prevented pool slaves from being selected in events.
 * `is_capable_adult`: Prevented pool slaves and slave owners from being selected by pool character selectors.
 * `ep1_is_valid_character_for_inspiration_trigger`: Prevented pool slaves and slave owners from becoming inspired.
@@ -459,7 +640,31 @@ The sections below list the changes made to existing vanilla objects in somewhat
 
 * `prisoner_of_war_capture_effect`: Added marking a certain percentage of characters captured during raids with a special modifier that increases their chance to be enslaved by the AI.
 * `imprison_tyranny_effect`: Ensured slaves can be imprisoned without gaining tyranny.
+* `destroy_random_building_variable_effect`: Excluded the *Slave Economy* district, whose buildings follow the holding's other districts.
+* `tgp_silk_road_feudalize_holding_effect`: Kept the *Slave Economy* district when a tribal holding is converted.
+* `gdp_tgf_add_category_modifier_effect`: Added the merchant event modifiers for slaves.
+* `gdp_apply_league_focused_category_modifier_effect`, `gdp_clear_league_focused_category_modifiers_effect`: Enabled trade leagues to focus on slaves.
 
 ### Modifiers (`scripted_modifiers`)
 
 * `ai_agent_join_chance_hostile_taboo_modifier`, `ai_agent_join_chance_hostile_grievous_modifier`: Made vengeful characters more willing to join schemes against the person who originally enslaved them.
+
+### Script Values (`script_values`)
+
+* `gdp_tgf_study_expertise_level_value`: Excluded slaves from the *Know the Goods* merchant event, whose effects don't fit them.
+
+### Laws (`laws`)
+
+* `company_purpose_caravaneer`: Added expertise gain for slaves.
+
+### Messages (`messages`)
+
+* `msg_building_done`: Combined the messages for buildings added or upgraded by effects into one.
+
+### Trade Good Categories (`trade_good_categories`)
+
+* `trade_category_all`, `trade_category_non_construction`, `trade_category_non_food`, `trade_category_non_luxury`, `trade_category_non_medicinal`: Added slaves, so they get the same general bonuses and maluses as other goods.
+
+### Custom Localization (`customizable_localization`)
+
+* `GetTradeGood`, `GetTradeGoodCategory`, `GetTradeGoodUnit`, `GetTgfGoodLook`, `GetTgfGoodIsAre`, `GetTgfGoodIsThat`, `GetTgfGoodItIs`, `GetTgfGoodItThem`, `GetTgfGoodGatherers`, `GetTgfGoodNickname`: Added entries for slaves.

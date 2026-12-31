@@ -1,5 +1,6 @@
 ﻿l_korean:
  carnx_debug_prefix: "[GetCurrentDate.GetStringShort]: [THIS.Char.GetFullNameNoTooltip] ([THIS.Char.GetID])"
+ carnx_debug_province_prefix: "[GetCurrentDate.GetStringShort]: [THIS.Province.GetNameNoTooltip] ([THIS.Province.GetID])"
 
  carnx_debug_msg_migrated: "[GetCurrentDate.GetStringShort]: CSR mod migrated"
 
@@ -9,12 +10,14 @@
  carnx_debug_msg_slave_seized: "$carnx_debug_prefix$: Slave seized"
  carnx_debug_msg_slave_ransomed: "$carnx_debug_prefix$: Slave ransomed"
  carnx_debug_msg_slave_gifted: "$carnx_debug_prefix$: Slave gifted"
+ carnx_debug_msg_slave_transferred: "$carnx_debug_prefix$: Slave transferred"
  carnx_debug_msg_slave_escaped: "$carnx_debug_prefix$: Slave escaped"
  carnx_debug_msg_slave_liberated: "$carnx_debug_prefix$: Slave liberated"
  carnx_debug_msg_slave_sold_off: "$carnx_debug_prefix$: Slave sold off"
 
  carnx_debug_msg_moving_slave_to_court: "$carnx_debug_prefix$: Moving slave to owner's court"
  carnx_debug_msg_moving_slave_to_pool: "$carnx_debug_prefix$: Moving slave to pool"
+ carnx_debug_msg_moving_slave_to_capital: "$carnx_debug_prefix$: Moving slave to owner's capital"
  carnx_debug_msg_moving_slave_to_location: "$carnx_debug_prefix$: Moving slave to owner's location"
  carnx_debug_msg_inheriting_slave: "$carnx_debug_prefix$: Inheriting slave"
  carnx_debug_msg_freeing_slave: "$carnx_debug_prefix$: Freeing slave"
@@ -229,7 +232,15 @@
  carnx_debug_msg_adding_slaver_trait_xp: "$carnx_debug_prefix$: Adding Infamous Slaver trait XP"
  carnx_debug_msg_adding_liberator_trait_xp: "$carnx_debug_prefix$: Adding Famous Liberator trait XP"
 
+ carnx_debug_msg_slavery_encouraged: "$carnx_debug_province_prefix$: Slavery encouraged, $carnx_slave_district_level$"
+ carnx_debug_msg_slavery_discouraged: "$carnx_debug_province_prefix$: Slavery discouraged, $carnx_slave_district_level$"
+ carnx_debug_msg_slave_district_restored: "$carnx_debug_province_prefix$: Slave district restored, $carnx_slave_district_level$"
+ carnx_debug_msg_slave_district_removed: "$carnx_debug_province_prefix$: Slave district removed"
+ carnx_debug_msg_raid_captives_added: "$carnx_debug_province_prefix$: Raid captives added: [SCOPE.ScriptValue('carnx_raid_captives_value')]"
+ carnx_debug_msg_siege_captives_added: "$carnx_debug_province_prefix$: Siege captives added: [SCOPE.ScriptValue('carnx_siege_captives_value')]"
+
  carnx_debug_msg_stats: "[GetCurrentDate.GetStringShort]: CSR statistics: [SCOPE.ScriptValue('carnx_stats_count_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_pool_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_former_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_female_slaves_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_owners_value')],[SCOPE.ScriptValue('carnx_stats_count_pool_slave_owners_value')]"
+ carnx_debug_msg_slave_trade_stats: "[GetCurrentDate.GetStringShort]: CSR slave trade statistics: districts: [SCOPE.ScriptValue('carnx_stats_count_inactive_slave_districts_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_1_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_2_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_3_value')],[SCOPE.ScriptValue('carnx_stats_count_slave_districts_tier_4_value')], production: [SCOPE.ScriptValue('carnx_stats_slave_production_value')|0], surplus: [SCOPE.ScriptValue('carnx_stats_slave_surplus_value')|0], need: [SCOPE.ScriptValue('carnx_stats_slave_need_value')|0], unfulfilled need: [SCOPE.ScriptValue('carnx_stats_slave_unfulfilled_need_value')|0], profit route listings: [SCOPE.ScriptValue('carnx_stats_count_profit_route_listings_value')], slave profit routes: [SCOPE.ScriptValue('carnx_stats_count_slave_profit_routes_value')]"
 
  carnx_buyer: "[THIS.Var('buyer').Char.GetFullNameNoTooltip] ([THIS.Var('buyer').Char.GetID]$carnx_buyer_merchant_type$)"
  carnx_seller: "[THIS.Var('seller').Char.GetFullNameNoTooltip] ([THIS.Var('seller').Char.GetID]$carnx_seller_merchant_type$)"
@@ -238,6 +249,8 @@
 
  carnx_buyer_merchant_type: "[Select_CString(THIS.Var('buyer').Var('at_merchant_type').IsSet, Concatenate(', ', THIS.Var('buyer').Var('at_merchant_type').GetFlagName), '')]"
  carnx_seller_merchant_type: "[Select_CString(THIS.Var('seller').Var('at_merchant_type').IsSet, Concatenate(', ', THIS.Var('seller').Var('at_merchant_type').GetFlagName), '')]"
+
+ carnx_slave_district_level: "level: [THIS.ScriptValue('carnx_slave_district_level_value')], points: [THIS.ScriptValue('carnx_slave_district_points_value')]"
 
  carnx_location: "[THIS.Char.GetCurrentLocation.GetNameNoTooltip]"
  carnx_holding_type: "[THIS.Char.Custom('LocalHoldingType')]"

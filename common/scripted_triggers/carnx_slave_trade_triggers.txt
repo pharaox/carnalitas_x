@@ -1,0 +1,295 @@
+﻿# Checks if slavery of any faith is legal; without slavery content, rites have no slavery doctrines
+carnx_is_slave_trade_legal_trigger = {
+	NOT = { has_game_rule = carn_slavery_content_disabled }
+	carnx_is_slavery_always_crime_trigger = no
+}
+
+# Checks if the culture exports slaves, so its captives and yurts supply more of them
+carnx_is_slave_exporter_trigger = {
+	culture = { has_cultural_parameter = carnx_slave_exporter }
+}
+
+# Checks if the culture tolerates slavery, so it has more slave districts, and captives also in castles and temple citadels
+carnx_is_slavery_tolerant_trigger = {
+	culture = { has_cultural_parameter = carnx_slavery_tolerant }
+}
+
+# Checks if the culture starts with the Slave Labor innovation
+carnx_is_slavery_tolerant_historical_trigger = {
+	has_game_rule = carnx_universe_historical
+	OR = {
+		# Middle East and North Africa
+		has_cultural_pillar = heritage_arabic
+		has_cultural_pillar = heritage_berber
+		has_cultural_pillar = heritage_egyptian
+		has_cultural_pillar = heritage_iranian
+		has_cultural_pillar = heritage_israelite
+		has_cultural_pillar = heritage_syriac
+		# Mediterranean and Black Sea
+		has_cultural_pillar = heritage_byzantine
+		has_cultural_pillar = heritage_caucasian
+		has_cultural_pillar = heritage_iberian
+		has_cultural_pillar = heritage_latin
+		# Sub-Saharan Africa
+		has_cultural_pillar = heritage_akan
+		has_cultural_pillar = heritage_bantu
+		has_cultural_pillar = heritage_central_african
+		has_cultural_pillar = heritage_east_african
+		has_cultural_pillar = heritage_sahelian
+		has_cultural_pillar = heritage_senegambian
+		has_cultural_pillar = heritage_somalian
+		has_cultural_pillar = heritage_west_african
+		has_cultural_pillar = heritage_yoruba
+		# Steppe
+		has_cultural_pillar = heritage_hunnic
+		has_cultural_pillar = heritage_magyar
+		has_cultural_pillar = heritage_mongolic
+		has_cultural_pillar = heritage_tungusic
+		has_cultural_pillar = heritage_turkic
+		# Europe
+		has_cultural_pillar = heritage_balto_finnic
+		has_cultural_pillar = heritage_baltic
+		has_cultural_pillar = heritage_east_slavic
+		has_cultural_pillar = heritage_south_slavic
+		has_cultural_pillar = heritage_ugro_permian
+		has_cultural_pillar = heritage_volga_finnic
+		# Not tolerant: heritage_albanian, heritage_vlach
+		# Europe in 867 and 1066
+		AND = {
+			current_date < 1178.1.1
+			OR = {
+				has_cultural_pillar = heritage_brythonic
+				has_cultural_pillar = heritage_goidelic
+				has_cultural_pillar = heritage_north_germanic
+				has_cultural_pillar = heritage_west_germanic
+				has_cultural_pillar = heritage_west_slavic
+			}
+		}
+		# Europe in 867
+		AND = {
+			current_date < 1066.1.1
+			OR = {
+				has_cultural_pillar = heritage_central_germanic
+				has_cultural_pillar = heritage_frankish
+			}
+		}
+		# Asia
+		has_cultural_pillar = heritage_austronesian
+		has_cultural_pillar = heritage_burman
+		has_cultural_pillar = heritage_buyeo
+		has_cultural_pillar = heritage_dravidian
+		has_cultural_pillar = heritage_indo_aryan
+		has_cultural_pillar = heritage_korean
+		has_cultural_pillar = heritage_mon_khmer
+		has_cultural_pillar = heritage_qiangic
+		has_cultural_pillar = heritage_tai
+		has_cultural_pillar = heritage_tibetan
+		has_cultural_pillar = heritage_viet
+		# Asia in 867
+		AND = {
+			current_date < 1066.1.1
+			OR = {
+				has_cultural_pillar = heritage_chinese
+				has_cultural_pillar = heritage_japonic
+			}
+		}
+		# Not tolerant: heritage_ainuic, heritage_hmongic, heritage_nivkh, heritage_tocharian
+		# No cultures at the starts: heritage_ancient_greek, heritage_gothic, heritage_phoenician
+	}
+}
+
+# Checks if the culture starts with the Slave Traders tradition
+carnx_is_slave_exporter_historical_trigger = {
+	has_game_rule = carnx_universe_historical
+	OR = {
+		# Trans-Saharan trade
+		this = culture:pulaar
+		this = culture:wolof
+		this = culture:soninke
+		this = culture:malinke
+		this = culture:sorko
+		this = culture:hausa
+		this = culture:kanuri
+		this = culture:zaghawa
+		this = culture:gaw
+		this = culture:songhai
+		# Baltic and North Sea
+		this = culture:norse
+		this = culture:prussian
+		this = culture:lithuanian
+		this = culture:estonian
+		AND = {
+			current_date < 1178.1.1
+			OR = {
+				this = culture:norse_gael
+				this = culture:polabian
+				this = culture:pommeranian
+			}
+		}
+		# Slavic lands in 867
+		AND = {
+			current_date < 1066.1.1
+			OR = {
+				this = culture:polish
+				this = culture:czech
+				this = culture:slovien
+				this = culture:russian
+				this = culture:ilmenian
+				this = culture:severian
+				this = culture:volhynian
+			}
+		}
+		# Volga and the steppe
+		this = culture:bolghar
+		this = culture:cuman
+		this = culture:kipchak
+		this = culture:turkish
+		this = culture:mogyer
+		AND = {
+			current_date < 1178.1.1
+			this = culture:pecheneg
+		}
+		AND = {
+			current_date < 1066.1.1
+			OR = {
+				this = culture:khazar
+				this = culture:karluk
+				this = culture:kimek
+			}
+		}
+		# Nile, Red Sea, and Indian Ocean
+		this = culture:nubian
+		this = culture:afar
+		this = culture:somali
+		this = culture:swahili
+		# Malay Archipelago and the Philippines
+		this = culture:malay
+		this = culture:javanese
+		this = culture:bisayan
+		# RICE cultures
+		AND = {
+			has_global_variable = is_RICE_loaded_global_variable
+			OR = {
+				# Trans-Saharan trade
+				this = culture:toubou
+				this = culture:tuareg
+				# Slavic lands in 867
+				AND = {
+					current_date < 1066.1.1
+					this = culture:krivich
+				}
+				# Nile, Red Sea, and Indian Ocean
+				this = culture:harla
+				# Malay Archipelago and the Philippines
+				this = culture:danao
+			}
+		}
+	}
+}
+
+# Checks if the holding has the slot of the slave district
+carnx_has_slave_district_modifier_trigger = {
+	has_province_modifier = carnx_slave_district_modifier
+}
+
+# Checks if the holding is a slave trade site, which has a relay like an entrepot
+carnx_is_slave_trade_site_trigger = {
+	has_variable = carnx_slave_trade_site
+}
+
+# Checks if the holding needs the relay in the reserved slot
+carnx_needs_entrepot_relay_trigger = {
+	carnx_entrepot_relay_level_value > 0
+}
+
+# Checks if the holding needs Captives in the reserved slot, which the relay takes first
+carnx_needs_captives_supply_trigger = {
+	carnx_captives_supply_level_value > 0
+	carnx_needs_entrepot_relay_trigger = no
+}
+
+# Checks if the faith of the holding employs slave soldiers
+carnx_needs_slave_soldiers_trigger = {
+	has_game_rule = carnx_universe_historical
+	faith = { religion = religion:islam_religion }
+}
+
+# Checks if the faith of the holding keeps temple slaves
+carnx_needs_temple_slaves_trigger = {
+	has_game_rule = carnx_universe_historical
+	faith = {
+		OR = {
+			religion = religion:hinduism_religion
+			religion = religion:buddhism_religion
+			religion = religion:taoism_religion
+			religion = religion:zoroastrianism_religion
+		}
+	}
+}
+
+# Checks if the slave district can be added, and would be active
+carnx_can_add_slave_district_trigger = {
+	carnx_is_slave_trade_legal_trigger = yes
+	carnx_has_slave_district_modifier_trigger = no
+	district_slots < define:NProvince|MAX_DISTRICTS
+	num_districts <= district_slots
+	carnx_inactive_districts_value = 0
+	carnx_slave_district_needed_level_value > 0
+}
+
+# Checks if the slave district can be removed; an inactive one has level 0
+carnx_can_remove_slave_district_trigger = {
+	carnx_has_slave_district_modifier_trigger = yes
+	carnx_slave_district_level_value <= 1
+}
+
+# Checks if the main building of the slave district can be upgraded
+carnx_can_upgrade_slave_district_trigger = {
+	carnx_is_slave_trade_legal_trigger = yes
+	carnx_slave_district_level_value >= 1
+	carnx_slave_district_level_value < carnx_slave_district_max_level_value
+}
+
+# Checks if the main building of the slave district can be downgraded
+carnx_can_downgrade_slave_district_trigger = {
+	carnx_slave_district_level_value >= 2
+}
+
+# Checks if the AI should add or upgrade the slave district, as it is below its target level
+carnx_ai_should_encourage_slavery_trigger = {
+	OR = {
+		carnx_can_add_slave_district_trigger = yes
+		carnx_can_upgrade_slave_district_trigger = yes
+	}
+	carnx_slave_district_starting_level_value > carnx_slave_district_level_value
+}
+
+# Checks if the AI should remove or downgrade the slave district, as it is illegal or its points are 2 below its level
+carnx_ai_should_discourage_slavery_trigger = {
+	OR = {
+		carnx_can_remove_slave_district_trigger = yes
+		carnx_can_downgrade_slave_district_trigger = yes
+	}
+	OR = {
+		carnx_is_slave_trade_legal_trigger = no
+		carnx_slave_district_points_value <= {
+			value = carnx_slave_district_level_value
+			subtract = 2
+		}
+	}
+}
+
+# Checks if the character is a merchant whose trade routes carry slaves
+carnx_is_slave_trading_merchant_trigger = {
+	government_allows = profit_trade_routes
+	any_trade_route = {
+		is_commission_route = no
+		any_traded_good = { this = trade_good_type:trade_good_carnx_slaves }
+	}
+}
+
+# Checks if the domicile is a yurt whose owner trades slaves
+carnx_is_slave_trading_yurt_trigger = {
+	is_domicile_type = yurt
+	owner ?= { carnx_is_slave_trade_legal_trigger = yes }
+}

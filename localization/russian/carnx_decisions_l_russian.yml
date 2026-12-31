@@ -10,3 +10,15 @@
  carnx_buy_foreign_slaves_decision_tooltip:0 "Работорговцы из чужих земель прибудут с рабами на продажу."
  carnx_buy_foreign_slaves_decision.tt:0 "$carnx_buy_foreign_slaves_decision_tooltip$"
  carnx_buy_foreign_slaves_decision_confirm:0 "Купить иностранных рабов"
+
+ carnx_encourage_slavery_decision:0 "Поощрить рабство"
+ carnx_encourage_slavery_decision_desc:0 "Рабы могли бы выполнять большую часть работы в моих [Concept('holdings', 'владениях')|E]. Денежными стимулами и благоприятными законами я могу поддержать торговлю рабами и владение ими в одном из них."
+ carnx_encourage_slavery_decision_tooltip:0 "Добавляет [Concept('district', 'район')|E] «$carnx_slave_district$» во [Concept('holding', 'владение')|E] вашего [Concept('domain', 'домена')|E] или улучшает его. [Concept('buildings', 'Зданиям')|E] района требуются [GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon], или они сами их поставляют, в зависимости от других [Concept('districts', 'районов')|E] [Concept('holding', 'владения')|E]."
+ carnx_encourage_slavery_decision_confirm:0 "Поощрить рабство"
+ carnx_encourage_slavery_decision_select_barony_tt:0 "Вы должны выбрать [Concept('holding', 'владение')|E] [Concept('domain', 'домена')|E], в котором можно добавить или улучшить район «$carnx_slave_district$»"
+
+ carnx_discourage_slavery_decision:0 "Ограничить рабство"
+ carnx_discourage_slavery_decision_desc:0 "Рабство порождает недовольство и волнения. Повысив налоги и ужесточив законы, я могу ограничить торговлю рабами и владение ими в одном из моих [Concept('holdings', 'владений')|E]."
+ carnx_discourage_slavery_decision_tooltip:0 "Понижает уровень [Concept('district', 'района')|E] «$carnx_slave_district$» во [Concept('holding', 'владении')|E] вашего [Concept('domain', 'домена')|E] или упраздняет его, если понизить уровень нельзя."
+ carnx_discourage_slavery_decision_confirm:0 "Ограничить рабство"
+ carnx_discourage_slavery_decision_select_barony_tt:0 "Вы должны выбрать [Concept('holding', 'владение')|E] [Concept('domain', 'домена')|E], в котором можно понизить уровень района «$carnx_slave_district$» или упразднить его"

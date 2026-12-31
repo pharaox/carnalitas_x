@@ -1,0 +1,142 @@
+﻿# Delayed until Carnalitas has added its doctrines
+on_game_start_after_lobby = {
+	on_actions = {
+		delay = { days = 1 }
+		carnx_on_game_start_after_lobby
+	}
+}
+
+carnx_on_game_start_after_lobby = {
+	trigger = {
+		NOT = { has_game_rule = carn_slavery_content_disabled }
+	}
+	effect = {
+		carnx_set_up_slave_trade_effect = yes
+	}
+}
+
+# Also fires a day after a building is added or removed by effect
+on_building_completed = {
+	on_actions = { carnx_on_building_completed }
+}
+
+carnx_on_building_completed = {
+	trigger = {
+		carnx_has_slave_district_modifier_trigger = yes
+		NOT = { has_variable = carnx_syncing_slave_district }
+	}
+	effect = {
+		carnx_sync_slave_district_buildings_effect = yes
+	}
+}
+
+# Called once a year
+yearly_global_pulse = {
+	on_actions = { carnx_on_yearly_global_pulse }
+}
+
+# Syncs the slave supply of yurts, as they move, and their levels and owners change
+carnx_on_yearly_global_pulse = {
+	effect = {
+		carnx_sync_yurt_slaves_effect = yes
+	}
+}
+
+# Called once a year for each ruler of count tier or higher
+yearly_playable_pulse = {
+	on_actions = { carnx_on_yearly_playable_pulse }
+}
+
+# Syncs the slave districts of the ruler, as not all changes to a holding fire on_building_completed
+carnx_on_yearly_playable_pulse = {
+	effect = {
+		every_held_title = {
+			title_tier = county
+			every_county_province = {
+				limit = { carnx_has_slave_district_modifier_trigger = yes }
+				carnx_sync_slave_district_buildings_effect = yes
+			}
+		}
+	}
+}
+
+# Delayed until the buildings are destroyed
+on_holding_razed = {
+	on_actions = {
+		delay = { days = 1 }
+		carnx_on_holding_razed
+	}
+}
+
+# Removes the slave district if its main building was destroyed
+carnx_on_holding_razed = {
+	trigger = {
+		scope:province = { carnx_has_slave_district_modifier_trigger = yes }
+	}
+	effect = {
+		scope:province = {
+			if = {
+				limit = { carnx_slave_district_level_value = 0 }
+				carnx_remove_slave_district_effect = yes
+				carnx_remove_slave_trade_site_modifier_effect = yes
+				carnx_debug_log_effect = { MSG = carnx_debug_msg_slave_district_removed }
+			}
+			else = {
+				carnx_sync_slave_district_buildings_effect = yes
+			}
+		}
+	}
+}
+
+# Fired a day after a holding with a slave district is converted
+carnx_on_holding_converted = {
+	effect = {
+		carnx_post_convert_holding_effect = yes
+	}
+}
+
+on_raid_loot_delivered = {
+	on_actions = { carnx_on_raid_loot_delivered }
+}
+
+# Adds captives to the capital of the raider
+carnx_on_raid_loot_delivered = {
+	trigger = {
+		scope:raid_loot > 0
+		scope:raider = {
+			carnx_is_slave_trade_legal_trigger = yes
+			exists = capital_province
+		}
+	}
+	effect = {
+		scope:raider.capital_province = {
+			add_province_modifier = {
+				modifier = carnx_raid_captives_modifier
+				years = 5
+			}
+			carnx_debug_log_effect = { MSG = carnx_debug_msg_raid_captives_added }
+		}
+	}
+}
+
+on_siege_looting = {
+	on_actions = { carnx_on_siege_looting }
+}
+
+# Adds captives to the capital of the sieger
+carnx_on_siege_looting = {
+	trigger = {
+		exists = scope:barony.title_province
+		carnx_is_slave_trade_legal_trigger = yes
+		exists = capital_province
+	}
+	effect = {
+		capital_province = {
+			add_province_modifier = {
+				modifier = carnx_siege_captives_modifier
+				years = 5
+			}
+			carnx_debug_log_effect = { MSG = carnx_debug_msg_siege_captives_added }
+		}
+	}
+}

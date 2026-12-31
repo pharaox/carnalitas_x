@@ -15,4 +15,7 @@
  carnx_slave_price_buyer_greed_desc: "Buyer Greed"
  carnx_slave_price_seller_attitude_desc: "Seller Slavery Attitude"
  carnx_slave_price_buyer_attitude_desc: "Buyer Slavery Attitude"
+ carnx_slave_price_seller_merchant_desc: "Seller Trade Routes"
+ carnx_slave_price_buyer_merchant_desc: "Buyer Trade Routes"
+ carnx_slave_price_market_desc: "Local Market"
  carnx_slave_bid_price_multiplier_desc: "Haggle Outcome"

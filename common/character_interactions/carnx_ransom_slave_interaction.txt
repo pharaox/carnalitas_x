@@ -30,8 +30,11 @@ carnx_ransom_slave_interaction = {
 		}
 	}
 
-	is_shown = {
+	is_available = {
 		NOT = { has_game_rule = carn_slavery_content_disabled }
+	}
+
+	is_shown = {
 		scope:actor != scope:recipient
 		scope:recipient = {
 			is_ruler = yes
@@ -380,10 +383,6 @@ carnx_ransom_slave_interaction = {
 		hegemony = 24
 	}
 
-	is_available = {
-		always = yes
-	}
-
 	ai_will_do = {
 		base = 0
 
@@ -444,7 +443,7 @@ carnx_ransom_slave_interaction = {
 		# Slave recently bought
 		modifier = {
 			scope:secondary_recipient = {
-				has_character_flag = carnx_slave_recently_bought
+				has_variable = carnx_slave_recently_bought
 			}
 			add = -100
 		}

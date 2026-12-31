@@ -1,0 +1,4 @@
+﻿# Represents slaves in markets and trade routes
+trade_good_carnx_slaves = {
+	base_price = 0.1
+}

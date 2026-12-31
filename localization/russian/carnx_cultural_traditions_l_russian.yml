@@ -1,3 +1,12 @@
 ﻿l_russian:
  carnx_tradition_placeholder_name:0 "Placeholder Tradition"
  carnx_tradition_placeholder_desc:0 "This is a placeholder tradition to avoid errors in error.log."
+
+ carnx_tradition_slave_traders_name:0 "Работорговцы"
+ carnx_tradition_slave_traders_desc:0 "Поколениями этот народ продаёт пленников в дальние земли. Свою долю получают все: и воины, и купцы, и мореходы."
+ carnx_tradition_slave_traders_rite_tt:0 "$carn_doctrine_other_slavery_name$ не должен считаться [Concept('criminal', 'преступлением')|E] в [Concept('faith', 'конфессии')|E] [Concept('culture_head', 'культурного идеолога')|E]"
+ culture_parameter_carnx_slave_exporter:0 "[Concept('tribal', 'Племенные')|E] [Concept('holdings', 'владения')|E] и [Concept('yurts', 'аулы')|E] поставляют вдвое больше @resource_carnx_slaves! #TOOLTIP:TRADE_GOOD_TYPE,trade_good_carnx_slaves #L рабов#!#! за каждый уровень, а [Concept('castle', 'замки')|E] и [Concept('temple_citadel', 'монастыри')|E] тоже их поставляют"
+ culture_parameter_carnx_slavery_tolerant:0 "[slavery|E] считается допустимым, [Concept('holdings', 'владения')|E] чаще начинают игру с районом «$carnx_slave_district$»"
+
+ carnx_innovation_slave_labor:0 "Рабский труд"
+ carnx_innovation_slave_labor_desc:0 "В наших землях рабы трудятся рядом со свободными людьми в полях, мастерских и домах. Так было всегда, и мало кто задумывается, правильно ли это."

@@ -43,612 +43,633 @@ scripted_effect carnx_1000_clean_up_effect = {
 #
 carnx_decision_events.1000 = {
 	type = character_event
-	title = ep3_laamp_decision_event.1000.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					government_has_flag = government_is_merchant
+				}
+				desc = gdp_visit_holding_decision_event.1000.t
+			}
+			desc = ep3_laamp_decision_event.1000.t
+		}
+	}
 	window = visit_settlement_window
 
 	desc = {
-		# Intro
 		first_valid = {
+			# Merchants: the merchant description, as in the vanilla chain
 			triggered_desc = {
 				trigger = {
-					carnx_1000_finished_trigger = yes
+					government_has_flag = government_is_merchant
 				}
-				desc = ep3_laamp_decision_event.1000.desc_intro_returned_home
+				desc = gdp_visit_holding_decision_event.1000.desc
 			}
+			desc = {
+				# Intro
+				first_valid = {
+					triggered_desc = {
+						trigger = {
+							carnx_1000_finished_trigger = yes
+						}
+						desc = ep3_laamp_decision_event.1000.desc_intro_returned_home
+					}
 
-			first_valid = {
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						exists = scope:is_constantinople
-					}
-					desc = ep3_laamp_decision_event.1000.desc_intro_returned_constantinople_01
-				}
-				random_valid = {
-					triggered_desc = {
-						trigger = {
-							scope:last_location ?= flag:slave_market
+					first_valid = {
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								exists = scope:is_constantinople
+							}
+							desc = ep3_laamp_decision_event.1000.desc_intro_returned_constantinople_01
 						}
-						desc = carnx_decision_events.1000.desc_intro_returned_from_slave_market
-					}
-					triggered_desc = {
-						trigger = {
-							scope:last_location ?= flag:slave_trader
-						}
-						desc = carnx_decision_events.1000.desc_intro_returned_from_slave_trader
-					}
-					triggered_desc = {
-						trigger = {
-							exists = scope:last_location
-							exists = scope:neighboring_county
-						}
-						desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_01
-					}
-					triggered_desc = {
-						trigger = {
-							exists = scope:last_location
-						}
-						desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_02
-					}
-					triggered_desc = {
-						trigger = {
-							exists = scope:last_location
-						}
-						desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_03
-					}
-					triggered_desc = {
-						trigger = {
-							exists = scope:last_location
-							scope:visiting_location = { has_holding = yes }
-						}
-						desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_04
-					}
-				}
-			}
-
-			triggered_desc = {
-				trigger = { exists = scope:is_constantinople }
-				desc = ep3_laamp_decision_event.1000.desc_intro_constantinople
-			}
-			random_valid = {
-				triggered_desc = {
-					trigger = {
-						scope:visiting_location = {
-							OR = {
-								vls_has_tribal_like_holding_trigger = yes
-								vls_has_nomad_like_holding_trigger = yes
+						random_valid = {
+							triggered_desc = {
+								trigger = {
+									scope:last_location ?= flag:slave_market
+								}
+								desc = carnx_decision_events.1000.desc_intro_returned_from_slave_market
+							}
+							triggered_desc = {
+								trigger = {
+									scope:last_location ?= flag:slave_trader
+								}
+								desc = carnx_decision_events.1000.desc_intro_returned_from_slave_trader
+							}
+							triggered_desc = {
+								trigger = {
+									exists = scope:last_location
+									exists = scope:neighboring_county
+								}
+								desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_01
+							}
+							triggered_desc = {
+								trigger = {
+									exists = scope:last_location
+								}
+								desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_02
+							}
+							triggered_desc = {
+								trigger = {
+									exists = scope:last_location
+								}
+								desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_03
+							}
+							triggered_desc = {
+								trigger = {
+									exists = scope:last_location
+									scope:visiting_location = { has_holding = yes }
+								}
+								desc = ep3_laamp_decision_event.1000.desc_intro_returned_generic_04
 							}
 						}
 					}
-					desc = ep3_laamp_decision_event.1000.desc_intro_tribal_holding_01
-				}
-				triggered_desc = {
-					trigger = {
-						scope:visiting_location = {
-							OR = {
-								vls_has_tribal_like_holding_trigger = yes
-								vls_has_nomad_like_holding_trigger = yes
-							}
-						}
-					}
-					desc = ep3_laamp_decision_event.1000.desc_intro_tribal_holding_02
-				}
-			}
-			triggered_desc = {
-				trigger = {
-					scope:visiting_location = { vls_has_church_like_holding_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_intro_church_holding
-			}
-			triggered_desc = {
-				trigger = {
-					scope:visiting_location = { vls_has_castle_like_holding_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_intro_castle_holding
-			}
-			triggered_desc = {
-				trigger = {
-					scope:visiting_location = { vls_has_city_like_holding_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_intro_city_holding
-			}
-			triggered_desc = {
-				trigger = {
-					scope:visiting_location = { vls_has_other_holding_trigger = yes }
-				}
-				desc = vls_decision_event.1000.desc_intro_other_holding
-			}
-		}
 
-		# Outro
-		first_valid = {
-			# Finished
-			triggered_desc = {
-				trigger = {
-					carnx_1000_finished_trigger = yes
-					NOT = { exists = scope:visiting_partner }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_home
-			}
-			triggered_desc = {
-				trigger = {
-					carnx_1000_finished_trigger = yes
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_partner_home
-			}
-
-			# Weather effects
-			triggered_desc = {
-				trigger = {
-					exists = scope:last_location
-					NOT = { exists = scope:is_unique_location }
-					exists = scope:is_currently_raining
-					scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_summer_returned_02
-			}
-			triggered_desc = {
-				trigger = {
-					exists = scope:last_location
-					NOT = { exists = scope:is_unique_location }
-					exists = scope:is_currently_snowing
-					scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_winter_returned_01
-			}
-			triggered_desc = {
-				trigger = {
-					exists = scope:last_location
-					NOT = { exists = scope:is_unique_location }
-					exists = scope:is_currently_raining
-					scope:visiting_location = { vls_is_britannia_like_location_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_regional_britannia_returned_02
-			}
-			triggered_desc = {
-				trigger = {
-					exists = scope:last_location
-					NOT = { exists = scope:is_unique_location }
-					exists = scope:is_currently_foggy
-					scope:visiting_location = { vls_is_britannia_like_location_trigger = yes }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_regional_britannia_returned_03
-			}
-
-			random_valid = {
-				# Scandinavia
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						middle_of_year_season_trigger = yes
-						scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
+					triggered_desc = {
+						trigger = { exists = scope:is_constantinople }
+						desc = ep3_laamp_decision_event.1000.desc_intro_constantinople
 					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_summer_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						end_of_year_season_trigger = yes
-						scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_winter_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						end_of_year_season_trigger = yes
-						scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_winter_returned_03
-				}
-
-				# Britannia
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_britannia_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_britannia_returned_01
-				}
-
-				# Europe
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						middle_of_year_season_trigger = yes
-						scope:visiting_location = { vls_is_europe_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_europe_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						end_of_year_season_trigger = yes
-						scope:visiting_location = { vls_is_europe_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_europe_returned_02
-				}
-
-				# Iberia
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_iberia_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_iberia_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_iberia_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_iberia_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_iberia_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_iberia_returned_03
-				}
-
-				# Middle East
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_middle_east_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_middle_east_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_middle_east_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_middle_east_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_middle_east_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_middle_east_returned_03
-				}
-
-				# India
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_india_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_india_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_india_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_03
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_india_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_04
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_india_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_05
-				}
-
-				# Steppe
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_steppe_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_steppe_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_steppe_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_steppe_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_steppe_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_steppe_returned_03
-				}
-
-				# North Africa
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						middle_of_year_season_trigger = yes
-						scope:visiting_location = { vls_is_north_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_north_africa_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_north_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_north_africa_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_north_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_north_africa_returned_03
-				}
-
-				# West Africa
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_03
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_04
-				}
-
-				# East Africa
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_03
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_04
-				}
-
-				# Generic
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						current_season_summer = yes
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_03
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_04
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_05
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						middle_of_year_season_trigger = yes
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_06
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						middle_of_year_season_trigger = yes
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_07
-				}
-
-				# Generic, partner
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_partner ?= {
-							NOR = {
-								has_trait = cynical
-								has_trait = paranoid
-								has_trait = callous
-							}
-						}
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_01
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_partner ?= { is_adult = no }
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_02
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_partner ?= { is_adult = no }
-						NOR = {
-							has_trait = irritable
-							has_trait = wrathful
-						}
-					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_03
-				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_partner ?= {
-							NOR = {
-								has_trait = cynical
-								has_trait = lifestyle_reveler
-								any_secret = {
-									type = secret_non_believer
+					random_valid = {
+						triggered_desc = {
+							trigger = {
+								scope:visiting_location = {
+									OR = {
+										vls_has_tribal_like_holding_trigger = yes
+										vls_has_nomad_like_holding_trigger = yes
+									}
 								}
 							}
+							desc = ep3_laamp_decision_event.1000.desc_intro_tribal_holding_01
+						}
+						triggered_desc = {
+							trigger = {
+								scope:visiting_location = {
+									OR = {
+										vls_has_tribal_like_holding_trigger = yes
+										vls_has_nomad_like_holding_trigger = yes
+									}
+								}
+							}
+							desc = ep3_laamp_decision_event.1000.desc_intro_tribal_holding_02
 						}
 					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_04
+					triggered_desc = {
+						trigger = {
+							scope:visiting_location = { vls_has_church_like_holding_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_intro_church_holding
+					}
+					triggered_desc = {
+						trigger = {
+							scope:visiting_location = { vls_has_castle_like_holding_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_intro_castle_holding
+					}
+					triggered_desc = {
+						trigger = {
+							scope:visiting_location = { vls_has_city_like_holding_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_intro_city_holding
+					}
+					triggered_desc = {
+						trigger = {
+							scope:visiting_location = { vls_has_other_holding_trigger = yes }
+						}
+						desc = vls_decision_event.1000.desc_intro_other_holding
+					}
 				}
-				triggered_desc = {
-					trigger = {
-						exists = scope:last_location
-						NOT = { exists = scope:is_unique_location }
-						scope:visiting_partner ?= {
-							OR = {
-								has_relation_friend = root
-								has_relation_lover = root
-								is_close_family_of = root
+
+				# Outro
+				first_valid = {
+					# Finished
+					triggered_desc = {
+						trigger = {
+							carnx_1000_finished_trigger = yes
+							NOT = { exists = scope:visiting_partner }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_home
+					}
+					triggered_desc = {
+						trigger = {
+							carnx_1000_finished_trigger = yes
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_partner_home
+					}
+
+					# Weather effects
+					triggered_desc = {
+						trigger = {
+							exists = scope:last_location
+							NOT = { exists = scope:is_unique_location }
+							exists = scope:is_currently_raining
+							scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_summer_returned_02
+					}
+					triggered_desc = {
+						trigger = {
+							exists = scope:last_location
+							NOT = { exists = scope:is_unique_location }
+							exists = scope:is_currently_snowing
+							scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_winter_returned_01
+					}
+					triggered_desc = {
+						trigger = {
+							exists = scope:last_location
+							NOT = { exists = scope:is_unique_location }
+							exists = scope:is_currently_raining
+							scope:visiting_location = { vls_is_britannia_like_location_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_regional_britannia_returned_02
+					}
+					triggered_desc = {
+						trigger = {
+							exists = scope:last_location
+							NOT = { exists = scope:is_unique_location }
+							exists = scope:is_currently_foggy
+							scope:visiting_location = { vls_is_britannia_like_location_trigger = yes }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_regional_britannia_returned_03
+					}
+
+					random_valid = {
+						# Scandinavia
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								middle_of_year_season_trigger = yes
+								scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_summer_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								end_of_year_season_trigger = yes
+								scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_winter_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								end_of_year_season_trigger = yes
+								scope:visiting_location = { vls_is_scandinavia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_scandinavia_winter_returned_03
+						}
+
+						# Britannia
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_britannia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_britannia_returned_01
+						}
+
+						# Europe
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								middle_of_year_season_trigger = yes
+								scope:visiting_location = { vls_is_europe_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_europe_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								end_of_year_season_trigger = yes
+								scope:visiting_location = { vls_is_europe_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_europe_returned_02
+						}
+
+						# Iberia
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_iberia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_iberia_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_iberia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_iberia_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_iberia_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_iberia_returned_03
+						}
+
+						# Middle East
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_middle_east_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_middle_east_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_middle_east_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_middle_east_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_middle_east_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_middle_east_returned_03
+						}
+
+						# India
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_india_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_india_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_india_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_03
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_india_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_04
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_india_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_india_returned_05
+						}
+
+						# Steppe
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_steppe_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_steppe_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_steppe_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_steppe_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_steppe_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_steppe_returned_03
+						}
+
+						# North Africa
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								middle_of_year_season_trigger = yes
+								scope:visiting_location = { vls_is_north_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_north_africa_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_north_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_north_africa_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_north_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_north_africa_returned_03
+						}
+
+						# West Africa
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_03
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_west_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_west_africa_returned_04
+						}
+
+						# East Africa
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_03
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_location = { vls_is_east_africa_like_location_trigger = yes }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_regional_east_africa_returned_04
+						}
+
+						# Generic
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								current_season_summer = yes
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_03
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_04
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_05
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								middle_of_year_season_trigger = yes
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_06
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								middle_of_year_season_trigger = yes
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_generic_07
+						}
+
+						# Generic, partner
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_partner ?= {
+									NOR = {
+										has_trait = cynical
+										has_trait = paranoid
+										has_trait = callous
+									}
+								}
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_01
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_partner ?= { is_adult = no }
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_02
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_partner ?= { is_adult = no }
+								NOR = {
+									has_trait = irritable
+									has_trait = wrathful
+								}
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_03
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_partner ?= {
+									NOR = {
+										has_trait = cynical
+										has_trait = lifestyle_reveler
+										any_secret = {
+											type = secret_non_believer
+										}
+									}
+								}
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_04
+						}
+						triggered_desc = {
+							trigger = {
+								exists = scope:last_location
+								NOT = { exists = scope:is_unique_location }
+								scope:visiting_partner ?= {
+									OR = {
+										has_relation_friend = root
+										has_relation_lover = root
+										is_close_family_of = root
+									}
+								}
+							}
+							desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_05
+						}
+					}
+
+					triggered_desc = {
+						trigger = {
+							exists = scope:is_constantinople
+							any_in_list = {
+								variable = laamp_visited_settlements_list
+								this = scope:visiting_location
 							}
 						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_revisit_constantinople
 					}
-					desc = ep3_laamp_decision_event.1000.desc_outro_returned_partner_generic_05
-				}
-			}
-
-			triggered_desc = {
-				trigger = {
-					exists = scope:is_constantinople
-					any_in_list = {
-						variable = laamp_visited_settlements_list
-						this = scope:visiting_location
+					triggered_desc = {
+						trigger = {
+							exists = scope:is_constantinople
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_constantinople
+					}
+					triggered_desc = {
+						trigger = {
+							NOT = { exists = scope:is_unique_location }
+							any_in_list = {
+								variable = laamp_visited_settlements_list
+								this = scope:visiting_location
+							}
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_revisit
+					}
+					triggered_desc = {
+						trigger = {
+							NOT = { exists = scope:is_unique_location }
+							exists = scope:visiting_partner
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_partner_01
+					}
+					triggered_desc = {
+						trigger = {
+							NOT = { exists = scope:is_unique_location }
+						}
+						desc = ep3_laamp_decision_event.1000.desc_outro_new
 					}
 				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_revisit_constantinople
-			}
-			triggered_desc = {
-				trigger = {
-					exists = scope:is_constantinople
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_constantinople
-			}
-			triggered_desc = {
-				trigger = {
-					NOT = { exists = scope:is_unique_location }
-					any_in_list = {
-						variable = laamp_visited_settlements_list
-						this = scope:visiting_location
-					}
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_revisit
-			}
-			triggered_desc = {
-				trigger = {
-					NOT = { exists = scope:is_unique_location }
-					exists = scope:visiting_partner
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_partner_01
-			}
-			triggered_desc = {
-				trigger = {
-					NOT = { exists = scope:is_unique_location }
-				}
-				desc = ep3_laamp_decision_event.1000.desc_outro_new
 			}
 		}
 	}
@@ -672,6 +693,19 @@ carnx_decision_events.1000 = {
 			scope:visiting_location = { vls_has_city_like_holding_trigger = yes }
 		}
 		reference = "event:/SFX/Events/Themes/sfx_event_theme_type_stewardship"
+	}
+	override_sound = {
+		trigger = {
+			government_has_flag = government_is_merchant
+		}
+		reference = "event:/DLC/EP5/SFX/Events/Event_Windows/ep5_evn_merchant"
+	}
+
+	override_icon = {
+		trigger = {
+			government_has_flag = government_is_merchant
+		}
+		reference = "gfx/interface/icons/event_types/type_merchant.dds"
 	}
 
 	override_effect_2d = {
@@ -1024,6 +1058,27 @@ carnx_decision_events.1000 = {
 		name = {
 			text = {
 				first_valid = {
+					# Merchants
+					triggered_desc = {
+						trigger = {
+							government_has_flag = government_is_merchant
+							carnx_1000_finished_trigger = yes
+						}
+						desc = gdp_visit_holding_decision_event.1000.d.exhausted
+					}
+					triggered_desc = {
+						trigger = {
+							government_has_flag = government_is_merchant
+							NOT = { exists = scope:last_location }
+						}
+						desc = gdp_visit_holding_decision_event.1000.d.changed_mind
+					}
+					triggered_desc = {
+						trigger = {
+							government_has_flag = government_is_merchant
+						}
+						desc = gdp_visit_holding_decision_event.1000.d
+					}
 					triggered_desc = {
 						trigger = {
 							carnx_1000_finished_trigger = yes

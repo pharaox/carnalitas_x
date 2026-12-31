@@ -1,3 +1,12 @@
 ﻿l_french:
  carnx_tradition_placeholder_name:0 "Tradition réservée"
  carnx_tradition_placeholder_desc:0 "C’est une tradition réservée pour éviter des erreurs dans error.log."
+
+ carnx_tradition_slave_traders_name:0 "Marchands d’esclaves"
+ carnx_tradition_slave_traders_desc:0 "Depuis des générations, cette culture vend des captifs à des terres lointaines. Ses guerriers, ses marchands et ses marins en tirent tous leur part."
+ carnx_tradition_slave_traders_rite_tt:0 "$carn_doctrine_other_slavery_name$ ne doit pas être [criminal|El] dans la [faith|El] du [culture_head|El]"
+ culture_parameter_carnx_slave_exporter:0 "Les [holdings|El] [Concept('tribal','tribales')|E] et les [yurts|El] fournissent deux fois plus d’[GetTradeGoodType('trade_good_carnx_slaves').GetNameWithIcon|l] par niveau, et les [holdings|El] de type [castle|El] ou [temple_citadel|El] en fournissent également"
+ culture_parameter_carnx_slavery_tolerant:0 "L’[slavery|El] est toléré, et les [holdings|El] ont plus de chances de commencer avec une $carnx_slave_district|l$"
+
+ carnx_innovation_slave_labor:0 "Travail servile"
+ carnx_innovation_slave_labor_desc:0 "Sur nos terres, les esclaves travaillent aux côtés des gens libres dans les champs, les ateliers et les maisonnées. Il en a toujours été ainsi, et rares sont ceux qui songent à le remettre en question."

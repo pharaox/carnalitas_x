@@ -1,0 +1,220 @@
+﻿gdp_visit_holding_decision = {
+	picture = {
+		trigger = {
+			location ?= {
+				OR = {
+					geographical_region = graphical_india
+					culture ?= { has_graphical_india_culture_group_trigger = yes }
+					steppe_building_gfx_use_indian_trigger = yes
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_india.dds"
+	}
+	picture = {
+		trigger = {
+			location ?= {
+				OR = {
+					culture ?= {has_graphical_east_asia_culture_group_trigger = yes }
+					steppe_building_gfx_use_east_asian_trigger = yes
+					steppe_building_gfx_use_southeast_asian_trigger = yes
+					culture ?= { has_building_gfx = southeast_asian_building_gfx }
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_asia.dds"
+	}
+	picture = {
+		trigger = {
+			location ?= {
+				OR = {
+					culture ?= { has_graphical_mena_culture_group_trigger = yes }
+					culture ?= { has_building_gfx = iranian_building_gfx }
+					culture ?= { has_graphical_african_culture_group_trigger = yes }
+					steppe_building_gfx_use_mena_trigger = yes
+					culture ?= { has_building_gfx = berber_group_building_gfx }
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_mena.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/gdp_artisans_street_western.dds"
+	}
+	desc =  gdp_visit_holding_decision_desc
+	selection_tooltip = gdp_visit_holding_decision_tooltip
+	sort_order = 99
+
+	is_shown = {
+		government_has_flag = government_is_merchant
+	}
+
+	is_valid_showing_failures_only = {
+		is_alive = yes
+		is_available_adult = yes
+		root.location = {
+			has_holding = yes
+			is_occupied = no
+			is_raided = no
+		}
+		custom_description = {
+			text = "visit_local_settlement_decision_sieged"
+			subject = root
+			root.location = {
+				NOT = {
+					any_army_in_location = { is_army_in_siege = yes }
+				}
+			}
+		}
+		custom_description = {
+			text = "decision_already_visiting_holding"
+			subject = root
+			NOT = { has_variable = gdp_visit_holding_is_visiting }
+			# Set by the slot main effects
+			NOT = { has_variable = ep3_laamp_decision_1000_is_visiting }
+		}
+		custom_description = {
+			text = visit_holding_decision_all_options_exhausted
+			subject = root
+			# The slots are checked by their own items
+			OR = {
+				visit_holding_decision_all_options_exhausted_trigger = no
+				vls_decision_slot_1_is_shown_trigger = yes
+				vls_decision_slot_2_is_shown_trigger = yes
+			}
+		}
+	}
+
+	widget = {
+		gui = "vls_decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+
+		item = { # Visit Holding
+			value = vls_decision
+			is_shown = {
+				always = yes
+			}
+			is_valid = {
+				custom_description = {
+					text = visit_holding_decision_all_options_exhausted
+					subject = root
+					visit_holding_decision_all_options_exhausted_trigger = no
+				}
+			}
+			is_default = yes
+			localization = gdp_visit_holding_decision
+			current_description = gdp_visit_holding_decision_desc
+			icon = "gfx/interface/icons/travel/icon_visit_settlement.dds"
+			ai_chance = { value = 0 }
+		}
+
+		item = { # Visit Local Settlement Slot 1
+			value = vls_decision_slot_1
+			is_shown = {
+				vls_decision_slot_1_is_shown_trigger = yes
+			}
+			is_valid = {
+				vls_decision_slot_1_is_valid_trigger = yes
+			}
+			localization = vls_decision_slot_1
+			current_description = vls_decision_slot_1_desc
+			icon = "gfx/interface/icons/decisions/vls_decision_slot_1.dds"
+			ai_chance = {
+				value = vls_decision_slot_1_ai_chance_value
+				if = {
+					limit = { has_character_flag = vls_decision_slot_1 }
+					multiply = 0
+				}
+			}
+		}
+
+		item = { # Visit Local Settlement Slot 2
+			value = vls_decision_slot_2
+			is_shown = {
+				vls_decision_slot_2_is_shown_trigger = yes
+			}
+			is_valid = {
+				vls_decision_slot_2_is_valid_trigger = yes
+			}
+			localization = vls_decision_slot_2
+			current_description = vls_decision_slot_2_desc
+			icon = "gfx/interface/icons/decisions/vls_decision_slot_2.dds"
+			ai_chance = {
+				value = vls_decision_slot_2_ai_chance_value
+				if = {
+					limit = { has_character_flag = vls_decision_slot_2 }
+					multiply = 0
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:vls_decision = yes }
+
+			vls_debug_log_effect = { MSG = vls_debug_msg_visiting_holding }
+
+			#TODO GDP add ifs for different type of holdings
+			if = {
+				limit = { vls_decision_slot_1_is_shown_trigger = yes }
+				custom_tooltip = vls_decision_slot_1_vanilla_merchant_tt_overwrite
+			}
+			else_if = {
+				limit = { vls_decision_slot_2_is_shown_trigger = yes }
+				custom_tooltip = vls_decision_slot_2_vanilla_merchant_tt_overwrite
+			}
+			else = {
+				custom_tooltip = gdp_visit_holding_decision_tt
+			}
+			temporarily_lock_visit_holding_effect = yes
+			trigger_event = gdp_visit_holding_decision_event.1000
+		}
+		else_if = {
+			limit = { scope:vls_decision_slot_1 = yes }
+			vls_decision_slot_1_main_effect = yes
+			add_character_flag = { flag = vls_decision_slot_1 years = 2 }
+		}
+		else_if = {
+			limit = { scope:vls_decision_slot_2 = yes }
+			vls_decision_slot_2_main_effect = yes
+			add_character_flag = { flag = vls_decision_slot_2 years = 2 }
+		}
+
+		close_view = {
+			view = decisions
+			player = root
+		}
+	}
+
+	# Disabled for AI in vanilla, enabled only for the slots
+	ai_check_interval = 24
+
+	ai_potential = {
+		government_has_flag = government_is_merchant
+		is_available = yes
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 100
+			OR = {
+				AND = {
+					vls_decision_slot_1_is_shown_trigger = yes
+					vls_decision_slot_1_is_valid_trigger = yes
+					NOT = { has_character_flag = vls_decision_slot_1 }
+					vls_decision_slot_1_ai_chance_value > 0
+				}
+				AND = {
+					vls_decision_slot_2_is_shown_trigger = yes
+					vls_decision_slot_2_is_valid_trigger = yes
+					NOT = { has_character_flag = vls_decision_slot_2 }
+					vls_decision_slot_2_ai_chance_value > 0
+				}
+			}
+		}
+	}
+}

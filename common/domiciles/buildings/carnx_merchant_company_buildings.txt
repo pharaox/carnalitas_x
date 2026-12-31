@@ -1,0 +1,262 @@
+﻿@company_buy_price_category = -0.0025
+@company_sell_price_category = 0.0025
+@merchant_company_upgrade_construction_time_01 = 90
+@merchant_company_upgrade_construction_time_02 = 120
+@merchant_company_upgrade_construction_time_03 = 150
+@merchant_company_upgrade_construction_time_04 = 180
+@merchant_company_upgrade_construction_time_05 = 210
+@merchant_company_upgrade_construction_time_06 = 240
+
+# Trades slaves for a merchant company, in the Marketplace
+merchant_company_carnx_slave_traders_01 = {
+	allowed_domicile_types = { merchant_company }
+	slot_type = internal
+	previous_building = merchant_company_building_trade_01
+	construction_time = @merchant_company_upgrade_construction_time_01
+
+	can_construct_potential = {
+		carnx_is_slave_trade_legal_trigger = yes
+	}
+
+	cost = {
+		gold = merchant_company_upgrade_cost_tier_1_value
+	}
+
+	character_modifier = {
+		trade_category_carnx_slaves_sell_price_mult = @company_sell_price_category
+		trade_category_carnx_slaves_buy_price_mult = @company_buy_price_category
+	}
+
+	ai_value = {
+		value = merchant_company_ai_avoided_internal_value
+		if = {
+			limit = {
+				scope:owner ?= {
+					merchant_company_ai_trades_category_trigger = { CATEGORY = trade_category_carnx_slaves }
+				}
+			}
+			value = merchant_company_ai_preferred_new_internal_value
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/building_types/district_buildings/carnx_slave_district.dds"
+		texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western_mask.png"
+	}
+}
+
+merchant_company_carnx_slave_traders_02 = {
+	allowed_domicile_types = { merchant_company }
+	slot_type = internal
+	previous_building = merchant_company_carnx_slave_traders_01
+	construction_time = @merchant_company_upgrade_construction_time_02
+
+	can_construct_potential = {
+		carnx_is_slave_trade_legal_trigger = yes
+	}
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = merchant_company_building_trade_02 }
+	}
+
+	cost = {
+		gold = merchant_company_upgrade_cost_tier_2_value
+	}
+
+	character_modifier = {
+		trade_category_carnx_slaves_sell_price_mult = @company_sell_price_category
+		trade_category_carnx_slaves_buy_price_mult = @company_buy_price_category
+	}
+
+	ai_value = {
+		value = merchant_company_ai_avoided_internal_value
+		if = {
+			limit = {
+				scope:owner ?= {
+					merchant_company_ai_trades_category_trigger = { CATEGORY = trade_category_carnx_slaves }
+				}
+			}
+			value = merchant_company_ai_preferred_internal_value
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/building_types/district_buildings/carnx_slave_district.dds"
+		texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western_mask.png"
+	}
+}
+
+merchant_company_carnx_slave_traders_03 = {
+	allowed_domicile_types = { merchant_company }
+	slot_type = internal
+	previous_building = merchant_company_carnx_slave_traders_02
+	construction_time = @merchant_company_upgrade_construction_time_03
+
+	can_construct_potential = {
+		carnx_is_slave_trade_legal_trigger = yes
+	}
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = merchant_company_building_trade_03 }
+	}
+
+	cost = {
+		gold = merchant_company_upgrade_cost_tier_3_value
+	}
+
+	character_modifier = {
+		trade_category_carnx_slaves_sell_price_mult = @company_sell_price_category
+		trade_category_carnx_slaves_buy_price_mult = @company_buy_price_category
+	}
+
+	ai_value = {
+		value = merchant_company_ai_avoided_internal_value
+		if = {
+			limit = {
+				scope:owner ?= {
+					merchant_company_ai_trades_category_trigger = { CATEGORY = trade_category_carnx_slaves }
+				}
+			}
+			value = merchant_company_ai_preferred_internal_value
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/building_types/district_buildings/carnx_slave_district.dds"
+		texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western_mask.png"
+	}
+}
+
+merchant_company_carnx_slave_traders_04 = {
+	allowed_domicile_types = { merchant_company }
+	slot_type = internal
+	previous_building = merchant_company_carnx_slave_traders_03
+	construction_time = @merchant_company_upgrade_construction_time_04
+
+	can_construct_potential = {
+		carnx_is_slave_trade_legal_trigger = yes
+	}
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = merchant_company_building_trade_03 }
+	}
+
+	cost = {
+		gold = merchant_company_upgrade_cost_tier_4_value
+	}
+
+	character_modifier = {
+		trade_category_carnx_slaves_sell_price_mult = @company_sell_price_category
+		trade_category_carnx_slaves_buy_price_mult = @company_buy_price_category
+	}
+
+	ai_value = {
+		value = merchant_company_ai_avoided_internal_value
+		if = {
+			limit = {
+				scope:owner ?= {
+					merchant_company_ai_trades_category_trigger = { CATEGORY = trade_category_carnx_slaves }
+				}
+			}
+			value = merchant_company_ai_preferred_internal_value
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/building_types/district_buildings/carnx_slave_district.dds"
+		texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western_mask.png"
+	}
+}
+
+merchant_company_carnx_slave_traders_05 = {
+	allowed_domicile_types = { merchant_company }
+	slot_type = internal
+	previous_building = merchant_company_carnx_slave_traders_04
+	construction_time = @merchant_company_upgrade_construction_time_05
+
+	can_construct_potential = {
+		carnx_is_slave_trade_legal_trigger = yes
+	}
+
+	can_construct = {
+		domicile ?= { has_domicile_building_or_higher = merchant_company_building_trade_04 }
+	}
+
+	cost = {
+		gold = merchant_company_upgrade_cost_tier_5_value
+	}
+
+	character_modifier = {
+		trade_category_carnx_slaves_sell_price_mult = @company_sell_price_category
+		trade_category_carnx_slaves_buy_price_mult = @company_buy_price_category
+	}
+
+	ai_value = {
+		value = merchant_company_ai_avoided_internal_value
+		if = {
+			limit = {
+				scope:owner ?= {
+					merchant_company_ai_trades_category_trigger = { CATEGORY = trade_category_carnx_slaves }
+				}
+			}
+			value = merchant_company_ai_preferred_internal_value
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/building_types/district_buildings/carnx_slave_district.dds"
+		texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western_mask.png"
+	}
+}
+
+merchant_company_carnx_slave_traders_06 = {
+	allowed_domicile_types = { merchant_company }
+	slot_type = internal
+	previous_building = merchant_company_carnx_slave_traders_05
+	construction_time = @merchant_company_upgrade_construction_time_06
+
+	can_construct_potential = {
+		carnx_is_slave_trade_legal_trigger = yes
+	}
+
+	can_construct = {
+		domicile ?= {
+			OR = {
+				has_domicile_building_or_higher = merchant_company_building_trade_06_competition
+				has_domicile_building_or_higher = merchant_company_building_trade_06_revenue
+			}
+		}
+	}
+
+	cost = {
+		gold = merchant_company_upgrade_cost_tier_6_value
+	}
+
+	character_modifier = {
+		trade_category_carnx_slaves_sell_price_mult = @company_sell_price_category
+		trade_category_carnx_slaves_buy_price_mult = @company_buy_price_category
+	}
+
+	ai_value = {
+		value = merchant_company_ai_avoided_internal_value
+		if = {
+			limit = {
+				scope:owner ?= {
+					merchant_company_ai_trades_category_trigger = { CATEGORY = trade_category_carnx_slaves }
+				}
+			}
+			value = merchant_company_ai_preferred_internal_value
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/building_types/district_buildings/carnx_slave_district.dds"
+		texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western.dds"
+		intersectionmask_texture = "gfx/interface/window_domiciles/merchant_company_grand_estate_western_mask.png"
+	}
+}

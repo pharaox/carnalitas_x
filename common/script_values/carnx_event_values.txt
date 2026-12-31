@@ -12,16 +12,30 @@
 	}
 }
 
+carnx_slave_markets_min_province_size_level_value = {
+	if = {
+		limit = { has_game_rule = carnx_slave_market_holdings_all_10 }
+		value = 3 # Town
+	}
+	else_if = {
+		limit = { has_game_rule = carnx_slave_market_holdings_all_20 }
+		value = 5 # City
+	}
+	else = {
+		value = 0
+	}
+}
+
 carnx_num_merchants_value = {
 	if = {
 		limit = {
-			county ?= { development_level >= 40 }
+			county ?= { prosperity_level >= 40 }
 		}
 		value = 3
 	}
 	else_if = {
 		limit = { 
-			county ?= { development_level >= 20 }
+			county ?= { prosperity_level >= 20 }
 		}
 		value = 2
 	}

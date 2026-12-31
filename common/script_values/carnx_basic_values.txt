@@ -86,12 +86,22 @@ carnx_free_slave_dread_loss = -5
 carnx_enslave_basic_tyranny_gain = 10
 
 # Slave price multipliers for the player
-carnx_slave_ask_price_player_multiplier = 1.0
-carnx_slave_bid_price_player_multiplier = 0.67
+carnx_slave_ask_price_player_multiplier = 1.2
+carnx_slave_bid_price_player_multiplier = {
+	value = 1
+	divide = carnx_slave_ask_price_player_multiplier
+}
 
 # Slave price multipliers for trader characters
-carnx_slave_price_trader_buyer_multiplier = 0.9
 carnx_slave_price_trader_seller_multiplier = 1.1
+carnx_slave_price_trader_buyer_multiplier = {
+	value = 1
+	divide = carnx_slave_price_trader_seller_multiplier
+}
+
+# Slave price change per unit of slave surplus or unmet need in the local market, up to the max units
+carnx_slave_price_market_change_per_unit = 0.001
+carnx_slave_price_market_max_units = 100
 
 # Multiplier for the court position salary if held by a slave
 carnx_court_position_salary_slave_regular_multiplier = 0.5
@@ -162,3 +172,15 @@ carnx_squared_distance_medium = 90000 # 300 map-pixels
 carnx_squared_distance_large = 202500 # 450 map-pixels
 carnx_squared_distance_huge = 360000 # 600 map-pixels
 carnx_squared_distance_massive = 562500 # 750 map-pixels
+
+# Slave template character distance values
+carnx_squared_distance_200 = 40000 # 200 map-pixels
+carnx_squared_distance_400 = 160000 # 400 map-pixels
+carnx_squared_distance_600 = 360000 # 600 map-pixels
+carnx_squared_distance_800 = 640000 # 800 map-pixels
+carnx_squared_distance_1000 = 1000000 # 1000 map-pixels
+carnx_squared_distance_1200 = 1440000 # 1200 map-pixels
+carnx_squared_distance_1400 = 1960000 # 1400 map-pixels
+carnx_squared_distance_1600 = 2560000 # 1600 map-pixels
+carnx_squared_distance_1800 = 3240000 # 1800 map-pixels
+carnx_squared_distance_2400 = 5760000 # 2400 map-pixels

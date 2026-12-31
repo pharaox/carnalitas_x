@@ -12,3 +12,28 @@
 
  carnx_slavery_attitude_employer_modifier:0 "Рабовладелец"
  carnx_slavery_attitude_employer_modifier_desc:0 "Этот персонаж любит нанимать рабов, так как считает их более лояльными.\n$EFFECT_LIST_BULLET$ Может нанимать рабов на дополнительные занятия и за меньшую зарплату."
+
+ carnx_slave_district_modifier:0 "$carnx_slave_district$"
+ carnx_slave_district_modifier_desc:0 "В этом [Concept('holding', 'владении')|E] поощряются торговля рабами и владение ими."
+
+ carnx_raid_captives_modifier:0 "Пленники налета"
+ carnx_raid_captives_modifier_desc:0 "Здесь продают пленников, захваченных во время недавнего [Concept('raid', 'налета')|E]."
+
+ carnx_siege_captives_modifier:0 "Пленники осады"
+ carnx_siege_captives_modifier_desc:0 "Здесь продают пленников, захваченных во время недавней [Concept('siege', 'осады')|E]."
+
+ carnx_yurt_slaves_modifier:0 "Степные пленники"
+ carnx_yurt_slaves_modifier_desc:0 "Пленников [Concept('nomadic', 'кочевых')|E] держав продают в их [Concept('yurt', 'ауле')|E]."
+
+ carnx_slave_trade_site_modifier:0 "Место работорговли"
+ carnx_slave_trade_site_modifier_desc:0 "Поколениями сюда свозят пленников со всех концов света, чтобы продать их здесь или отправить дальше."
+
+ league_focused_category_carnx_slaves_modifier:0 "Специализация лиги: [GetTradeGoodCategory('trade_category_carnx_slaves').GetNameNoTooltip|l]"
+ league_focused_category_carnx_slaves_modifier_desc:0 "Эта [Concept('trade_league', 'торговая лига')|E] решила [Concept('league_focus', 'специализироваться')|E] на торговле #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_carnx_slaves #L рабами#!#!."
+
+ gdp_tgf_outside_partners_carnx_slaves_modifier:0 "$gdp_tgf_outside_partners_modifier$"
+ gdp_tgf_outside_partners_carnx_slaves_modifier_desc:0 "$gdp_tgf_outside_partners_modifier_desc$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier:0 "$gdp_tgf_kept_in_family_modifier$"
+ gdp_tgf_kept_in_family_carnx_slaves_modifier_desc:0 "$gdp_tgf_kept_in_family_modifier_desc$"
+ gdp_tgf_old_habits_carnx_slaves_modifier:0 "$gdp_tgf_old_habits_modifier$"
+ gdp_tgf_old_habits_carnx_slaves_modifier_desc:0 "$gdp_tgf_old_habits_modifier_desc$"

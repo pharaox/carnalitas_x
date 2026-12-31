@@ -113,6 +113,7 @@
  carnx_lacking_commanders_reason: "[recipient.GetShortUIName|U]缺少优秀的指挥官：$VALUE|=+0$"
  carnx_not_enough_gold_reason: "[actor.GetShortUIName|U]金币不足：$VALUE|=+0$"
  carnx_slave_recently_bought_reason: "[recipient.GetShortUIName|U]刚买下[secondary_recipient.GetShortUIName|U]，不愿放手：$VALUE|=+0$"
+ carnx_slave_recently_sold_reason: "[recipient.GetShortUIName|U]刚卖掉[secondary_recipient.GetShortUIName|U]，不愿买回：$VALUE|=+0$"
  carnx_reluctant_to_spend_gold_reason: "[recipient.GetSheHe|U]不愿花金币：$VALUE|=+0$"
  carnx_recipient_poor_reason: "[recipient.GetShortUIName|U]自认贫穷：$VALUE|=+0$"
  carnx_recipient_rich_reason: "[recipient.GetShortUIName|U]自认富有：$VALUE|=+0$"

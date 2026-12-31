@@ -60,10 +60,17 @@ imprison_tyranny_effect = {
 	}
 	if = {
 		limit = {
-			exists = scope:actor
+			exists = scope:imprisoner
+			NOT = { exists = scope:puppet_or_actor }
+		}
+		scope:imprisoner = { save_scope_as = puppet_or_actor }
+	}
+	if = {
+		limit = {
+			exists = scope:puppet_or_actor
 			NOT = { exists = scope:imprisoner }
 		}
-		scope:actor = { save_scope_as = imprisoner }
+		scope:puppet_or_actor = { save_scope_as = imprisoner }
 	}
 	if = {
 		limit = {
@@ -94,15 +101,21 @@ imprison_tyranny_effect = {
 	# Got good reason
 	else_if = {
 		limit = {
-			scope:actor = { has_imprisonment_reason = scope:recipient }
+			has_imprisonment_reason = scope:recipient
 		}
 		custom_tooltip = IS_ALLOWED_TO_IMPRISON_DESC
-
+		#HRE should not imprison North Italians
+		if = {
+			limit = {
+				gg_hre_causes_additional_tyranny_trigger = { TARGET = scope:imprisonment_target }
+			}
+			add_tyranny = imprisonment_tyranny_gain
+		}
 	}
 	# CSR: Allowed to imprison your own slaves without tyranny
 	else_if = {
 		limit = {
-			scope:actor = { has_relation_slave = scope:recipient }
+			scope:puppet_or_actor = { has_relation_slave = scope:recipient }
 		}
 		custom_tooltip = carnx_is_allowed_to_imprison_slave_desc
 	}
@@ -111,14 +124,30 @@ imprison_tyranny_effect = {
 		limit = {
 			OR = {
 				NOT = { exists = scope:recipient }
-				scope:actor = { is_at_war_with = scope:recipient }
+				is_at_war_with = scope:recipient
 			}
 		}
 		custom_tooltip = IS_ALLOWED_TO_IMPRISON_NO_RECIPIENT_DESC
+		#HRE should not imprison North Italians
+		if = {
+			limit = {
+				gg_hre_causes_additional_tyranny_trigger = { TARGET = scope:imprisonment_target }
+			}
+			add_tyranny = imprisonment_tyranny_gain
+		}
 	}
 
 	else = {
-		add_tyranny = imprisonment_tyranny_gain
+		add_tyranny = {
+			value = imprisonment_tyranny_gain
+			#HRE should not revoke titles from North Italians
+			if = {
+				limit = {
+					gg_hre_causes_additional_tyranny_trigger = { TARGET = scope:imprisonment_target }
+				}
+				multiply = 2
+			}
+		}
 		if = {
 			limit = {
 				scope:recipient = {
@@ -126,14 +155,12 @@ imprison_tyranny_effect = {
 					is_alive = yes
 				}
 			}
-			scope:actor = {
-				if = {
-					limit = {
-						has_legitimacy = yes
-						this = top_liege
-					}
-					add_legitimacy = miniscule_legitimacy_loss
+			if = {
+				limit = {
+					has_legitimacy = yes
+					this = top_liege
 				}
+				add_legitimacy = miniscule_legitimacy_loss
 			}
 		}
 	}

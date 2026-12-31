@@ -1,0 +1,7 @@
+﻿l_english:
+
+ # Building Messages
+ msg_building_done_1: "#high [BUILDING_TYPE.GetNameNoTooltip]#! Constructed"
+ msg_building_done: "#high Buildings#! Constructed"
+ msg_building_done_desc_1: "[BUILDING_TYPE.GetName] [building|E] constructed in [PROVINCE.GetBaronyNameExplicitly]"
+ msg_building_done_desc: "[BUILDING_TYPE.GetName] [building|E] in [PROVINCE.GetBaronyNameExplicitly] and [Subtract_int32( PlayerMessageItem.GetConsolidationCount, '(int32)1' )|V] [Select_CString( GreaterThan_int32( PlayerMessageItem.GetConsolidationCount, '(int32)2' ), 'others', 'other' )] constructed"

@@ -5,6 +5,13 @@
 	}
 }
 
+carnx_error_log_effect = {
+	if = {
+		limit = { debug_only = yes }
+		error_log = $MSG$
+	}
+}
+
 carnx_debug_log_1_effect = {
 	if = {
 		limit = { debug_only = yes }

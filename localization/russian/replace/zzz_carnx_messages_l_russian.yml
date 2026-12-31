@@ -1,0 +1,7 @@
+﻿l_russian:
+
+ # Building Messages
+ msg_building_done_1: "Здание #high [BUILDING_TYPE.GetNameNoTooltip]#! построено"
+ msg_building_done: "#high Здания#! построены"
+ msg_building_done_desc_1: "В провинции [PROVINCE.GetBaronyNameExplicitly] построено [Concept('building', 'здание')|E] «[BUILDING_TYPE.GetName]»"
+ msg_building_done_desc: "Построено [Concept('building', 'здание')|E] «[BUILDING_TYPE.GetName]» в провинции [PROVINCE.GetBaronyNameExplicitly] и ещё [Subtract_int32( PlayerMessageItem.GetConsolidationCount, '(int32)1' )|V] [Select_CString( GreaterThan_int32( PlayerMessageItem.GetConsolidationCount, '(int32)5' ), 'зданий', Select_CString( GreaterThan_int32( PlayerMessageItem.GetConsolidationCount, '(int32)2' ), 'здания', 'здание' ) )]"

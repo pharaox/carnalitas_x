@@ -45,11 +45,18 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					government_has_flag = government_is_tribal
-					government_has_flag = government_is_nomadic
-				}
+			government_has_flag = government_is_landless_adventurer
+		}
+		animation = physician
+		background = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+		localization_key = court_physician_landless_adventurer
+	}
+
+	court_position_asset = {
+		trigger = {
+			OR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
 			}
 		}
 		animation = physician
@@ -57,12 +64,19 @@ court_physician_court_position = {
 	}
 
 	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_merchant
+		}
+		animation = physician
+		background = "gfx/interface/illustrations/event_scenes/study_physician.dds"
+		localization_key = court_physician_merchant
+	}
+
+	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/tgp_physician_asia.dds"
@@ -71,11 +85,9 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/tgp_physician_asia.dds"
@@ -84,10 +96,8 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				exists = culture
-				culture_has_east_asian_heritage_pillar_trigger = yes
-			}
+			exists = culture
+			culture_has_east_asian_heritage_pillar_trigger = yes
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/tgp_physician_asia.dds"
@@ -95,10 +105,8 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				exists = culture
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			exists = culture
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/fp4_study_physician_mena.dds"
@@ -106,10 +114,8 @@ court_physician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				exists = culture
-				culture_has_south_asian_heritage_pillar_trigger = yes
-			}
+			exists = culture
+			culture_has_south_asian_heritage_pillar_trigger = yes
 		}
 		animation = physician
 		background = "gfx/interface/illustrations/event_scenes/fp4_study_physician_indian.dds"
@@ -137,74 +143,77 @@ court_physician_court_position = {
 			max = 50
 			desc = court_position_skill_learning
 		}
-		# Physician
 		if = {
-			limit = { has_trait = lifestyle_physician }
+			limit = { number_of_lifestyle_traits >= 1 }
+			# Physician
 			if = {
-				limit = {
-					has_trait_xp = { trait = lifestyle_physician value >= 100 }
+				limit = { has_trait = lifestyle_physician }
+				if = {
+					limit = {
+						has_trait_xp = { trait = lifestyle_physician value >= 100 }
+					}
+					add = {
+						value = 45
+						desc = court_position_physician_3_trait
+					}
 				}
-				add = {
-					value = 45
-					desc = court_position_physician_3_trait
+				else_if = {
+					limit = {
+						has_trait_xp = { trait = lifestyle_physician value >= 50 }
+					}
+					add = {
+						value = 30
+						desc = court_position_physician_2_trait
+					}
+				}
+				else = {
+					add = {
+						value = 15
+						desc = court_position_physician_1_trait
+					}
 				}
 			}
-			else_if = {
-				limit = {
-					has_trait_xp = { trait = lifestyle_physician value >= 50 }
+			# Mystic
+			if = {
+				limit = { has_trait = lifestyle_mystic }
+				if = {
+					limit = {
+						has_trait_xp = {
+							trait = lifestyle_mystic
+							value >= 100
+						}
+					}
+					add = {
+						value = 20
+						desc = court_position_mystic_3_trait
+					}
 				}
-				add = {
-					value = 30
-					desc = court_position_physician_2_trait
+				else_if = {
+					limit = {
+						has_trait_xp = {
+							trait = lifestyle_mystic
+							value >= 50
+						}
+					}
+					add = {
+						value = 10
+						desc = court_position_mystic_2_trait
+					}
+				}
+				else = {
+					add = {
+						value = 5
+						desc = court_position_mystic_1_trait
+					}
 				}
 			}
-			else = {
+			# Herbalist
+			if = {
+				limit = { has_trait = lifestyle_herbalist }
 				add = {
 					value = 15
-					desc = court_position_physician_1_trait
+					desc = court_position_herbalist_trait
 				}
-			}
-		}
-		# Mystic
-		if = {
-			limit = { has_trait = lifestyle_mystic }
-			if = {
-				limit = {
-					has_trait_xp = {
-						trait = lifestyle_mystic
-						value >= 100
-					}
-				}
-				add = {
-					value = 20
-					desc = court_position_mystic_3_trait
-				}
-			}
-			else_if = {
-				limit = {
-					has_trait_xp = {
-						trait = lifestyle_mystic
-						value >= 50
-					}
-				}
-				add = {
-					value = 10
-					desc = court_position_mystic_2_trait
-				}
-			}
-			else = {
-				add = {
-					value = 5
-					desc = court_position_mystic_1_trait
-				}
-			}
-		}
-		# Herbalist
-		if = {
-			limit = { has_trait = lifestyle_herbalist }
-			add = {
-				value = 15
-				desc = court_position_herbalist_trait
 			}
 		}
 		# Education
@@ -255,74 +264,158 @@ court_physician_court_position = {
 			limit = {
 				exists = employer.domicile
 			}
-			# Camp has different way
+			employer.domicile = {
+				# Camp has different way
+				if = {
+					limit = {
+						is_domicile_type = camp
+						has_domicile_parameter = camp_improved_court_physician_aptitude
+					}
+					add = {
+						value = camp_improved_court_physician_aptitude_value
+						desc = camp_improved_court_physician_aptitude_desc
+					}
+				}
+				else_if = {
+					limit = { is_domicile_type = merchant_company }
+					if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_06 }
+						add = {
+							value = company_infirmary_physician_aptitude_06_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_05 }
+						add = {
+							value = company_infirmary_physician_aptitude_05_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_04 }
+						add = {
+							value = company_infirmary_physician_aptitude_04_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_03 }
+						add = {
+							value = company_infirmary_physician_aptitude_03_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_02 }
+						add = {
+							value = company_infirmary_physician_aptitude_02_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = company_increase_physician_aptitude_01 }
+						add = {
+							value = company_infirmary_physician_aptitude_01_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+				}
+			}
+			# All others are level-scaled; camps and merchant companies have no buildings with these parameters
 			if = {
 				limit = {
-					employer.domicile ?= { has_domicile_parameter = camp_improved_court_physician_aptitude }
+					liege.domicile ?= {
+						NOR = {
+							is_domicile_type = camp
+							is_domicile_type = merchant_company
+						}
+					}
 				}
-				add = {
-					value = camp_improved_court_physician_aptitude_value
-					desc = camp_improved_court_physician_aptitude_desc
-				}
-			}
-			# All others are level-scaled
-			if = {
-				limit = {
-					liege.domicile ?= { has_domicile_parameter = estate_increase_physician_aptitude_1 }
-				}
-				add = {
-					value = estate_increase_physician_aptitude_1_value
-					desc = estate_increase_physician_aptitude_desc
-				}
-			}
-			else_if = {
-				limit = {
-					liege.domicile ?= { has_domicile_parameter = estate_increase_physician_aptitude_2 }
-				}
-				add = {
-					value = estate_increase_physician_aptitude_2_value
-					desc = estate_increase_physician_aptitude_desc
-				}
-			}
-			else_if = {
-				limit = {
-					liege.domicile ?= { has_domicile_parameter = estate_increase_physician_aptitude_3 }
-				}
-				add = {
-					value = estate_increase_physician_aptitude_3_value
-					desc = estate_increase_physician_aptitude_desc
-				}
-			}
-			else_if = {
-				limit = {
-					liege.domicile ?= { has_domicile_parameter = estate_increase_physician_aptitude_4 }
-				}
-				add = {
-					value = estate_increase_physician_aptitude_4_value
-					desc = estate_increase_physician_aptitude_desc
-				}
-			}
-			else_if = {
-				limit = {
-					liege.domicile ?= { has_domicile_parameter = estate_increase_physician_aptitude_5 }
-				}
-				add = {
-					value = estate_increase_physician_aptitude_5_value
-					desc = estate_increase_physician_aptitude_desc
-				}
-			}
-			else_if = {
-				limit = {
-					liege.domicile ?= { has_domicile_parameter = estate_increase_physician_aptitude_6 }
-				}
-				add = {
-					value = estate_increase_physician_aptitude_6_value
-					desc = estate_increase_physician_aptitude_desc
+				liege.domicile = {
+					if = {
+						limit = { has_domicile_parameter = estate_increase_physician_aptitude_1 }
+						add = {
+							value = estate_increase_physician_aptitude_1_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_physician_aptitude_2 }
+						add = {
+							value = estate_increase_physician_aptitude_2_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_physician_aptitude_3 }
+						add = {
+							value = estate_increase_physician_aptitude_3_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_physician_aptitude_4 }
+						add = {
+							value = estate_increase_physician_aptitude_4_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_physician_aptitude_5 }
+						add = {
+							value = estate_increase_physician_aptitude_5_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = { has_domicile_parameter = estate_increase_physician_aptitude_6 }
+						add = {
+							value = estate_increase_physician_aptitude_6_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
 				}
 			}
 		}
 
 		# general values
+		# Household district
+		if = {
+			limit = {
+				liege ?= {
+					capital_province ?= { has_building_or_higher = royal_palace_library_1 }
+				}
+			}
+			add = {
+				value = 0
+				liege ?= {
+					capital_province = {
+						if = {
+							limit = { has_building_or_higher = royal_palace_library_5 }
+							add = household_aptitude_tier_5
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_4 }
+							add = household_aptitude_tier_4
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_3 }
+							add = household_aptitude_tier_3
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_2 }
+							add = household_aptitude_tier_2
+						}
+						else = {
+							add = household_aptitude_tier_1
+						}
+					}
+				}
+				desc = household_palace_library_aptitude_desc
+			}
+		}
+
 		# Bonus from court.8311
 		if = {
 			limit = { var:bonus_aptitude_role ?= flag:court_physician }
@@ -340,9 +433,10 @@ court_physician_court_position = {
 		trigger_if = {
 			limit = {
 				is_ai = yes
-				highest_held_title_tier <= tier_barony
 			}
-			always = no
+			NOT = {
+				highest_held_title_tier = tier_barony
+			}
 		}
 	}
 
@@ -364,40 +458,13 @@ court_physician_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_physician } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_physician
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_physician } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -488,17 +555,21 @@ court_physician_court_position = {
 
 	on_court_position_received = {
 		carnx_court_physician_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_court_physician_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_court_physician_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = court_physician_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 
 	search_for_courtier = {
@@ -528,31 +599,40 @@ court_physician_court_position = {
 			limit = {
 				scope:liege = {
 					any_held_county = {
-						has_province_with_epidemic = { intensity = minor }
+						has_province_with_epidemic = { intensity = any }
 					}
 				}
 			}
-			add = 50
-		}
-		if = {
-			limit = {
-				scope:liege = {
-					any_held_county = {
-						has_province_with_epidemic = { intensity = major }
+			if = {
+				limit = {
+					scope:liege = {
+						any_held_county = {
+							has_province_with_epidemic = { intensity = minor }
+						}
 					}
 				}
+				add = 50
 			}
-			add = 100
-		}
-		if = {
-			limit = {
-				scope:liege = {
-					any_held_county = {
-						has_province_with_epidemic = { intensity = apocalyptic }
+			if = {
+				limit = {
+					scope:liege = {
+						any_held_county = {
+							has_province_with_epidemic = { intensity = major }
+						}
 					}
 				}
+				add = 100
 			}
-			add = 150
+			if = {
+				limit = {
+					scope:liege = {
+						any_held_county = {
+							has_province_with_epidemic = { intensity = apocalyptic }
+						}
+					}
+				}
+				add = 150
+			}
 		}
 	}
 	ai_candidate_score = {
@@ -598,12 +678,19 @@ travel_leader_court_position = {
 	skill = stewardship
 
 	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_merchant
+		}
+		animation = holding_staff
+		background = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
+		localization_key = travel_leader_merchant
+	}
+
+	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = holding_staff
 		background = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
@@ -612,11 +699,9 @@ travel_leader_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = holding_staff
 		background = "gfx/interface/illustrations/event_scenes/ep2_travel_mountains.dds"
@@ -728,66 +813,69 @@ travel_leader_court_position = {
 			}
 		}
 		if = {
-			limit = {
-				has_trait = flexible_leader
+			limit = { number_of_commander_traits >= 1 }
+			if = {
+				limit = {
+					has_trait = flexible_leader
+				}
+				add = {
+					value = 10
+					desc = court_position_flexible_leader_trait
+				}
 			}
-			add = {
-				value = 10
-				desc = court_position_flexible_leader_trait
+			if = {
+				limit = {
+					has_trait = forest_fighter
+				}
+				add = {
+					value = 10
+					desc = court_position_forest_fighter_trait
+				}
 			}
-		}
-		if = {
-			limit = {
-				has_trait = forest_fighter
+			if = {
+				limit = {
+					has_trait = open_terrain_expert
+				}
+				add = {
+					value = 10
+					desc = court_position_open_terrain_expert_trait
+				}
 			}
-			add = {
-				value = 10
-				desc = court_position_forest_fighter_trait
+			if = {
+				limit = {
+					has_trait = rough_terrain_expert
+				}
+				add = {
+					value = 10
+					desc = court_position_rough_terrain_expert_trait
+				}
 			}
-		}
-		if = {
-			limit = {
-				has_trait = open_terrain_expert
+			if = {
+				limit = {
+					has_trait = desert_warrior
+				}
+				add = {
+					value = 10
+					desc = court_position_desert_warrior_trait
+				}
 			}
-			add = {
-				value = 10
-				desc = court_position_open_terrain_expert_trait
+			if = {
+				limit = {
+					has_trait = jungle_stalker
+				}
+				add = {
+					value = 10
+					desc = court_position_jungle_stalker_trait
+				}
 			}
-		}
-		if = {
-			limit = {
-				has_trait = rough_terrain_expert
-			}
-			add = {
-				value = 10
-				desc = court_position_rough_terrain_expert_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = desert_warrior
-			}
-			add = {
-				value = 10
-				desc = court_position_desert_warrior_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = jungle_stalker
-			}
-			add = {
-				value = 10
-				desc = court_position_jungle_stalker_trait
-			}
-		}
-		if = {
-			limit = {
-				has_trait = winter_soldier
-			}
-			add = {
-				value = 10
-				desc = court_position_winter_soldier_trait
+			if = {
+				limit = {
+					has_trait = winter_soldier
+				}
+				add = {
+					value = 10
+					desc = court_position_winter_soldier_trait
+				}
 			}
 		}
 		if = {
@@ -801,11 +889,11 @@ travel_leader_court_position = {
 		}
 		if = {
 			limit = {
-				has_trait = scholar
+				has_trait = erudite
 			}
 			add = {
 				value = 5
-				desc = court_position_scholar_trait
+				desc = court_position_erudite_trait
 			}
 		}
 		if = {
@@ -1077,35 +1165,8 @@ travel_leader_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige = {
 			value = minor_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = travel_leader } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = travel_leader
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = travel_leader } }
 				multiply = 0
 			}
 		}
@@ -1139,17 +1200,21 @@ travel_leader_court_position = {
 
 	on_court_position_received = {
 		court_travel_leader_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		court_travel_leader_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		court_travel_leader_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = travel_leader_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 
 	search_for_courtier = {
@@ -1209,9 +1274,16 @@ antiquarian_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_merchant
+		}
+		animation = throne_room_one_handed_passive_3
+		background = "gfx/interface/illustrations/event_scenes/armory.dds"
+		localization_key = antiquarian_merchant
+	}
+
+	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_one_handed_passive_3
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -1282,15 +1354,6 @@ antiquarian_court_position = {
 				desc = court_position_overseer_trait
 			}
 		}
-		#if = { #Unop: Commented out since this modifier is for the ARCHITECT (set only in fund_inspiration.6508 as of 1.17.1 so nothing to do in the antiquarian !)
-		#	limit = {
-		#		has_variable = fund_inspiration_6508_architect_improvement
-		#	}
-		#	add = {
-		#		value = 5
-		#		desc = court_position_architect_study_experience
-		#	}
-		#}
 		if = {
 			limit = {
 				liege ?= {
@@ -1312,13 +1375,26 @@ antiquarian_court_position = {
 			}
 		}
 		add = court_position_aptitude_low_penalty_value
+		#if = { #Unop Chains of Loyalty gives this bonus to the Seneschal, not the Antiquarian
+		#	limit = {
+		#		liege_or_court_owner ?= {
+		#			has_perk = chains_of_loyalty_perk
+		#			government_has_flag = government_is_settled_non_tribal
+		#		}
+		#	}
+		#	add = {
+		#		value = 10
+		#		desc = chains_of_loyalty_perk_name
+		#	}
+		#}
 		add = general_aptitude_bonus
 	}
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -1332,14 +1408,24 @@ antiquarian_court_position = {
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
 				is_ai = yes
 			}
 			has_any_artifact = yes
+		}
+		trigger_if = {
+			limit = {
+				government_has_flag = government_is_merchant
+			}
+			custom_tooltip = {
+				text = antiquarian_court_position_parameter_tt
+				has_realm_law = company_purpose_artisan
+			}
 		}
 	}
 
@@ -1358,35 +1444,8 @@ antiquarian_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = antiquarian } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = antiquarian
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = antiquarian } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
@@ -1461,17 +1520,21 @@ antiquarian_court_position = {
 
 	on_court_position_received = {
 		carnx_antiquarian_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_antiquarian_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_antiquarian_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = antiquarian_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
@@ -1480,7 +1543,7 @@ antiquarian_court_position = {
 		if = {
 			limit = {
 				scope:liege = {
-					government_allows = administrative
+					government_has_mechanic = administrative
 				}
 			}
 			add = 150
@@ -1541,9 +1604,7 @@ seneschal_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = reading
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds"
@@ -1552,9 +1613,7 @@ seneschal_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = reading
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_estate.dds"
@@ -1628,14 +1687,27 @@ seneschal_court_position = {
 			}
 		}
 		add = court_position_aptitude_low_penalty_value
+		if = { #Unop Moved from the Antiquarian, to which vanilla gave the Chains of Loyalty bonus by mistake
+			limit = {
+				liege_or_court_owner ?= {
+					has_perk = chains_of_loyalty_perk
+					government_has_flag = government_is_settled_non_tribal
+				}
+			}
+			add = {
+				value = 10
+				desc = chains_of_loyalty_perk_name
+			}
+		}
 		add = general_aptitude_bonus_exclude_other_court_position
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
-		NOR = { 
-			government_has_flag = government_is_nomadic 
+		is_landed_or_landless_administrative_or_theocratic = yes
+		NOR = {
+			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_mandala
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -1648,7 +1720,7 @@ seneschal_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 	}
 
 	is_shown_character = {
@@ -1666,35 +1738,8 @@ seneschal_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = seneschal } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = seneschal
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = seneschal } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
@@ -1748,27 +1793,27 @@ seneschal_court_position = {
 	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
 	scaling_employer_modifiers = {
 		terrible = {
-		  	character_capital_county_monthly_control_add = 0.1
+		  	monthly_control_change_when_below_baseline_add = 0.1
 		  	courtier_and_guest_opinion = 1
 		  	monthly_legitimacy_add = 0.1
 		}
 		poor = {
-		  	character_capital_county_monthly_control_add = 0.15
+		  	monthly_control_change_when_below_baseline_add = 0.15
 		  	courtier_and_guest_opinion = 3
 		  	monthly_legitimacy_add = 0.2
 		}
 		average = {
-		  	character_capital_county_monthly_control_add = 0.2
+		  	monthly_control_change_when_below_baseline_add = 0.2
 		  	courtier_and_guest_opinion = 5
 		  	monthly_legitimacy_add = 0.3
 		}
 		good = {
-		  	character_capital_county_monthly_control_add = 0.25
+		  	monthly_control_change_when_below_baseline_add = 0.25
 		  	courtier_and_guest_opinion = 7
 		  	monthly_legitimacy_add = 0.5
 		}
 		excellent = {
-		  	character_capital_county_monthly_control_add = 0.3
+		  	monthly_control_change_when_below_baseline_add = 0.3
 		  	courtier_and_guest_opinion = 10
 		  	monthly_legitimacy_add = 0.7
 		}
@@ -1828,9 +1873,16 @@ court_tutor_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_merchant
+		}
+		animation = happy_teacher
+		background = "gfx/interface/illustrations/event_scenes/bp2_university.dds"
+		localization_key = court_tutor_merchant
+	}
+
+	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_celestial
 		}
 		animation = happy_teacher
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -1873,11 +1925,11 @@ court_tutor_court_position = {
 		}
 		if = {
 			limit = {
-				has_trait = scholar
+				has_trait = erudite
 			}
 			add = {
 				value = 15
-				desc = court_position_scholar_trait
+				desc = court_position_erudite_trait
 			}
 		}
 		if = {
@@ -2030,6 +2082,42 @@ court_tutor_court_position = {
 			}
 		}
 
+		# Household district
+		if = {
+			limit = {
+				liege ?= {
+					capital_province ?= { has_building_or_higher = royal_inner_court_1 }
+				}
+			}
+			add = {
+				value = 0
+				liege ?= {
+					capital_province = {
+						if = {
+							limit = { has_building_or_higher = royal_inner_court_5 }
+							add = household_aptitude_tier_5
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_inner_court_4 }
+							add = household_aptitude_tier_4
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_inner_court_3 }
+							add = household_aptitude_tier_3
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_inner_court_2 }
+							add = household_aptitude_tier_2
+						}
+						else = {
+							add = household_aptitude_tier_1
+						}
+					}
+				}
+				desc = household_inner_court_aptitude_desc
+			}
+		}
+
 		# Bonus from court.8311
 		if = {
 			limit = { var:bonus_aptitude_role ?= flag:court_tutor }
@@ -2045,10 +2133,11 @@ court_tutor_court_position = {
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			domicile ?= {
 				has_domicile_parameter = nomad_unlock_court_tutor
 			}
+			government_has_flag = government_is_merchant
 		}
 		has_ep1_court_positions_dlc_trigger = yes
 		trigger_if = {
@@ -2066,15 +2155,21 @@ court_tutor_court_position = {
 			limit = {
 				government_has_flag = government_is_nomadic
 			}
-			custom_tooltip = { #Unop: To properly display the building that you need
+			custom_tooltip = {
 				text = has_court_tutor_domicile_building
 				domicile ?= {
 					has_domicile_parameter = nomad_unlock_court_tutor
 				}
 			}
 		}
+		trigger_else_if = {
+			limit = {
+				government_has_flag = government_is_merchant
+			}
+			always = yes
+		}
 		trigger_else = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 		}
 	}
 
@@ -2105,35 +2200,8 @@ court_tutor_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_tutor } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_tutor
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_tutor } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
@@ -2217,17 +2285,21 @@ court_tutor_court_position = {
 
 	on_court_position_received = {
 		carnx_court_tutor_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_court_tutor_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_court_tutor_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = court_tutor_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -2463,19 +2535,19 @@ wet_nurse_court_position = { # BP2
 				desc = cp_bonus_aptitude
 			}
 		}
-
 		add = court_position_aptitude_high_penalty_value
 		add = general_aptitude_bonus
 	}
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			domicile ?= {
 				has_domicile_parameter = nomad_unlock_wet_nurse
 			}
+			government_has_flag = government_is_merchant
 		}
-		has_bp2_dlc_trigger = yes
+		wet_nurse_court_position_unlocked_trigger = yes
 		trigger_if = {
 			limit = {
 				is_ai = yes
@@ -2498,7 +2570,7 @@ wet_nurse_court_position = { # BP2
 			}
 		}
 		trigger_else = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 		}
 	}
 
@@ -2517,35 +2589,8 @@ wet_nurse_court_position = { # BP2
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = minor_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = wet_nurse } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = wet_nurse
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = wet_nurse } }
 				multiply = 0
 			}
 		}
@@ -2597,17 +2642,21 @@ wet_nurse_court_position = { # BP2
 
 	on_court_position_received = {
 		carnx_wet_nurse_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_wet_nurse_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_wet_nurse_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = wet_nurse_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
@@ -2732,7 +2781,7 @@ charioteer_court_position = {
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep3_dlc_trigger = yes
 		highest_held_title_tier > tier_county
 	}
@@ -2890,7 +2939,7 @@ charioteer_court_position = {
 				else = {
 					add = 5
 				}
-				desc = trait_education_martial_prowess
+				desc = trait_education_martial
 			}
 		}
 
@@ -2930,7 +2979,7 @@ charioteer_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		culture = { has_cultural_parameter = hosts_chariot_races }
 	}
 
@@ -2957,40 +3006,13 @@ charioteer_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = charioteer } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = charioteer
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = charioteer } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -3067,6 +3089,7 @@ charioteer_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = charioteer_court_position }
 		# Assign them to a team
 		scope:employee = {
 			if = {
@@ -3120,7 +3143,7 @@ charioteer_court_position = {
 			}
 			if = { # Emperor should always have one
 				limit = {
-					has_title = title:e_byzantium
+					is_roman_emperor_trigger = yes
 				}
 				add = 100
 			}
@@ -3166,7 +3189,7 @@ bookmaker_court_position = { # EP3
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep3_dlc_trigger = yes
 		trigger_if = {
 			limit = {
@@ -3240,7 +3263,10 @@ bookmaker_court_position = { # EP3
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		OR = {
+			government_has_flag = government_is_merchant
+			is_landed_or_landless_administrative_or_theocratic = yes
+		}
 		culture = { has_cultural_parameter = hosts_chariot_races }
 	}
 
@@ -3269,40 +3295,13 @@ bookmaker_court_position = { # EP3
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = bookmaker } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = bookmaker
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = bookmaker } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -3351,21 +3350,26 @@ bookmaker_court_position = { # EP3
 	}
 
 	custom_employer_modifier_description = bookmaker_employer_custom_effect_description
-	
+
 	on_court_position_received = {
 		scope:employee = { add_character_flag = was_bookmaker }
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = bookmaker_court_position }
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		basic_invalidated_court_position_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = bookmaker_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -3380,7 +3384,7 @@ bookmaker_court_position = { # EP3
 			}
 			if = { # Emperor should always have one
 				limit = {
-					has_title = title:e_byzantium
+					is_roman_emperor_trigger = yes
 				}
 				add = 100
 			}
@@ -3594,23 +3598,22 @@ akolouthos_court_position = { # EP1 & EP3
 		if = {
 			limit = {
 				has_character_flag = competing_knight_position
-				save_temporary_scope_as = unop_temp_employee #Unop Fix this aptitude check by ensuring we are looking at the liege court
-				employer ?= {
+				liege_or_court_owner ?= {
 					OR = {
 						any_court_position_holder = {
 							type = bodyguard_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 						any_court_position_holder = {
 							type = champion_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 					}
 				}
 			}
-			add = { #Unop: Fix the value/desc block so it is shown in the tooltip UI of aptitude
+			add = {
 				value = 30
 				desc = competing_knight_position_desc
 			}
@@ -3630,7 +3633,7 @@ akolouthos_court_position = { # EP1 & EP3
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep1_court_positions_dlc_trigger = yes
 		has_ep3_dlc_trigger = yes
 		NOT = { government_has_flag = government_is_nomadic }
@@ -3651,7 +3654,7 @@ akolouthos_court_position = { # EP1 & EP3
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_empire
 		save_temporary_scope_as = root_scope
 		custom_tooltip = {
@@ -3673,40 +3676,13 @@ akolouthos_court_position = { # EP1 & EP3
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = akolouthos } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = akolouthos
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = akolouthos } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -3841,10 +3817,8 @@ chief_eunuch_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = scheme
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -3853,10 +3827,8 @@ chief_eunuch_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				highest_held_title_tier <= tier_kingdom
-				government_has_flag = government_is_celestial
-			}
+			highest_held_title_tier <= tier_kingdom
+			government_has_flag = government_is_celestial
 		}
 		animation = scheme
 		background = "gfx/interface/illustrations/event_scenes/throneroom_mediterranean.dds"
@@ -3889,7 +3861,7 @@ chief_eunuch_court_position = {
 			multiply = 2.5
 			desc = court_position_skill_intrigue
 		}
-		#Unop Bonus from court.8311
+		# Bonus from court.8311
 		if = {
 			limit = { var:bonus_aptitude_role ?= flag:chief_eunuch }
 			add = {
@@ -3905,7 +3877,7 @@ chief_eunuch_court_position = {
 	# Is this an available position for this court? (root is court owner)
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		trigger_if = {
@@ -3919,7 +3891,7 @@ chief_eunuch_court_position = {
 
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		highest_held_title_tier >= tier_duchy
@@ -3943,40 +3915,13 @@ chief_eunuch_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = chief_eunuch } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = chief_eunuch
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = chief_eunuch } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -4100,11 +4045,9 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -4113,11 +4056,9 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -4126,9 +4067,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_courtyard_asia.dds"
@@ -4136,9 +4075,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_south_asian_heritage_pillar_trigger = yes 
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/bp1_courtyard_indian.dds"
@@ -4146,9 +4083,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/bp1_courtyard_mena.dds"
@@ -4156,9 +4091,7 @@ master_of_horse_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/fp2_courtyard.dds"
@@ -4241,7 +4174,7 @@ master_of_horse_court_position = {
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
 			limit = {
@@ -4254,7 +4187,7 @@ master_of_horse_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_duchy
 	}
 
@@ -4277,40 +4210,13 @@ master_of_horse_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = master_of_horse } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = master_of_horse
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = master_of_horse } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -4450,31 +4356,34 @@ master_of_hunt_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_nomadic
-			}
+			government_has_flag = government_is_merchant
+		}
+		animation = hunting_shortbow_aim_arrow_default
+		background = "gfx/interface/illustrations/event_scenes/ep2_hunt_poachers_camp.dds"
+		localization_key = master_of_hunt_merchant
+	}
+
+	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_nomadic
 		}
 		animation = hunting_falcon
 		background = "gfx/interface/illustrations/event_scenes/ep2_hunt_poachers_camp.dds"
 		localization_key = master_of_hunt_court_position_nomadic
 	}
-	
+
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = hunting_shortbow_aim_arrow_default
 		background = "gfx/interface/illustrations/event_scenes/tgp_hunt_generic_asia.dds"
 		localization_key = master_of_hunt_celestial
 	}
-	
+
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = hunting_shortbow_aim_arrow_default
 		background = "gfx/interface/illustrations/event_scenes/tgp_hunt_generic_asia.dds"
@@ -4508,28 +4417,30 @@ master_of_hunt_court_position = {
 			desc = court_position_skill_learning
 		}
 		if = {
-			limit = {
-				hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 100 }
-			}
-			add = {
-				value = 40
-				desc = court_position_hunter_3_trait
-			}
-		}
-		else_if = {
-			limit = {
-				hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 50 }
-			}
-			add = {
-				value = 30
-				desc = court_position_hunter_2_trait
-			}
-		}
-		else_if = {
 			limit = { has_trait = lifestyle_hunter }
-			add = {
-				value = 20
-				desc = court_position_hunter_1_trait
+			if = {
+				limit = {
+					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 100 }
+				}
+				add = {
+					value = 40
+					desc = court_position_hunter_3_trait
+				}
+			}
+			else_if = {
+				limit = {
+					hunt_lifestyle_track_greater_equal_trigger = { TRACK = hunter GREATER_EQUAL = 50 }
+				}
+				add = {
+					value = 30
+					desc = court_position_hunter_2_trait
+				}
+			}
+			else = {
+				add = {
+					value = 20
+					desc = court_position_hunter_1_trait
+				}
 			}
 		}
 		if = {
@@ -4577,6 +4488,24 @@ master_of_hunt_court_position = {
 				desc = estate_increase_master_of_hunt_aptitude_desc
 			}
 		}
+		if = {
+			limit = {
+				employer.domicile ?= { has_domicile_parameter = company_increase_master_of_hunt_aptitude_05 }
+			}
+			add = {
+				value = company_study_capstone_court_position_aptitude_05_value
+				desc = merchant_company_furriers_hall_01_domicile_building
+			}
+		}
+		else_if = {
+			limit = {
+				employer.domicile ?= { has_domicile_parameter = company_increase_master_of_hunt_aptitude_04 }
+			}
+			add = {
+				value = company_study_capstone_court_position_aptitude_04_value
+				desc = merchant_company_furriers_hall_01_domicile_building
+			}
+		}
 
 		# Bonus from court.8311
 		if = {
@@ -4593,8 +4522,9 @@ master_of_hunt_court_position = {
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -4608,16 +4538,11 @@ master_of_hunt_court_position = {
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
-		#Unop Not available if culture has cannot_hunt parameter
-		custom_tooltip = {
-			text = hunt_can_hunt_parameter_tt
-			NOT = {
-				culture = { has_cultural_parameter = cannot_hunt }
-			}
-		}
+		allowed_to_hunt_trigger = yes
 	}
 
 	is_shown_character = {
@@ -4633,53 +4558,20 @@ master_of_hunt_court_position = {
 				text = none_is_not_a_slave
 				carnx_is_slave_trigger = no
 			}
-			#Unop Not available if culture has cannot_hunt parameter
-			custom_tooltip = {
-				text = hunt_can_hunt_parameter_tt
-				NOT = {
-					culture = { has_cultural_parameter = cannot_hunt }
-				}
-			}
+			allowed_to_hunt_trigger = yes
 		}
 	}
 
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = master_of_hunt } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = master_of_hunt
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = master_of_hunt } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -4757,17 +4649,21 @@ master_of_hunt_court_position = {
 
 	on_court_position_received = {
 		master_of_hunt_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		master_of_hunt_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		master_of_hunt_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = master_of_hunt_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -4807,7 +4703,7 @@ master_assassin_court_position = {
 	sort_order = 250
 	max_available_positions = 1
 	minimum_rank = county
-	skill = intrigue #Unop: Was Missing
+	skill = intrigue
 	court_position_asset = {
 		animation = assassin
 		background = "gfx/interface/illustrations/event_scenes/fp2_corridor_night.dds"
@@ -4976,25 +4872,33 @@ master_assassin_court_position = {
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
 				is_ai = yes
-				highest_held_title_tier <= tier_county
+				NOR = {
+					highest_held_title_tier > tier_county
+					government_has_flag = government_is_merchant
+				}
 			}
 			always = no
+		}
+		rite = {
+			rite_has_tenet = tenet_fp3_fedayeen
 		}
 	}
 
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
-		faith = {
-			has_doctrine = tenet_fp3_fedayeen
+		rite = {
+			rite_has_parameter = master_assassin_court_position_unlocked
 		}
 	}
 
@@ -5013,40 +4917,13 @@ master_assassin_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = master_assassin } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = master_assassin
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = master_assassin } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -5126,6 +5003,8 @@ master_assassin_court_position = {
 
 	on_court_position_received = {
 		carnx_master_assassin_title_accepted_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = master_assassin_court_position }
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_master_assassin_title_revoked_effect = yes
@@ -5137,14 +5016,17 @@ master_assassin_court_position = {
 				days = 1
 			}
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_master_assassin_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = master_assassin_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -5198,7 +5080,7 @@ cultural_emissary_court_position = {
 		value = 249
 		if = { # Prio'd down for landless
 			limit = {
-				is_landed_or_landless_administrative = no
+				is_landed_or_landless_administrative_or_theocratic = no
 			}
 			subtract = 240
 		}
@@ -5314,40 +5196,13 @@ cultural_emissary_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = cultural_emissary } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 with obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = cultural_emissary
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = cultural_emissary } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -5399,38 +5254,39 @@ cultural_emissary_court_position = {
 		terrible = {
 			different_culture_opinion = 2
 			different_faith_opinion = 2
-			different_faith_county_opinion_mult = -0.05
+			different_faith_popular_opinion_mult = -0.05
 		}
 		poor = {
 			different_culture_opinion = 5
 			different_faith_opinion = 5
-			different_faith_county_opinion_mult = -0.1
+			different_faith_popular_opinion_mult = -0.1
 		}
 		average = {
 			different_culture_opinion = 10
 			different_faith_opinion = 10
-			different_faith_county_opinion_mult = -0.15
+			different_faith_popular_opinion_mult = -0.15
 		}
 		good = {
 			different_culture_opinion = 15
 			different_faith_opinion = 15
-			different_faith_county_opinion_mult = -0.2
+			different_faith_popular_opinion_mult = -0.2
 		}
 		excellent = {
 			different_culture_opinion = 20
 			different_faith_opinion = 20
-			different_faith_county_opinion_mult = -0.25
+			different_faith_popular_opinion_mult = -0.25
 		}
 	}
 
 	modifier = {
 		different_culture_opinion = 10
 		different_faith_opinion = 10
-		different_faith_county_opinion_mult = -0.2
+		different_faith_popular_opinion_mult = -0.2
 	}
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = cultural_emissary_court_position }
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes
@@ -5468,9 +5324,7 @@ cave_hermit_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = lantern
 		background = "gfx/interface/illustrations/event_scenes/ep2_hunt_cave_entrance.dds"
@@ -5574,8 +5428,11 @@ cave_hermit_court_position = {
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
-		NOT = { government_has_flag = government_is_nomadic }
+		is_landed_or_landless_administrative_or_theocratic = yes
+		NOT = { 
+			government_has_flag = government_is_nomadic 
+			government_has_flag = government_is_merchant
+		}
 		trigger_if = {
 			limit = {
 				is_ai = yes
@@ -5586,10 +5443,13 @@ cave_hermit_court_position = {
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
-		custom_tooltip = {
-			text = cave_hermit_court_position_tt
-			has_variable = encountered_recruitable_hermit
+		is_landed_or_landless_administrative_or_theocratic = yes
+		OR = {
+			has_personal_tenet_flag = tenet_anachoresis_always_cave_hermit
+			custom_tooltip = {
+				text = cave_hermit_court_position_tt
+				has_variable = encountered_recruitable_hermit
+			}
 		}
 	}
 
@@ -5612,40 +5472,13 @@ cave_hermit_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = cave_hermit } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = cave_hermit
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = cave_hermit } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -5722,6 +5555,7 @@ cave_hermit_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = cave_hermit_court_position }
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes
@@ -5851,11 +5685,11 @@ chief_qadi_court_position = {
 		}
 		if = {
 			limit = {
-				has_trait = scholar
+				has_trait = erudite
 			}
 			add = {
 				value = 15
-				desc = court_position_scholar_trait
+				desc = court_position_erudite_trait
 			}
 		}
 		if = {
@@ -5893,8 +5727,11 @@ chief_qadi_court_position = {
 	# Is this an available position for this court? (root is court owner)
 	is_shown = {
 		has_game_rule = carnx_universe_historical
-		is_landed_or_landless_administrative = yes
-		NOT = { government_has_flag = government_is_nomadic }
+		is_landed_or_landless_administrative_or_theocratic = yes
+		NOT = { 
+			government_has_flag = government_is_nomadic 
+			government_has_flag = government_is_merchant
+		}
 		trigger_if = {
 			limit = {
 				is_ai = yes
@@ -5905,7 +5742,7 @@ chief_qadi_court_position = {
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_religion = religion:islam_religion
 		highest_held_title_tier >= tier_kingdom
 	}
@@ -5929,40 +5766,13 @@ chief_qadi_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = chief_qadi } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = chief_qadi
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = chief_qadi } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -6042,6 +5852,7 @@ chief_qadi_court_position = {
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes #chief_qadi_title_accepted_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = chief_qadi_court_position }
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes #chief_qadi_title_revoked_effect = yes
@@ -6088,11 +5899,9 @@ court_gardener_court_position = {
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = admiration
 		background = "gfx/interface/illustrations/event_scenes/tgp_garden_asia.dds"
@@ -6101,11 +5910,9 @@ court_gardener_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = admiration
 		background = "gfx/interface/illustrations/event_scenes/tgp_garden_asia.dds"
@@ -6114,9 +5921,7 @@ court_gardener_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = admiration
 		background = "gfx/interface/illustrations/event_scenes/tgp_garden_asia.dds"
@@ -6227,7 +6032,7 @@ court_gardener_court_position = {
 				}
 			}
 		}
-		#Unop Bonus from court.8311
+		#Bonus from court.8311
 		if = {
 			limit = { var:bonus_aptitude_role ?= flag:court_gardener }
 			add = {
@@ -6252,7 +6057,7 @@ court_gardener_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		trigger_if = {
 			limit = {
 				is_ai = yes
@@ -6269,7 +6074,7 @@ court_gardener_court_position = {
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		culture = { has_cultural_parameter = can_appoint_court_gardener }
 	}
 
@@ -6294,35 +6099,8 @@ court_gardener_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_gardener } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_gardener
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_gardener } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
@@ -6381,25 +6159,25 @@ court_gardener_court_position = {
 
 	scaling_employer_modifiers = {
 		terrible = {
-			character_capital_county_monthly_development_growth_add = 0.05
+			character_capital_county_monthly_prosperity_growth_add = 0.05
 		}
 		poor = {
-			character_capital_county_monthly_development_growth_add = 0.1
+			character_capital_county_monthly_prosperity_growth_add = 0.1
 		}
 		average = {
-			character_capital_county_monthly_development_growth_add = 0.2
+			character_capital_county_monthly_prosperity_growth_add = 0.2
 		}
 		good = {
-			character_capital_county_monthly_development_growth_add = 0.35
+			character_capital_county_monthly_prosperity_growth_add = 0.35
 		}
 		excellent = {
-			character_capital_county_monthly_development_growth_add = 0.5
+			character_capital_county_monthly_prosperity_growth_add = 0.5
 		}
 	}
 
 	modifier = {
 		monthly_stewardship_lifestyle_xp_gain_mult = 0.1
-		character_capital_county_monthly_development_growth_add = 0.02
+		character_capital_county_monthly_prosperity_growth_add = 0.02
 		stress_gain_mult = -0.25
 	}
 
@@ -6441,8 +6219,8 @@ court_gardener_court_position = {
 court_scholar_court_position = { # FP3
 	sort_order = 231
 	max_available_positions = 1
-	minimum_rank = kingdom
-	skill = learning #Unop: Was Missing
+	minimum_rank = duchy # Hard engine gate, so it has to sit at the lowest tier valid_position allows
+	skill = learning
 	court_position_asset = {
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -6481,10 +6259,10 @@ court_scholar_court_position = { # FP3
 			}
 		}
 		if = {
-			limit = { has_trait = scholar }
+			limit = { has_trait = erudite }
 			add = {
 				value = 15
-				desc = court_position_scholar_trait
+				desc = court_position_erudite_trait
 			}
 		}
 		# Physician
@@ -6577,7 +6355,7 @@ court_scholar_court_position = { # FP3
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_fp3_dlc_trigger = yes
 		trigger_if = {
 			limit = {
@@ -6588,11 +6366,20 @@ court_scholar_court_position = { # FP3
 		}
 	}
 
-	# Only Kingdoms+ can attract prominent enough scholars
+	# Only Kingdoms+ can attract prominent enough scholars, cathedral schools aside
 	valid_position = {
-		is_landed_or_landless_administrative = yes
-		highest_held_title_tier >= tier_kingdom
-		culture = { has_cultural_tradition = tradition_fp3_beacon_of_learning }
+		is_landed_or_landless_administrative_or_theocratic = yes
+		court_scholar_court_position_unlocked_trigger = yes
+		trigger_if = { # Archbishops - the cathedral schools are theirs to staff
+			limit = {
+				government_has_flag = government_is_ecclesiastical
+				any_held_title = { has_clerical_region = yes }
+			}
+			highest_held_title_tier >= tier_duchy
+		}
+		trigger_else = {
+			highest_held_title_tier >= tier_kingdom
+		}
 	}
 
 	is_shown_character = {
@@ -6614,35 +6401,8 @@ court_scholar_court_position = { # FP3
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_scholar } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_scholar
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_scholar } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
@@ -6729,6 +6489,7 @@ court_scholar_court_position = { # FP3
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = court_scholar_court_position }
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes
@@ -6747,7 +6508,7 @@ court_scholar_court_position = { # FP3
 		value = 50
 		scope:liege = {
 			if = {
-				limit = { has_trait = scholar }
+				limit = { has_trait = erudite }
 				add = 25
 			}
 			if = {
@@ -6799,25 +6560,21 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					government_has_flag = government_is_nomadic
-					government_has_flag = government_is_tribal
-				}
+			OR = {
+				government_has_flag = government_is_nomadic
+				government_has_flag = government_is_tribal
 			}
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/throneroom_tribal.dds"
 		localization_key = chronicler_court_position_nomadic_tribal
 	}
-	
+
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -6826,11 +6583,9 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -6839,9 +6594,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
@@ -6849,9 +6602,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_roman_emperor_trigger = yes
-			}
+			is_roman_emperor_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/ep3_byzantine_throne_room.dds"
@@ -6859,9 +6610,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/throneroom_east.dds"
@@ -6869,9 +6618,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_asian_heritage_pillar_trigger = yes
-			}
+			culture_has_south_asian_heritage_pillar_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/throneroom_india.dds"
@@ -6879,9 +6626,7 @@ chronicler_court_position = { # CE1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = writing
 		background = "gfx/interface/illustrations/event_scenes/throneroom_mediterranean.dds"
@@ -6894,7 +6639,7 @@ chronicler_court_position = { # CE1
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			domicile ?= {
 				has_domicile_building_or_higher = court_yurt_01
 			}
@@ -6968,6 +6713,74 @@ chronicler_court_position = { # CE1
 				desc = possessed_prophetic_visions
 			}
 		}
+		# domiciles
+		if = {
+			limit = {
+				exists = employer.domicile
+			}
+			if = {
+				limit = {
+					liege.domicile ?= { has_domicile_parameter = estate_increase_chronicler_aptitude_1 }
+				}
+				add = {
+					value = ecclesiastical_domicile_chronicler_aptitude_value_1
+					desc = estate_increase_chronicler_aptitude_desc
+				}
+			}
+			else_if = {
+				limit = {
+					liege.domicile ?= { has_domicile_parameter = estate_increase_chronicler_aptitude_2 }
+				}
+				add = {
+					value = ecclesiastical_domicile_chronicler_aptitude_value_2
+					desc = estate_increase_chronicler_aptitude_desc
+				}
+			}
+			else_if = {
+				limit = {
+					liege.domicile ?= { has_domicile_parameter = estate_increase_chronicler_aptitude_3 }
+				}
+				add = {
+					value = ecclesiastical_domicile_chronicler_aptitude_value_3
+					desc = estate_increase_chronicler_aptitude_desc
+				}
+			}
+		}
+		# Household district
+		if = {
+			limit = {
+				liege ?= {
+					capital_province ?= { has_building_or_higher = royal_palace_library_1 }
+				}
+			}
+			add = {
+				value = 0
+				liege ?= {
+					capital_province = {
+						if = {
+							limit = { has_building_or_higher = royal_palace_library_5 }
+							add = household_aptitude_tier_5
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_4 }
+							add = household_aptitude_tier_4
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_3 }
+							add = household_aptitude_tier_3
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_2 }
+							add = household_aptitude_tier_2
+						}
+						else = {
+							add = household_aptitude_tier_1
+						}
+					}
+				}
+				desc = household_palace_library_aptitude_desc
+			}
+		}
 
 		# Bonus from court.8311
 		if = {
@@ -6992,7 +6805,10 @@ chronicler_court_position = { # CE1
 			}
 		}
 		trigger_else = {
-			is_landed_or_landless_administrative = yes
+			OR = {
+				government_has_flag = government_is_merchant
+				is_landed_or_landless_administrative_or_theocratic = yes
+			}
 		}
 	}
 
@@ -7011,40 +6827,13 @@ chronicler_court_position = { # CE1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = chronicler } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = chronicler
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = chronicler } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -7125,17 +6914,22 @@ chronicler_court_position = { # CE1
 
 	on_court_position_received = {
 		carnx_chronicler_title_accepted_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = chronicler_court_position }
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_chronicler_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_chronicler_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = chronicler_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
@@ -7194,22 +6988,35 @@ champion_court_position = { # EP1
 		value = 215
 		if = {
 			limit = {
-				house = { has_house_aspiration_parameter = aspect_of_destruction }
+				house ?= { has_house_aspiration_parameter = aspect_of_destruction }
 				is_house_head = yes
 			}
 			add = 136
+		}
+		if = {
+			limit = {
+				government_has_flag = government_is_merchant
+			}
+			add = -136
 		}
 	}
 	max_available_positions = 1
 	skill = prowess
 
 	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_merchant
+		}
+		animation = marshal_shield
+		background = "gfx/interface/illustrations/event_scenes/ep3_medi_estate.dds"
+		localization_key = champion_merchant
+	}
+
+	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
@@ -7218,11 +7025,9 @@ champion_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
@@ -7231,9 +7036,7 @@ champion_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = throne_room_two_handed_passive_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
@@ -7377,18 +7180,17 @@ champion_court_position = { # EP1
 		if = {
 			limit = {
 				has_character_flag = competing_knight_position
-				save_temporary_scope_as = unop_temp_employee #Unop Fix this aptitude check by ensuring we are looking at the liege court
-				employer ?= {
+				liege_or_court_owner ?= {
 					OR = {
 						any_court_position_holder = {
 							type = bodyguard_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 						any_court_position_holder = {
 							type = akolouthos_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 					}
 				}
@@ -7398,7 +7200,7 @@ champion_court_position = { # EP1
 				desc = competing_knight_position_desc
 			}
 		}
-		#Unop Bonus from court.8311
+		#Bonus from court.8311
 		if = {
 			limit = { var:bonus_aptitude_role ?= flag:champion }
 			add = {
@@ -7413,7 +7215,10 @@ champion_court_position = { # EP1
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		OR = {
+			government_has_flag = government_is_merchant
+			is_landed_or_landless_administrative_or_theocratic = yes
+		}
 		has_ep1_court_positions_dlc_trigger = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
@@ -7426,7 +7231,10 @@ champion_court_position = { # EP1
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		OR = {
+			government_has_flag = government_is_merchant
+			is_landed_or_landless_administrative_or_theocratic = yes
+		}
 	}
 
 	is_shown_character = {
@@ -7456,40 +7264,13 @@ champion_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = champion } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = champion
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = champion } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -7566,17 +7347,21 @@ champion_court_position = { # EP1
 
 	on_court_position_received = {
 		carnx_champion_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_champion_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_champion_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = champion_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -7629,9 +7414,16 @@ court_brewmaster_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_merchant
+		}
+		animation = wedding_drunk
+		background = "gfx/interface/illustrations/event_scenes/bp1_wine_cellar.dds"
+		localization_key = brewmaster_merchant
+	}
+
+	court_position_asset = {
+		trigger = {
+			government_has_flag = government_is_celestial
 		}
 		animation = wedding_drunk
 		background = "gfx/interface/illustrations/event_scenes/tgp_tavern_asia.dds"
@@ -7732,8 +7524,9 @@ court_brewmaster_court_position = {
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -7747,14 +7540,15 @@ court_brewmaster_court_position = {
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_merchant
 		}
 		custom_tooltip = {
 			text = court_brewmaster_requirement_tt
 			any_sub_realm_barony = {
 				county.holder = root
-				title_province = { has_building_or_higher = breweries_01 }
+				title_province = { has_any_brewery_building_trigger = yes }
 			}
 		}
 	}
@@ -7775,40 +7569,13 @@ court_brewmaster_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_brewmaster } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_brewmaster
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_brewmaster } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -7859,19 +7626,19 @@ court_brewmaster_court_position = {
 	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
 	scaling_employer_modifiers = {
 		terrible = {
-			county_opinion_add = 1
+			popular_opinion_add = 2
 		}
 		poor = {
-			county_opinion_add = 2
+			popular_opinion_add = 4
 		}
 		average = {
-			county_opinion_add = 3
+			popular_opinion_add = 6
 		}
 		good = {
-			county_opinion_add = 6
+			popular_opinion_add = 8
 		}
 		excellent = {
-			county_opinion_add = 10
+			popular_opinion_add = 10
 		}
 	}
 
@@ -7885,17 +7652,21 @@ court_brewmaster_court_position = {
 
 	on_court_position_received = {
 		carnx_court_brewmaster_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_court_brewmaster_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_court_brewmaster_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = court_brewmaster_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
@@ -7926,11 +7697,9 @@ lady_in_waiting_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_conversation_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_wedding_bedroom_asia.dds"
@@ -7939,11 +7708,9 @@ lady_in_waiting_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = throne_room_conversation_1
 		background = "gfx/interface/illustrations/event_scenes/tgp_wedding_bedroom_asia.dds"
@@ -8014,7 +7781,7 @@ lady_in_waiting_court_position = { # EP1
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep1_court_positions_dlc_trigger = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
@@ -8027,7 +7794,7 @@ lady_in_waiting_court_position = { # EP1
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_duchy
 		is_female = yes
 	}
@@ -8051,40 +7818,13 @@ lady_in_waiting_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = lady_in_waiting } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = lady_in_waiting
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = lady_in_waiting } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -8249,9 +7989,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/tgp_chinese_city.dds"
@@ -8268,9 +8006,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/tgp_market_asia.dds"
@@ -8278,11 +8014,9 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					culture_has_mena_heritage_pillar_trigger = yes
-					culture_has_south_asian_heritage_pillar_trigger = yes
-				}
+			OR = {
+				culture_has_mena_heritage_pillar_trigger = yes
+				culture_has_south_asian_heritage_pillar_trigger = yes
 			}
 		}
 		animation = survey
@@ -8291,9 +8025,7 @@ royal_architect_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = survey
 		background = "gfx/interface/illustrations/event_scenes/ep3_medi_market.dds"
@@ -8365,7 +8097,7 @@ royal_architect_court_position = { # EP1
 				desc = improved_stewardship_court_position_efficiency_desc
 			}
 		}
-		if = { #Unop: Added this since it was on the antiquarian instead (set only in fund_inspiration.6508 as of 1.17.1 so nothing to do in the antiquarian !)
+		if = {
 			limit = {
 				has_variable = fund_inspiration_6508_architect_improvement
 			}
@@ -8380,7 +8112,7 @@ royal_architect_court_position = { # EP1
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep1_court_positions_dlc_trigger = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
@@ -8393,7 +8125,7 @@ royal_architect_court_position = { # EP1
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_kingdom
 	}
 
@@ -8416,40 +8148,13 @@ royal_architect_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = royal_architect } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = royal_architect
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = royal_architect } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -8578,14 +8283,12 @@ royal_architect_court_position = { # EP1
 high_almoner_court_position = {
 	sort_order = 190
 	max_available_positions = 1
-	minimum_rank = kingdom # Should only be available for kings and emperors
+	minimum_rank = county # Hard engine gate, so it has to sit at the lowest tier valid_position allows
 	skill = learning
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = prayer
 		background = "gfx/interface/illustrations/event_scenes/tgp_temple_asia.dds"
@@ -8709,11 +8412,12 @@ high_almoner_court_position = {
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		NOR = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_celestial
 			government_has_flag = government_is_mandala
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -8726,8 +8430,23 @@ high_almoner_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
-		is_landed_or_landless_administrative = yes
-		highest_held_title_tier >= tier_kingdom
+		is_landed_or_landless_administrative_or_theocratic = yes
+		trigger_if = {
+			limit = {
+				rite ?= { rite_has_parameter = tenet_philanthropia_high_almoner_court_position }
+			}
+			highest_held_title_tier >= tier_county
+		}
+		trigger_else_if = { # Archbishops - almsgiving is their speciality
+			limit = {
+				government_has_flag = government_is_ecclesiastical
+				any_held_title = { has_clerical_region = yes }
+			}
+			highest_held_title_tier >= tier_duchy
+		}
+		trigger_else = {
+			highest_held_title_tier >= tier_kingdom
+		}
 	}
 
 	is_shown_character = {
@@ -8749,40 +8468,13 @@ high_almoner_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = high_almoner } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = high_almoner
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = high_almoner } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -8845,12 +8537,21 @@ high_almoner_court_position = {
 
 	modifier = {
 		monthly_piety = 0.1
-		monthly_piety_gain_mult = 0.1
+		monthly_piety_gain_mult = 0.05
 		monthly_learning_lifestyle_xp_gain_mult = 0.1
 	}
 
 	on_court_position_received = {
 		high_almoner_title_accepted_effect = yes
+		scope:liege = { # pam_confession_penalty_modifier
+			if = {
+				limit = {
+					var:pam_confession_penalty_var ?= flag:high_almoner
+				}
+				remove_variable = pam_confession_penalty_var
+				remove_character_modifier = pam_confession_penalty_modifier
+			}
+		}
 	}
 	on_court_position_revoked = {
 		high_almoner_title_revoked_effect = yes
@@ -8900,9 +8601,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_celestial
-			}
+			government_has_flag = government_is_celestial
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/tgp_tavern_asia.dds"
@@ -8911,9 +8610,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/tgp_tavern_asia.dds"
@@ -8921,9 +8618,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/bp2_tavern_mena.dds"
@@ -8931,9 +8626,7 @@ court_poet_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= {
-				culture = { has_cultural_pillar = heritage_north_germanic }
-			}
+			culture ?= { has_cultural_pillar = heritage_north_germanic }
 		}
 		animation = storyteller
 		background = "gfx/interface/illustrations/event_scenes/tavern.dds"
@@ -9048,8 +8741,13 @@ court_poet_court_position = { # EP1
 				desc = possessed_prophetic_visions
 			}
 		}
+		add = court_position_aptitude_traveling_friends_value
+		add = court_position_aptitude_eunuch_tradition_value
+		add = court_position_aptitude_family_business_value
+
+		# Domicile
 		if = {
-			limit = { exists = employer.domicile } #Unop: Do not check on a specific parameter as it will vanish after the upgrade
+			limit = { exists = employer.domicile }
 			add = {
 				value = 0
 				if = {
@@ -9072,13 +8770,49 @@ court_poet_court_position = { # EP1
 					limit = { employer.domicile ?= { has_domicile_parameter = increased_poet_aptitude_2 } }
 					add = estate_increase_gardener_aptitude_value_2
 				}
-				else_if = { #Unop Add missing check
+				else_if = {
 					limit = { employer.domicile ?= { has_domicile_parameter = increased_poet_aptitude_1 } }
 					add = estate_increase_gardener_aptitude_value_1
 				}
 				desc = estate_poet_building
 			}
 		}
+		# Household district
+		if = {
+			limit = {
+				employer ?= {
+					capital_province ?= { has_building_or_higher = royal_palace_library_1 }
+				}
+			}
+			add = {
+				value = 0
+				employer ?= {
+					capital_province = {
+						if = {
+							limit = { has_building_or_higher = royal_palace_library_5 }
+							add = household_aptitude_tier_5
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_4 }
+							add = household_aptitude_tier_4
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_3 }
+							add = household_aptitude_tier_3
+						}
+						else_if = {
+							limit = { has_building_or_higher = royal_palace_library_2 }
+							add = household_aptitude_tier_2
+						}
+						else = {
+							add = household_aptitude_tier_1
+						}
+					}
+				}
+				desc = household_palace_library_aptitude_desc
+			}
+		}
+
 		# Bonus from court.8311
 		if = {
 			limit = { var:bonus_aptitude_role ?= flag:court_poet }
@@ -9094,7 +8828,7 @@ court_poet_court_position = { # EP1
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		#ep1 or ep4 unlocks this
@@ -9113,7 +8847,7 @@ court_poet_court_position = { # EP1
 
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		trigger_if = {
@@ -9140,10 +8874,10 @@ court_poet_court_position = { # EP1
 				has_realm_law = nomadic_authority_3
 			}
 		}
-		trigger_else_if = { #Unop: Just put this one before the one with better_court_poets since you would be still needing duchy of you have this dynasty perk with the culture
+		trigger_else_if = {
 			limit = {
 				dynasty ?= { has_dynasty_perk = tgp_japan_legacy_2 }
-				is_house_head = yes #Unop: This dynasty perk state that you must be the house head
+				is_house_head = yes
 			}
 			highest_held_title_tier >= tier_county
 		}
@@ -9175,40 +8909,13 @@ court_poet_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_poet } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_poet
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_poet } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -9362,16 +9069,14 @@ court_poet_court_position = { # EP1
 court_musician_court_position = {
 	sort_order = 175
 	max_available_positions = 1
-	minimum_rank = duchy # Usually available only to kings++, but at times available to dukes
+	minimum_rank = county # Usually available only to kings++, but at times available to dukes and merchants
 	skill = diplomacy
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = guqin_active
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -9380,11 +9085,9 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = guqin_active
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -9393,9 +9096,7 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = guqin_active
 		background = "gfx/interface/illustrations/event_scenes/tgp_relaxing_room_asia.dds"
@@ -9403,9 +9104,7 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = qanun_active
 		background = "gfx/interface/illustrations/event_scenes/bp1_relaxing_room_mena.dds"
@@ -9413,9 +9112,7 @@ court_musician_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = qanun_active
 		background = "gfx/interface/illustrations/event_scenes/ep3_relaxing_room.dds"
@@ -9507,7 +9204,7 @@ court_musician_court_position = {
 			}
 		}
 		if = {
-			limit = { exists = employer.domicile } #Unop: Do not check on a specific parameter as it will vanish after the upgrade
+			limit = { exists = employer.domicile }
 			add = {
 				value = 0
 				if = {
@@ -9530,7 +9227,7 @@ court_musician_court_position = {
 					limit = { employer.domicile ?= { has_domicile_parameter = increased_musician_aptitude_2 } }
 					add = estate_increase_gardener_aptitude_value_2
 				}
-				else_if = { #Unop Add missing check
+				else_if = {
 					limit = { employer.domicile ?= { has_domicile_parameter = increased_musician_aptitude_1 } }
 					add = estate_increase_gardener_aptitude_value_1
 				}
@@ -9553,7 +9250,7 @@ court_musician_court_position = {
 
 	is_shown = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		trigger_if = {
@@ -9567,7 +9264,7 @@ court_musician_court_position = {
 
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		trigger_if = {
@@ -9622,40 +9319,13 @@ court_musician_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_musician } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_musician
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_musician } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -9875,7 +9545,7 @@ cupbearer_court_position = {
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
 			limit = {
@@ -9889,7 +9559,7 @@ cupbearer_court_position = {
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
 		highest_held_title_tier >= tier_kingdom
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 	}
 
 	is_shown_character = {
@@ -9919,35 +9589,8 @@ cupbearer_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = cupbearer } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = cupbearer
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = cupbearer } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
@@ -10014,7 +9657,7 @@ cupbearer_court_position = {
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
-			COURT_POSITION_TYPE = court_musician_court_position
+			COURT_POSITION_TYPE = cupbearer_court_position #Unop: Was checking court_musician_court_position
 		}
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
@@ -10039,14 +9682,12 @@ cupbearer_court_position = {
 food_taster_court_position = { # EP1
 	sort_order = 165
 	max_available_positions = 1
-	minimum_rank = duchy # Usually available only to kings++, but at times available to dukes
+	minimum_rank = duchy # Usually available only to kings++, but at times available to dukes and merchants
 	skill = intrigue
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = drink
 		background = "gfx/interface/illustrations/event_scenes/tgp_kitchen_asia.dds"
@@ -10169,7 +9810,7 @@ food_taster_court_position = { # EP1
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep1_court_positions_dlc_trigger = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
@@ -10182,7 +9823,10 @@ food_taster_court_position = { # EP1
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		OR = {
+			is_landed_or_landless_administrative_or_theocratic = yes
+			government_has_flag = government_is_merchant
+		}
 		trigger_if = {
 			limit = {
 				root.culture ?= {
@@ -10212,40 +9856,13 @@ food_taster_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = food_taster } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = food_taster
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = food_taster } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -10335,17 +9952,21 @@ food_taster_court_position = { # EP1
 
 	on_court_position_received = {
 		carnx_food_taster_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_food_taster_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_food_taster_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = food_taster_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -10464,10 +10085,11 @@ keeper_of_swans_court_position = {
 
 	is_shown = {
 		has_game_rule = carnx_universe_historical
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		NOR = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_celestial
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -10479,7 +10101,7 @@ keeper_of_swans_court_position = {
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_kingdom
 		culture = {
 			has_cultural_pillar = heritage_west_germanic
@@ -10505,40 +10127,13 @@ keeper_of_swans_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = keeper_of_swans } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = keeper_of_swans
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = keeper_of_swans } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -10654,9 +10249,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = { 
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				government_has_flag = government_is_nomadic
-			}
+			government_has_flag = government_is_nomadic
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_steppe.dds"
@@ -10664,9 +10257,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/tgp_feast_asia.dds"
@@ -10674,9 +10265,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_african_heritage_pillar_trigger = yes
-			}
+			culture_has_african_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_sub_saharan.dds"
@@ -10684,9 +10273,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_mena.dds"
@@ -10694,9 +10281,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_asian_heritage_pillar_trigger = yes
-			}
+			culture_has_south_asian_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep2_feast_indian.dds"
@@ -10704,9 +10289,7 @@ court_jester_court_position = {
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = dancing
 		background = "gfx/interface/illustrations/event_scenes/ep3_feast_byzantine.dds"
@@ -10802,10 +10385,11 @@ court_jester_court_position = {
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		NOR = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_celestial
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -10818,7 +10402,7 @@ court_jester_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_duchy
 	}
 
@@ -10837,40 +10421,13 @@ court_jester_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_jester } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_jester
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_jester } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -11019,7 +10576,7 @@ executioner_court_position = { # EP1
 		value = 140
 		if = {
 			limit = {
-				house = { has_house_aspiration_parameter = aspect_of_destruction }
+				house ?= { has_house_aspiration_parameter = aspect_of_destruction }
 				is_house_head = yes
 			}
 			add = 220
@@ -11031,11 +10588,9 @@ executioner_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					government_has_flag = government_is_tribal
-					government_has_flag = government_is_nomadic
-				}
+			OR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_nomadic
 			}
 		}
 		animation = marshal_axe
@@ -11044,9 +10599,7 @@ executioner_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_mena_heritage_pillar_trigger = yes
-			}
+			culture_has_mena_heritage_pillar_trigger = yes
 		}
 		animation = marshal_axe
 		background = "gfx/interface/illustrations/event_scenes/fp2_prison.dds"
@@ -11112,11 +10665,12 @@ executioner_court_position = { # EP1
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep1_court_positions_dlc_trigger = yes
 		NOR = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_celestial
+			government_has_flag = government_is_merchant
 		}
 		trigger_if = {
 			limit = {
@@ -11128,13 +10682,13 @@ executioner_court_position = { # EP1
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		highest_held_title_tier >= tier_kingdom
 	}
 
 	is_shown_character = {
 		scope:employee = {
-			tgp_is_ceremonial_liege_trigger = no
+			is_ceremonial_liege = no
 		}
 	}
 
@@ -11147,40 +10701,13 @@ executioner_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = executioner } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = executioner
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = executioner } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -11306,13 +10833,13 @@ bodyguard_court_position = { # EP1
 		value = 131
 		if = { # Lower for landless
 			limit = {
-				is_landed_or_landless_administrative = no
+				is_landed_or_landless_administrative_or_theocratic = no
 			}
 			subtract = 101
 		}
 		if = {
 			limit = {
-				house = { has_house_aspiration_parameter = aspect_of_destruction }
+				house ?= { has_house_aspiration_parameter = aspect_of_destruction }
 				is_house_head = yes
 			}
 			add = 220
@@ -11324,22 +10851,18 @@ bodyguard_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture = { has_cultural_pillar = heritage_mongolic }
-			}
+			culture = { has_cultural_pillar = heritage_mongolic }
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/corridor.dds"
 		localization_key = bodyguard_court_position_nomadic
 	}
-	
+
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_day.dds"
@@ -11348,11 +10871,9 @@ bodyguard_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = menacing
 		background = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_day.dds"
@@ -11547,23 +11068,22 @@ bodyguard_court_position = { # EP1
 		if = {
 			limit = {
 				has_character_flag = competing_knight_position
-				save_temporary_scope_as = unop_temp_employee #Unop Fix this aptitude check by ensuring we are looking at the liege court
-				employer ?= {
+				liege_or_court_owner ?= {
 					OR = {
 						any_court_position_holder = {
 							type = bodyguard_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 						any_court_position_holder = {
 							type = champion_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 						any_court_position_holder = {
 							type = akolouthos_court_position
 							has_character_flag = competing_knight_position
-							NOT = { this = scope:unop_temp_employee }
+							this != root
 						}
 					}
 				}
@@ -11719,31 +11239,31 @@ bodyguard_court_position = { # EP1
 			}
 			switch = {
 				trigger = "liege.court_position:cherbi_court_position.aptitude(cherbi_court_position)"
-				0 = { #Unop: Terrible is level 0
+				0 = {
 					add = {
-						value = 1 
+						value = 1
 						desc = court_position_bodyguard_cherbi_modifier
 					}
 				}
-				1 = { #Unop: Poor is level 1
+				1 = {
 					add = {
 						value = 4
 						desc = court_position_bodyguard_cherbi_modifier
 					}
 				}
-				2 = { #Unop: Average is level 2
+				2 = {
 					add = {
 						value = 7
 						desc = court_position_bodyguard_cherbi_modifier
 					}
 				}
-				3 = { #Unop: Good is level 3
+				3 = {
 					add = {
 						value = 10
 						desc = court_position_bodyguard_cherbi_modifier
 					}
 				}
-				4 = { #Unop: Excellent is level 4
+				4 = {
 					add = {
 						value = 15
 						desc = court_position_bodyguard_cherbi_modifier
@@ -11785,6 +11305,13 @@ bodyguard_court_position = { # EP1
 				has_domicile_building_or_higher = character_warfare_yurt_01
 			}
 		}
+		trigger_else = {
+			OR = {
+				is_landed_or_landless_administrative_or_theocratic = yes
+				government_has_flag = government_is_landless_adventurer
+				government_has_flag = government_is_merchant
+			}
+		}
 	}
 
 	is_shown_character = {
@@ -11802,40 +11329,13 @@ bodyguard_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = bodyguard } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = bodyguard
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = bodyguard } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -11868,7 +11368,7 @@ bodyguard_court_position = { # EP1
 			}
 		}
 		prestige = {
-			value = major_court_position_prestige_salary
+			value = bodyguard_prestige_salary_value
 		}
 		round = no
 	}
@@ -11878,7 +11378,7 @@ bodyguard_court_position = { # EP1
 			value = carnx_bodyguard_total_salary_value
 		}
 		prestige = {
-			value = major_court_position_prestige_salary
+			value = bodyguard_prestige_salary_value
 		}
 		round = no
 	}
@@ -11914,17 +11414,21 @@ bodyguard_court_position = { # EP1
 
 	on_court_position_received = {
 		carnx_bodyguard_title_accepted_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_revoked = {
 		carnx_bodyguard_title_revoked_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_invalidated = {
 		carnx_bodyguard_title_invalidated_effect = yes
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	on_court_position_vacated = {
 		carnx_court_position_vacated_event_effect = {
 			COURT_POSITION_TYPE = bodyguard_court_position
 		}
+		scope:liege = { update_merchant_learn_on_the_job_effect = yes }
 	}
 	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
 	ai_position_score = {
@@ -11983,11 +11487,9 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {		
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = yes
-				highest_held_title_tier >= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -11996,11 +11498,9 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				is_independent_ruler = no
-				highest_held_title_tier <= tier_empire
-				government_has_flag = government_is_celestial
-			}
+			is_independent_ruler = no
+			highest_held_title_tier <= tier_empire
+			government_has_flag = government_is_celestial
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -12009,9 +11509,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture = { has_cultural_pillar = heritage_japonic }
-			}
+			culture = { has_cultural_pillar = heritage_japonic }
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_japan.dds"
@@ -12019,9 +11517,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_east_asian_heritage_pillar_trigger = yes 
-			}
+			culture_has_east_asian_heritage_pillar_trigger = yes 
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
@@ -12029,11 +11525,9 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				OR = {
-					culture_has_south_asian_heritage_pillar_trigger = yes
-					culture_has_mena_heritage_pillar_trigger = yes
-				}
+			OR = {
+				culture_has_south_asian_heritage_pillar_trigger = yes
+				culture_has_mena_heritage_pillar_trigger = yes
 			}
 		}
 		animation = page_flipping
@@ -12042,9 +11536,7 @@ court_artificer_court_position = { # EP1
 
 	court_position_asset = {
 		trigger = {
-			root ?= { #Unop: We want to check the culture of the court_owner (most likely the player) not the culture of the employee
-				culture_has_south_european_heritage_pillar_trigger = yes
-			}
+			culture_has_south_european_heritage_pillar_trigger = yes
 		}
 		animation = page_flipping
 		background = "gfx/interface/illustrations/event_scenes/ep3_medi_study.dds"
@@ -12067,7 +11559,7 @@ court_artificer_court_position = { # EP1
 		value = 1
 		add = {
 			value = prowess
-			desc = court_position_skill_prowess #Unop: Was court_position_skill_intrigue
+			desc = court_position_skill_prowess
 		}
 		add = {
 			value = diplomacy
@@ -12113,7 +11605,7 @@ court_artificer_court_position = { # EP1
 	}
 
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_ep1_court_positions_dlc_trigger = yes
 		NOT = { government_has_flag = government_is_nomadic }
 		trigger_if = {
@@ -12126,7 +11618,7 @@ court_artificer_court_position = { # EP1
 	}
 
 	valid_position = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		has_royal_court = yes
 	}
 
@@ -12158,40 +11650,13 @@ court_artificer_court_position = { # EP1
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = court_artificer } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = court_artificer
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = court_artificer } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}
@@ -12267,6 +11732,7 @@ court_artificer_court_position = { # EP1
 
 	on_court_position_received = {
 		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = court_artificer_court_position }
 	}
 	on_court_position_revoked = {
 		basic_revoked_court_position_effect = yes
@@ -12399,7 +11865,7 @@ garuda_court_position = {
 
 	# Is this an available position for this court? (root is court owner)
 	is_shown = {
-		is_landed_or_landless_administrative = yes
+		is_landed_or_landless_administrative_or_theocratic = yes
 		trigger_if = {
 			limit = {
 				is_ai = yes
@@ -12411,13 +11877,13 @@ garuda_court_position = {
 
 	valid_position = {
 		OR = {
-			is_landed_or_landless_administrative = yes
+			is_landed_or_landless_administrative_or_theocratic = yes
 			government_has_flag = government_is_nomadic
 		}
 		highest_held_title_tier >= tier_kingdom
 		culture = { has_cultural_tradition = tradition_garuda_warriors }
 	}
-	
+
 	is_shown_character = {
 		scope:employee = {
 			court_position_employee_shown_trigger = yes
@@ -12439,40 +11905,13 @@ garuda_court_position = {
 	revoke_cost = { # root is the liege, no other scopes are passed here!
 		prestige =  {
 			value = major_court_position_prestige_revoke_cost
-			if = { #Unop: Inner circle legacy allows revoking without cost
-				limit = { unop_court_position_inner_circle_revoke_trigger = { LIEGE = root  POS = garuda } }
-				desc = inner_circle_salary_mod
-				multiply = 0
-			}
-			# Set to 0 via obligation hook
 			if = {
-				limit = {
-					court_position_obligation_hook_salary_trigger = {
-						POS = garuda
-						LIEGE = root
-					}
-				}
-				multiply = 0
-			}
-			# Avoid AI prestige issues
-			if = {
-				limit = {
-					exists = this
-					is_ai = yes
-				}
-				multiply = 0
-			}
-			# Special case for events
-			if = {
-				limit = {
-					exists = this
-					has_character_flag = free_revoke_cost
-				}
+				limit = { free_court_position_revoke_trigger = { POS = garuda } }
 				multiply = 0
 			}
 			#Lowering for LAAMPS, to match Camp Officer revoke cost
 			if = {
-				limit = { 
+				limit = {
 					exists = this
 					government_has_flag = government_is_landless_adventurer
 				}

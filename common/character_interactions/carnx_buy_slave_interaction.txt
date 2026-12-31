@@ -62,11 +62,30 @@ carn_buy_slave_directly_interaction = {
 		}
 	}
 
-	is_shown = {
+	is_available = {
 		NOT = { has_game_rule = carn_slavery_content_disabled }
+		carnx_can_be_slave_owner_trigger = yes
+		trigger_if = {
+			limit = { is_ai = yes }
+			short_term_gold >= medium_gold_value
+			# Performance: AI should not consider unlikely interactions
+			NOR = {
+				carnx_is_slavery_always_crime_trigger = yes
+				carnx_is_slavery_always_forbidden_trigger = { ACTION = flag:buy }
+			}
+		}
+	}
+
+	is_shown = {
 		scope:actor != scope:recipient
-		scope:actor = {
-			carnx_can_be_slave_owner_trigger = yes
+		scope:recipient = {
+			OR = {
+				is_ruler = yes
+				AND = {
+					is_pool_character = yes
+					var:at_merchant_type ?= flag:slave_merchant
+				}
+			}
 		}
 		trigger_if = {
 			limit = { exists = scope:secondary_recipient }
@@ -246,7 +265,7 @@ carn_buy_slave_directly_interaction = {
 		# Slave recently bought
 		modifier = {
 			scope:secondary_recipient = {
-				has_character_flag = carnx_slave_recently_bought
+				has_variable = carnx_slave_recently_bought
 			}
 			NOT = { has_variable = at_merchant_type }
 			add = -100
@@ -373,11 +392,24 @@ carn_buy_slave_directly_interaction = {
 			desc = carnx_recipient_rich_reason
 		}
 
-		# Merchants are more willing to sell
+		# Slave merchants are more willing to sell
 		modifier = {
-			has_variable = at_merchant_type
+			is_pool_character = yes
+			var:at_merchant_type ?= flag:slave_merchant
 			add = carnx_ai_positive_merchant_impact_value
 			desc = carnx_recipient_merchant_reason
+		}
+
+		# Landless adventurers and merchant rulers are more willing to sell to merchants
+		modifier = {
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
+			scope:actor = {
+				has_variable = at_merchant_type
+			}
+			add = carnx_ai_positive_laamp_impact_value
 		}
 
 		# Opinion of buyer
@@ -441,18 +473,6 @@ carn_buy_slave_directly_interaction = {
 		hegemony = 24
 	}
 
-	is_available = {
-		trigger_if = {
-			limit = { is_ai = yes }
-			short_term_gold >= medium_gold_value
-			# Performance: AI should not consider unlikely interactions
-			NOR = {
-				carnx_is_slavery_always_crime_trigger = yes
-				carnx_is_slavery_always_forbidden_trigger = { ACTION = flag:buy }
-			}
-		}
-	}
-
 	ai_will_do = {
 		base = -50
 
@@ -460,6 +480,15 @@ carn_buy_slave_directly_interaction = {
 		modifier = {
 			is_at_war = yes
 			add = -50
+		}
+
+		# Slave recently sold
+		modifier = {
+			scope:secondary_recipient = {
+				var:carnx_slave_recently_bought ?= scope:actor
+			}
+			NOT = { has_variable = at_merchant_type }
+			add = -100
 		}
 
 		# Slavery crime or shunned by faith
@@ -569,9 +598,12 @@ carn_buy_slave_directly_interaction = {
 			add = carnx_ai_positive_wealth_impact_value
 		}
 
-		# Landless adventurers are more willing to buy from merchants
+		# Landless adventurers and merchant rulers are more willing to buy from merchants
 		modifier = {
-			is_landless_adventurer = yes
+			OR = {
+				is_landless_adventurer = yes
+				is_landless_merchant = yes
+			}
 			scope:recipient = {
 				has_variable = at_merchant_type
 			}

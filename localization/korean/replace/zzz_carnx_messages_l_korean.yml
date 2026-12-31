@@ -1,0 +1,7 @@
+﻿l_korean:
+
+ # Building Messages
+ msg_building_done_1: "#high [BUILDING_TYPE.GetNameNoTooltip]#! 건설"
+ msg_building_done: "#high 건물#! 건설"
+ msg_building_done_desc_1: "[BUILDING_TYPE.GetName] [building|E]이 [PROVINCE.GetBaronyNameExplicitly]에 건설됨"
+ msg_building_done_desc: "[PROVINCE.GetBaronyNameExplicitly]의 [BUILDING_TYPE.GetName] [building|E] 외 [Subtract_int32( PlayerMessageItem.GetConsolidationCount, '(int32)1' )|V]개가 건설됨"

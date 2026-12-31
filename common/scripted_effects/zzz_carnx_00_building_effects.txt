@@ -1,0 +1,19 @@
+﻿# Province scope. Picks the building the next destroy_random_building_effect in this province hits, so its tooltip and outcome match
+destroy_random_building_variable_effect = {
+	if = {
+		limit = { exists = scope:destroyed_building_district }
+		clear_saved_scope = destroyed_building_district
+	}
+	random_built_regular_district = {
+		limit = {
+			any_district_building = { is_primary_building = no }
+			# CSR: Skip the slave district, whose buildings follow the other districts
+			NOT = { has_building_or_higher = carnx_slave_district_01 }
+		}
+		save_scope_as = destroyed_building_district
+		random_district_building = {
+			limit = { is_primary_building = no }
+			building_type = { save_scope_as = destroyed_building_type }
+		}
+	}
+}

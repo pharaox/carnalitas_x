@@ -1,0 +1,148 @@
+CK3: 1.21.2, mod: 0.33.0
+
+Slave enslaved: 5220
+- Creating slave: 4754
+Slave freed: 515
+- Freeing slave: 463
+- Freeing illegal slave: 0
+Slave sold off: 3958
+Slave ransomed: 5
+Slave bought: 113
+- slave_merchant: 27
+- slave_trader: 86
+Slave seized: 16
+Slave liberated: 3
+Slave gifted: 3
+Slave escaped: 47
+
+Buy Foreign Slaves event fired: 2476
+Runaway Slave event fired: 72
+- Runaway Slave option a chosen: 17
+- Runaway Slave option b chosen: 28
+- Runaway Slave option c chosen: 10
+- Runaway Slave option d chosen: 14
+- Runaway Slave option e chosen: 3
+Freedom for a Slave event fired: 6
+- Freedom for a Slave option a chosen: 3
+- Freedom for a Slave option b chosen: 1
+- Freedom for a Slave option c chosen: 2
+The Price of Freedom event fired: 32
+- The Price of Freedom option a chosen: 17
+- The Price of Freedom option b chosen: 15
+The Informant's Bargain event fired: 11
+- The Informant's Bargain option a chosen: 6
+- The Informant's Bargain option b chosen: 5
+
+Chancellor council position received: 1
+Steward council position received: 2
+Marshal council position received: 6
+Spymaster council position received: 34
+
+Court Physician court position received: 22
+Antiquarian court position received: 8
+Court Gardener court position received: 0
+Wet Nurse court position received: 1
+Court Tutor court position received: 3
+Food Taster court position received: 1
+Cupbearer court position received: 0
+Seneschal court position received: 53
+Chief Eunuch court position received: 0
+Court Jester court position received: 13
+Court Poet court position received: 1
+Court Musician court position received: 4
+Bodyguard court position received: 17
+Champion court position received: 0
+Executioner court position received: 5
+Master Assassin court position received: 0
+Chronicler court position received: 13
+Court Brewmaster court position received: 2
+Boyan court position received: 1
+Siege Engineer court position received: 1
+Yurtchi court position received: 5
+Cherbi court position received: 0
+Foreign Emissary court position received: 16
+Keeper of the Horses court position received: 0
+Keeper of the Harem court position received: 0
+Khlon Glan court position received: 0
+
+Slave Concubine court position received: 58
+Slave Captain court position received: 3
+Slave Eunuch court position received: 1
+
+Moving slave to owner's court: 33
+Moving slave to pool: 0
+Moving slave to owner's capital: 48
+Moving slave to owner's location: 1114
+Inheriting slave: 133
+
+Slave converted to owner's faith: 74
+
+Character had sex with one of their slaves: 611
+Child of slave concubine was born: 14
+
+Character marked for enslavement: 220
+Character captured as potential slave: 0
+Character lost piety from slaves: 563
+Character became their enslaver's rival: 2
+
+Character acquired slaver modifier: 157
+Character acquired liberator modifier: 209
+Character acquired trader modifier: 308
+Character acquired employer modifier: 167
+
+Character acquired Slaver 1 trait: 15
+Character acquired Slaver 2 trait: 57
+Character acquired Infamous Slaver trait: 0
+Character acquired Famous Liberator trait: 0
+
+Visiting holding: 247
+Visiting holding to trade slaves: 234
+Attempting slave haggle: 13
+Selling slave via outraged partner: 0
+
+Invalid slave detected: 14
+Slave owning slaves detected: 0
+
+Statistics
+Year,Slaves,Pool Slaves,Former Slaves,Female Slaves,Slave Owners,Pool Slave Owners
+1067,16,15,2,5,12,10
+1067,16,15,2,5,12,10
+1068,89,79,11,49,70,61
+1068,89,79,11,49,70,61
+1069,154,109,50,91,128,83
+1069,154,109,50,91,128,83
+1070,208,144,84,126,172,111
+1070,208,144,84,126,172,111
+1071,257,164,102,145,217,132
+1071,257,164,102,145,217,132
+1072,289,174,114,181,233,137
+1072,289,174,114,181,233,137
+1073,322,188,122,189,263,155
+1073,322,188,122,189,263,155
+1074,327,171,133,187,257,134
+1074,327,171,133,187,257,134
+1075,354,161,143,205,271,127
+1075,354,161,143,205,271,127
+1076,396,179,157,217,299,142
+1076,396,179,157,217,299,142
+1077,441,200,175,248,328,155
+1077,441,200,175,248,328,155
+1078,466,204,193,269,337,158
+1078,466,204,193,269,337,158
+1079,468,182,206,268,341,150
+1079,468,182,206,268,341,150
+1080,498,194,211,283,351,148
+1080,498,194,211,283,351,148
+1081,508,176,248,279,345,133
+1081,508,176,248,279,345,133
+1082,531,195,268,294,365,151
+1082,531,195,268,294,365,151
+1083,552,189,294,316,377,149
+1083,552,189,294,316,377,149
+1084,559,187,315,326,379,148
+1084,559,187,315,326,379,148
+1085,575,189,334,327,382,147
+1085,575,189,334,327,382,147
+1086,601,195,362,340,398,154
+1086,601,195,362,340,398,154
+
