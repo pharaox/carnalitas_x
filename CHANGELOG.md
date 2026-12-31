@@ -45,6 +45,7 @@
 
 * Fixed rare errors in `error.log` with armies in `carnx_is_unavailable_slave_trigger`, and with rulers without a capital province in `carnx_get_template_character_effect`.
 * Fixed incest with slaves in sex interactions to be judged by the character's own rite instead of the main rite of their faith.
+* Fixed slaves becoming landless adventurers and being freed, e.g. when their landed parent dies.
 
 ## Version 0.33.0
 

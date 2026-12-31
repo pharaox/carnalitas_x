@@ -1,0 +1,71 @@
+﻿is_valid_for_laampdom = {
+	save_temporary_scope_as = potential_laamp_temp
+	trigger_if = {
+		limit = {
+			NAND = {
+				is_ai = no
+				government_has_mechanic = administrative
+				top_liege = this
+				is_landed = no
+			}
+		}
+		custom_tooltip = {
+			text = adventurer_not_nf_head_trigger_tt
+			NOT = {
+				any_held_title = { is_noble_family_title = yes }
+			}
+		}
+		is_landless_ruler = no # Admin gov vassals should not become laamps
+	}
+	trigger_if = {
+		limit = { tgp_realm_has_ceremonial_liege_trigger = yes }
+		custom_tooltip = {
+			text = tgp_japan_imperial_branch_decision_imperial_heir_trigger
+			NOT = {
+				ceremonial_liege_title = {
+					place_in_line_of_succession = {
+						target = scope:potential_laamp_temp
+						value <= 4
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = { is_ai = yes }
+		trigger_if = {
+			limit = {
+				NOT = { exists = scope:allow_imprisoned_landless }
+			}
+			is_imprisoned = no # Must be free
+		}
+		is_adult = yes # Old enough to venture forth
+		age < 60 # Young enough to venture forth
+		health >= fine_health # Healthy enough to venture forth
+		OR = {
+			highest_skill_value >= decent_skill_rating
+			prowess >= decent_skill_rating
+		}
+		# Can't be completely unwilling to go outside.
+		OR = {
+			ai_boldness >= low_negative_ai_value
+			ai_energy >= low_negative_ai_value
+		}
+		NOR = {
+			has_trait = content # Too chill to adventure
+			has_trait = craven # Too scared to adventure
+			has_trait = lazy # Too lazy to adventure
+		}
+		# Block admin members of noble families
+		NOT = {
+			house ?= {
+				any_house_member = {
+					any_held_title = { is_noble_family_title = yes }
+				}
+			}
+		}
+	}
+
+	# CSR: Prevent slaves from becoming adventurers
+	carnx_is_slave_trigger = no
+}
