@@ -467,6 +467,7 @@ carn_buy_slave_directly_interaction = {
 	ai_targets = {
 		ai_recipients = liege
 		ai_recipients = suzerain
+		ai_recipients = domicile_location_top_ruler
 	}
 	ai_targets = {
 		ai_recipients = vassals
@@ -479,6 +480,7 @@ carn_buy_slave_directly_interaction = {
 		ai_recipients = neighboring_rulers_including_tributary_borders
 		ai_recipients = nearby_domicile_owners
 		ai_recipients = domicile_location_neighboring_top_rulers
+		ai_recipients = domicile_location_top_realm_vassals
 		max = 10
 	}
 
